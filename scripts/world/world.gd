@@ -323,7 +323,8 @@ func enter_building(b: Dictionary) -> void:
 	rig.map = interior.map
 	rig.yaw = 0.0
 	rig.pitch = deg_to_rad(58.0)
-	rig.distance = 12.0
+	var rs := Interior.room_size(b)
+	rig.distance = clampf(maxf(rs.x, rs.y) * 1.05, 12.0, 24.0)
 	rig.snap()
 	if hud != null:
 		hud.set_minimap_visible(false)

@@ -10,6 +10,9 @@ const R := 2                # blocks per metre
 const WALL_H := 6           # 3 m
 const MAX_W := 14
 const MAX_H := 11
+## Cafés are much bigger inside than outside (Huy: room for furniture and customers).
+const CAFE_SIZE := {"player": Vector2i(22, 15), "rival": Vector2i(18, 13)}
+const SHOP_MIN := Vector2i(12, 10)
 
 enum {
 	WOOD_LIGHT = 64, WOOD_DARK, COUNTER_TOP, STEEL, CLOTH_WHITE, CLOTH_BLUE, CLOTH_RED, SOFA, POT,
@@ -46,10 +49,17 @@ var _h := 0
 var _solid: Dictionary = {}    # Vector2i -> true for furniture that blocks walking
 var _grid: VoxelGrid = null
 var _rng := RandomNumberGenerator.new()
+var seats: Array[Vector2i] = []   # stools customers can sit on
+var seat_face: Dictionary = {}    # seat -> yaw facing its table
 
 
 ## Room size in metres for a building: its footprint, capped so even the school stays small.
 static func room_size(b: Dictionary) -> Vector2i:
+	var kind := str(b["kind"])
+	if CAFE_SIZE.has(kind):
+		return CAFE_SIZE[kind]
+	if kind == "vendor":
+		return SHOP_MIN
 	return Vector2i(clampi(int(b["w"]) * 4, 8, MAX_W), clampi(int(b["h"]) * 4, 8, MAX_H))
 
 
@@ -143,6 +153,18 @@ func build(low: bool) -> void:
 	lamp.light_energy = 1.1
 	lamp.shadow_enabled = false
 	add_child(lamp)
+	_low = low
+	_pf = Pathfinder.new(map)
+	match ref_kind():
+		"player":
+			_shop_key = "player"
+		"competitor":
+			_shop_key = ref_id()
+	if _shop_key != "" or str(building["kind"]) == "vendor":
+		Game.minute_changed.connect(_on_minute)
+		var sitting := mini(roundi(_hour_rate() * 0.6), seats.size() / 2)
+		for i in sitting:
+			_spawn_customer(true)
 	if keeper.x >= 0:
 		var look := CharacterBuilder.look_for("named", absi(hash(str(building["id"]))) % 97)
 		var who := CharacterBuilder.make(look, low)
@@ -235,7 +257,10 @@ func _table(c: Vector2i, size: Vector2i = Vector2i.ONE, top: int = WOOD_LIGHT) -
 func _stool(c: Vector2i, t: int = WOOD_DARK) -> void:
 	if _solid.has(c) or not _free(c):
 		return
-	_grid.set_block(c.x * R + (c.x + c.y) % 2, 0, c.y * R + 1, t)
+	# a small stool: one 0.5 m block on the side nearest its table (or the wall for the bench)
+	var bx := c.x * R + (0 if c.x == 1 or _solid.has(c + Vector2i(-1, 0)) else 1)
+	_grid.set_block(bx, 0, c.y * R + (c.y % 2), t)
+	seats.append(c)
 
 
 func _plant(c: Vector2i) -> void:
@@ -298,16 +323,26 @@ func _cafe(mine: bool) -> void:
 		_wall_board(R * 2, R * 2 + 1, 3, 4, PAPER)  # grandma's photo
 		_grid.set_block(R * 2, 5, 1, GOLD)
 	var awning: int = VoxelTown.AWN_PLAYER if mine else VoxelTown.AWN_RIVAL
-	for x in range(2, _w - 3, 3):
-		for y in range(5, _h - 2, 3):
+	# tables with a stool on each side, rows 3 m apart, an aisle kept free from the door
+	for y in range(5, _h - 2, 3):
+		for x in range(3, _w - 3, 4):
 			var c := Vector2i(x, y)
-			if not _free(c) or c.distance_to(spawn) < 1.5:
+			if absi(x - door.x) <= 1 or not _free(c):
 				continue
 			_table(c, Vector2i.ONE, awning)
 			for d: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0)]:
-				_stool(c + d, WOOD_DARK if mine else VoxelTown.STONE)
+				var sc := c + d
+				_stool(sc, WOOD_DARK if mine else VoxelTown.STONE)
+				seat_face[sc] = PI * 0.5 if d.x < 0 else -PI * 0.5
+	# a long bench under the side window
+	for y in range(5, _h - 3):
+		if y % 3 != 2:
+			_stool(Vector2i(1, y), VoxelTown.AWN_WHITE if mine else WOOD_LIGHT)
+			seat_face[Vector2i(1, y)] = PI * 0.5
 	_plant(Vector2i(1, _h - 2))
 	_plant(Vector2i(_w - 2, _h - 2))
+	for y in range(5, _h - 2, 3):
+		_plant(Vector2i(_w - 2, y))
 	_rug(Vector2i(door.x - 1, _h - 3), Vector2i(door.x + 1, _h - 2), RUG_1 if mine else CLOTH_BLUE)
 
 
@@ -407,3 +442,133 @@ func _shed() -> void:
 	_box(Vector3i((_w - 3) * R, 1, 4 * R + 1), Vector3i((_w - 2) * R, 1, 5 * R), NET)
 	_cells_box(Vector2i(2, 4), Vector2i(4, 4), 0, 1, WOOD_LIGHT)  # boat hull on trestles
 	_box(Vector3i(2 * R, 2, 4 * R), Vector3i(4 * R + 1, 2, 4 * R), CLOTH_BLUE)
+
+
+# ---------------------------------------------------------------- customers inside
+
+var _shop_key := ""        # key of this shop in today.visits ("player", a competitor id)
+var _people: Array = []    # {node, path, state, t, seat}
+var _taken: Dictionary = {}
+var _pf: Pathfinder = null
+var _low := false
+
+
+## Customers shown per game hour: a scaled copy of what the choice model sent to this shop.
+func _hour_rate() -> float:
+	if Game.state == null:
+		return 0.0
+	if _shop_key == "":
+		return 3.0 if Game.phase == "running" else 0.0
+	var hour := 6 + Game.minute / 60
+	var n := 0
+	var vh: Dictionary = Game.state.today.get("visits", {}).get(str(hour), {})
+	for d: Variant in vh.values():
+		for g: Variant in (d as Dictionary).values():
+			n += int((g as Dictionary).get(_shop_key, 0))
+	return clampf(n / 2.0, 0.0, 14.0)
+
+
+func _on_minute(_m: int) -> void:
+	if Game.phase != "running" or _people.size() >= seats.size() + 4:
+		return
+	if _rng.randf() < _hour_rate() / 60.0:
+		_spawn_customer(false)
+
+
+func _free_seat() -> Vector2i:
+	var free: Array[Vector2i] = []
+	for c in seats:
+		if not _taken.has(c):
+			free.append(c)
+	return free[_rng.randi() % free.size()] if not free.is_empty() else Vector2i(-1, -1)
+
+
+func _spawn_customer(seated: bool) -> void:
+	var segs := ["student", "office", "family", "tourist", "worker"]
+	var node := CharacterBuilder.make(CharacterBuilder.look_for(segs[_rng.randi() % segs.size()], _rng.randi()), _low)
+	add_child(node)
+	var p := {"node": node, "path": [], "state": "in", "t": 0.0, "seat": Vector2i(-1, -1)}
+	if seated:
+		var seat := _free_seat()
+		if seat.x < 0:
+			node.queue_free()
+			return
+		_sit(p, seat)
+		p["t"] = _rng.randf_range(2.0, 12.0)
+	else:
+		node.position = cell_to_world(door)
+		var q := host if host.x >= 0 else spawn
+		var side := q + Vector2i(1 if _rng.randf() < 0.5 else -1, 0)
+		p["path"] = _route(door, side if map.is_walkable(side) else q)
+	_people.append(p)
+
+
+func _route(a: Vector2i, b: Vector2i) -> Array:
+	var out: Array = []
+	var cells := _pf.find_path(a, b)
+	for i in range(1, cells.size()):
+		out.append(cell_to_world(cells[i]))
+	return out
+
+
+func _sit(p: Dictionary, seat: Vector2i) -> void:
+	_taken[seat] = true
+	p["seat"] = seat
+	p["state"] = "sit"
+	var node: Node3D = p["node"]
+	node.position = cell_to_world(seat) + Vector3(0, 0.45, 0)
+	node.rotation.y = float(seat_face.get(seat, 0.0))
+
+
+func _process(delta: float) -> void:
+	if _people.is_empty() or Game.paused:
+		return
+	var dt := delta * float(Game.speed)
+	for p: Dictionary in _people.duplicate():
+		var node: Node3D = p["node"]
+		var path: Array = p["path"]
+		var moving := false
+		if not path.is_empty():
+			var to: Vector3 = (path[0] as Vector3) - node.position
+			to.y = 0.0
+			var d := to.length()
+			if d < 0.08:
+				path.remove_at(0)
+			else:
+				var step := minf(2.2 * dt, d)
+				node.position += to / d * step
+				node.rotation.y = lerp_angle(node.rotation.y, atan2(to.x, to.z), minf(1.0, dt * 10.0))
+				moving = true
+		CharacterBuilder.bob(node, Time.get_ticks_msec() / 1000.0, moving)
+		if moving:
+			continue
+		match str(p["state"]):
+			"in":
+				p["state"] = "order"
+				p["t"] = 1.5
+				node.rotation.y = PI  # faces the counter
+			"order":
+				p["t"] = float(p["t"]) - dt
+				if float(p["t"]) <= 0.0:
+					var seat := _free_seat() if _rng.randf() < 0.75 else Vector2i(-1, -1)
+					if seat.x >= 0:
+						_taken[seat] = true
+						p["seat"] = seat
+						p["state"] = "to_seat"
+						p["path"] = _route(map.world_to_cell(node.position), seat)
+					else:
+						p["state"] = "out"
+						p["path"] = _route(map.world_to_cell(node.position), door)
+			"to_seat":
+				_sit(p, p["seat"])
+				p["t"] = _rng.randf_range(6.0, 14.0)
+			"sit":
+				p["t"] = float(p["t"]) - dt
+				if float(p["t"]) <= 0.0:
+					_taken.erase(p["seat"])
+					node.position.y = 0.0
+					p["state"] = "out"
+					p["path"] = _route(p["seat"], door)
+			"out":
+				node.queue_free()
+				_people.erase(p)
