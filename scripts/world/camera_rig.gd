@@ -6,16 +6,17 @@ extends Node3D
 const MIN_DIST := 6.0
 const MAX_DIST := 40.0
 const MIN_PITCH := deg_to_rad(20.0)
-const MAX_PITCH := deg_to_rad(75.0)
+const MAX_PITCH := deg_to_rad(82.0)
 
 var map: TownMap = null
 var target: Node3D = null
 var yaw := deg_to_rad(90.0)
 var pitch := deg_to_rad(48.0)
-var distance := 18.0
+var distance := 20.0
 var camera := Camera3D.new()
 var _focus := Vector3.ZERO
 var _cur_dist := 18.0
+var _cur_pitch := deg_to_rad(48.0)
 
 
 func _ready() -> void:
@@ -48,6 +49,7 @@ func snap() -> void:
 	if target != null:
 		_focus = target.global_position + Vector3(0, 1.4, 0)
 	_cur_dist = distance
+	_cur_pitch = pitch
 	_place(1.0)
 
 
@@ -60,12 +62,23 @@ func _process(delta: float) -> void:
 
 
 func _place(k: float) -> void:
-	var dir := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
-	var want := clear_distance(_focus, dir, distance)
-	# pull in fast, ease back out slowly
+	# When a house is in the way, first look from higher up (keeps the view wide), and only
+	# pull the camera in when even the steepest angle is blocked.
+	var p := pitch
+	var want := clear_distance(_focus, _dir(p), distance)
+	while want < distance and p < MAX_PITCH:
+		p = minf(p + deg_to_rad(5.0), MAX_PITCH)
+		want = clear_distance(_focus, _dir(p), distance)
+	_cur_pitch = p if p > _cur_pitch else lerpf(_cur_pitch, p, k * 0.5)
+	var dir := _dir(_cur_pitch)
+	want = clear_distance(_focus, dir, distance)
 	_cur_dist = want if want < _cur_dist else lerpf(_cur_dist, want, k * 0.5)
 	camera.global_position = _focus + dir * _cur_dist
 	camera.look_at(_focus, Vector3.UP)
+
+
+func _dir(p: float) -> Vector3:
+	return Vector3(sin(yaw) * cos(p), sin(p), cos(yaw) * cos(p))
 
 
 ## Longest distance along dir from `from` that does not go through a building.
@@ -76,8 +89,9 @@ func clear_distance(from: Vector3, dir: Vector3, max_d: float) -> float:
 	var d := step
 	while d <= max_d:
 		var p := from + dir * d
-		if p.y < map.height_at(map.world_to_cell(p)):
-			return maxf(1.5, d - 0.8)
+		for off: Vector3 in [Vector3.ZERO, Vector3(0.7, 0, 0), Vector3(-0.7, 0, 0), Vector3(0, 0, 0.7), Vector3(0, 0, -0.7)]:
+			if p.y < map.height_at(map.world_to_cell(p + off)) + 0.5:
+				return maxf(1.5, d - 0.8)
 		d += step
 	return max_d
 

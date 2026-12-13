@@ -20,7 +20,7 @@ func setup(m: TownMap, pf: Pathfinder, camera_rig: CameraRig, low: bool) -> void
 	map = m
 	pathfinder = pf
 	rig = camera_rig
-	body = CharacterBuilder.make(Color("#4fb3a9"), low, true)
+	body = CharacterBuilder.make(CharacterBuilder.look_for("player", 1), low)
 	add_child(body)
 	position = map.cell_to_world(map.player_spawn)
 

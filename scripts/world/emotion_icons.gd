@@ -78,6 +78,6 @@ static func make_sprite() -> Sprite3D:
 	s.pixel_size = 0.012
 	s.shaded = false
 	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
-	s.position = Vector3(0, 2.15, 0)
+	s.position = Vector3(0, 1.95, 0)
 	s.texture = texture("neutral")
 	return s

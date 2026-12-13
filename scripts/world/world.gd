@@ -16,6 +16,8 @@ var rig := CameraRig.new()
 var npcs := NpcLayer.new()
 var day_night := DayNight.new()
 var _static_root: Node3D = null
+var faces := 0
+var build_ms := 0
 var _interact_target: Dictionary = {}
 var _right_drag := false
 # touch state
@@ -75,19 +77,27 @@ func _build_static() -> void:
 	_static_root = Node3D.new()
 	_static_root.name = "Town"
 	add_child(_static_root)
+	var t0 := Time.get_ticks_msec()
 	var info := WorldBuilder.build(_static_root, map, Game.db.get("districts", {}), level)
-	day_night.bulb_material = info["bulb_material"]
+	day_night.glow_material = info["glow_material"]
+	var water: MeshInstance3D = info["water"]
+	day_night.water_material = water.material_override as ShaderMaterial
+	day_night.clouds = info["clouds"]
 	day_night.set_lamps(day_night.lamps_on)
+	faces = int(info["faces"])
+	build_ms = Time.get_ticks_msec() - t0
 
 
-## Graphics levels (GDD 4.3): Low = no shadows, 20 NPC, no waves, 3D scale 0.75, per-vertex light.
+## Graphics levels (GDD 4.3): Low = no shadows, 20 NPC, no waves, 3D scale 0.75, per-vertex light,
+## no fog/glow/clouds/flowers. Medium adds sun shadows, fog, glow, water shader; High adds waves.
 func apply_graphics(new_level: int) -> void:
 	var rebuild := new_level != level
 	level = new_level
 	Settings.graphics_level = new_level
 	day_night.set_shadows(level >= 1)
+	day_night.set_effects(level >= 1)
 	npcs.max_visible = [20, 40, 60][level]
-	npcs.low = level == 0
+	npcs.set_low(level == 0)
 	var vp := get_viewport()
 	vp.scaling_3d_scale = 0.75 if level == 0 else 1.0
 	if rebuild:

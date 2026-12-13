@@ -81,8 +81,10 @@ func _spawn_named() -> void:
 		var info: Dictionary = roles.get(id, {})
 		var seg: String = ROLE_SEGMENT.get(str(info.get("role", "")), "named")
 		var v := Prims.hash01(c.x, c.y, 11)
+		var elder := id.begins_with("ong_") or id.begins_with("ba_") or id.begins_with("bac_")
 		named.append({"id": id, "name": str(info.get("name", id)), "pos": map.cell_to_world(c) + Vector3(v - 0.5, 0, 0.6 - v),
-			"yaw": v * TAU, "segment": seg, "node": null, "emotion": "neutral"})
+			"yaw": v * TAU, "segment": seg, "node": null, "emotion": "neutral",
+			"look": CharacterBuilder.look_for(seg, hash(id), elder)})
 
 
 func emotion_of(id: String) -> String:
@@ -187,7 +189,8 @@ func _spawn(o: Dictionary) -> void:
 	if path.is_empty():
 		return
 	var a := {"pos": path[0], "path": path, "shop": shop, "segment": str(o["segment"]), "district": district,
-		"mode": "in" if shop != "" else "wander", "wait": 0.0, "ph": rng.randf() * 10.0, "yaw": 0.0, "node": null, "emotion": ""}
+		"mode": "in" if shop != "" else "wander", "wait": 0.0, "ph": rng.randf() * 10.0, "yaw": 0.0,
+		"look": CharacterBuilder.look_for(str(o["segment"]), rng.randi()), "node": null, "emotion": ""}
 	agents.append(a)
 
 
@@ -305,7 +308,7 @@ func _update_visibility() -> void:
 func _acquire(e: Dictionary) -> void:
 	var n: Node3D
 	if _pool.is_empty():
-		n = CharacterBuilder.make(Color.WHITE, low)
+		n = CharacterBuilder.make(e["look"], low)
 		var icon := EmotionIcons.make_sprite()
 		icon.name = "Icon"
 		n.add_child(icon)
@@ -313,8 +316,7 @@ func _acquire(e: Dictionary) -> void:
 	else:
 		n = _pool.pop_back()
 		n.visible = true
-	var col: Color = CharacterBuilder.SEGMENT_COLORS.get(str(e["segment"]), Color.WHITE)
-	(n.get_node("Body") as MeshInstance3D).material_override = CharacterBuilder.mat(col, low)
+	CharacterBuilder.apply_look(n, e["look"], low)
 	e["node"] = n
 
 
@@ -337,6 +339,20 @@ func nearest_named(p: Vector3, max_d: float) -> Dictionary:
 			bd = d
 			best = n
 	return best
+
+
+## Graphics level changed: rebuild pooled people (limbs are merged on Low).
+func set_low(v: bool) -> void:
+	if v == low:
+		return
+	low = v
+	for e: Dictionary in named:
+		_release(e)
+	for a: Dictionary in agents:
+		_release(a)
+	for n in _pool:
+		n.queue_free()
+	_pool.clear()
 
 
 func visible_count() -> int:

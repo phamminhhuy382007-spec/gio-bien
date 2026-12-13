@@ -93,11 +93,7 @@ func height_at(c: Vector2i) -> float:
 	var b := building_at(c)
 	if b.is_empty():
 		return 0.0
-	return building_height(b) + 1.6
-
-
-static func building_height(b: Dictionary) -> float:
-	return 3.0 * int(b.get("floors", 1))
+	return VoxelTown.building_top(b)
 
 
 func door_cell(b: Dictionary) -> Vector2i:

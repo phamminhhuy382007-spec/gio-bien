@@ -1,4 +1,4 @@
-class_name VirtualJoystick
+class_name TouchJoystick
 extends Control
 ## Drawing of the virtual joystick (left half of the screen, GDD 5). Touch handling is done by the
 ## world, which calls press/drag/release; this control only draws and reports the vector.

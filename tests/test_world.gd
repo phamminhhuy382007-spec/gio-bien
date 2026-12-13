@@ -182,3 +182,63 @@ func test_camera_pulls_in_when_a_house_blocks() -> void:
 	assert_eq(rig.clear_distance(door, Vector3.UP, 18.0), 18.0)
 	rig.camera.free()
 	rig.free()
+
+
+func test_voxel_town_keeps_walkable_tiles_clear() -> void:
+	var town := VoxelTown.new(map)
+	var g := town.build()
+	assert_gt(g.solid_count, 10000)
+	var blocked := 0
+	for y in map.size:
+		for x in map.size:
+			var c := Vector2i(x, y)
+			if not map.is_walkable(c):
+				continue
+			# where people walk, nothing solid stands between 0 and 2 m (awnings hang at 3 m)
+			for bz in range(y * VoxelTown.B, y * VoxelTown.B + VoxelTown.B):
+				for bx in range(x * VoxelTown.B, x * VoxelTown.B + VoxelTown.B):
+					for by in range(0, 2):
+						if g.get_block(bx, by, bz) != 0:
+							blocked += 1
+	assert_eq(blocked, 0, "blocks inside walkable tiles")
+	# every building has walls and a roof inside its own tiles
+	for b: Dictionary in map.buildings:
+		var cx := int(b["x"]) * VoxelTown.B + 1
+		var cz := int(b["y"]) * VoxelTown.B + 1
+		assert_ne(g.get_block(cx, 1, cz), 0, str(b["id"]))
+		var top := float(g.top(cx + 2, cz + 2) + 1)
+		assert_gt(top, float(int(b.get("floors", 1)) * VoxelTown.FLOOR_H), str(b["id"]))
+		assert_true(top <= VoxelTown.building_top(b) + 0.01, str(b["id"]))
+
+
+func test_voxel_mesher_culls_hidden_faces_and_shades_corners() -> void:
+	var g := VoxelGrid.new(Vector3i(-2, -2, -2), Vector3i(8, 8, 8))
+	g.fill(Vector3i(0, 0, 0), Vector3i(1, 1, 1), 1)   # 2×2×2 cube: 24 outer faces, bottom skipped
+	g.set_block(0, 2, 0, 1)                          # one block on top: makes concave corners
+	g.set_block(3, 0, 0, 2)                          # glowing block on its own: 5 faces
+	var m := VoxelMesher.new(g, {1: {"color": Color(1, 1, 1), "noise": 0.0}, 2: {"color": Color(1, 0, 0), "glow": true}})
+	var out := m._chunk(0, 0)
+	assert_eq(int(out["faces"]), 24 + 5)
+	var mesh: ArrayMesh = out["mesh"]
+	assert_eq(mesh.get_surface_count(), 2)
+	# a corner shared with the neighbouring cube block is darker than a free corner
+	var cols: PackedColorArray = mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	var lo := 1.0
+	var hi := 0.0
+	for c in cols:
+		lo = minf(lo, c.r)
+		hi = maxf(hi, c.r)
+	assert_lt(lo, hi)
+
+
+func test_chibi_meshes_are_cached_per_look() -> void:
+	var look := CharacterBuilder.look_for("tourist", 3)
+	var a := CharacterBuilder.body_mesh(look, false)
+	assert_eq(a, CharacterBuilder.body_mesh(look, false))
+	assert_ne(a, CharacterBuilder.body_mesh(look, true))
+	var n := CharacterBuilder.make(look, false)
+	assert_true(n.get_node("Body").has_node("LegL"))
+	n.free()
+	var lowp := CharacterBuilder.make(look, true)
+	assert_false(lowp.get_node("Body").has_node("LegL"))
+	lowp.free()

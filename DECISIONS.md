@@ -14,6 +14,8 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Mốc 2: xong phần code (2026-12-13), chờ người kiểm tra (FPS web/Android, cảm giác điều khiển).
   - 96 test pass (12 test mới trong `tests/test_world.gd`).
   - Máy HUY (RX 7600, desktop): mức Thấp, x4, tự chơi 75 giây không lỗi, khoảng 200 FPS. Chưa đo trên web và điện thoại thật.
+  - Đổi phong cách đồ họa theo yêu cầu của người dùng (2026-12-13): cảnh vật kiểu khối vuông có hiệu ứng ánh sáng, nhân vật chibi tròn. Người dùng cũng yêu cầu tự làm tiếp các mốc, không dừng chờ duyệt từng mốc, gom việc [NGƯỜI KIỂM TRA] báo một lần.
+  - Sau khi đổi: mức Thấp 54 draw call, khoảng 72 nghìn tam giác mỗi khung; mức Cao 353 draw call, khoảng 344 nghìn (gồm bóng đổ). Dựng thị trấn mất khoảng 0,9 giây trên máy HUY. Bản web (không luồng) 33 MB, chạy được trong trình duyệt.
 
 ## Quyết định Mốc 1
 - Sức sống: dùng đúng công thức GDD với mẫu số 12 tiệm (`shop_norm` = 12). Bản tạm trước dùng 16 để Sức sống ban đầu gần "khoảng 30", nhưng với 16 thì nhóm community không thể đạt 65. Riêng phần tiệm của công thức GDD lúc đầu đã là 11/12 × 35 = 32, nên Sức sống ban đầu thực tế khoảng 47, không phải 30. Chấp nhận lệch này để giữ công thức của GDD.
@@ -46,6 +48,18 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Đèn đường: mọi bóng đèn chung một MultiMesh, bật bằng emission lúc 18:00.
 - HUD tạm (`scripts/ui/hud/hud.gd`) dựng bằng code; bảng đầy đủ làm ở Mốc 3.
 - Lệnh chụp màn hình kiểm tra: `godot_console.exe --path . -- --seed 42 --level 1 --minute 180 --shot <file.png>` (thêm `--days N`, `--npc ID`, `--cell X,Y`, `--yaw/--pitch/--dist`, `--gfx`). Chạy thử: `-- --autoplay --speed 4 --quit-after 60`.
+
+## Đồ họa kiểu khối (thay cho dựng hình Mốc 2 ban đầu)
+- Người dùng muốn "giống kiểu Minecraft có shader" nhưng nhân vật "kiểu chibi", không vuông. Làm phong cách khối riêng của game: không dùng texture, mô hình hay tên của game khác.
+- Cảnh vật: lưới khối 1 m (`scripts/world/voxel/`). 1 ô bản đồ = 4×4 khối, mặt đất là khối ở y = -1 nên người đi ở y = 0. Mỗi tầng nhà cao 4 khối (trước là 3 m), nhà lùi vào 1 khối mỗi phía trong ô của nó. Mái bậc thang tối đa 4 lớp; văn phòng, ngân hàng, trường có mái bằng, lan can và bồn nước.
+- Bộ dựng mesh chỉ vẽ mặt khối giáp không khí, mỗi đỉnh tối đi theo 3 khối kề (che khuất góc), mỗi khối lệch màu nhẹ theo hash. Chia mesh theo vùng 32×32 khối. Cửa sổ và đèn nằm ở surface riêng có emission, bật lúc 18:00.
+- Cây, dừa là khối, chỉ đặt trên ô `T` (ô không đi được). Hoa, xe máy, sạp chợ, dù bãi biển, đèn đường là hộp nhỏ trong MultiMesh. Xe máy và sạp đứng trên ô đi được nhưng người chơi đi xuyên qua được (đồ trang trí, không chặn đường).
+- Hiệu ứng mức Trung bình/Cao: bóng mặt trời, sương theo khoảng cách, glow, tonemap ACES, nắng chiều vàng lúc 17–18h, mây khối trôi, nước có shader (gợn sóng bằng normal, phản chiếu bầu trời theo Fresnel, lấp lánh nắng, trong suốt gần bờ). Mức Cao thêm sóng dịch đỉnh. Mức Thấp: không bóng, không sương, glow, mây, hoa; nước màu phẳng; chân tay nhân vật gộp vào thân (1 draw call mỗi người).
+- Nhân vật chibi: đầu tròn to, tóc, mắt, má hồng, thân và tay chân tròn. Người chơi đội mũ tai bèo trắng, một số người lao động và tiểu thương đội nón lá. Phần đứng yên gộp thành một mesh có màu theo đỉnh, lưu cache theo kiểu dáng. Tay chân vung khi đi (mức Trung bình/Cao).
+- Camera: khi bị nhà che thì nâng góc nhìn trước (tối đa 82°), chỉ kéo gần khi vẫn bị che; kiểm tra thêm 4 điểm cách 0,7 m để không cắt vào tường.
+- Lớp joystick đổi tên thành `TouchJoystick` vì Godot 4.8 đã có lớp dựng sẵn `VirtualJoystick`.
+- Export templates Godot 4.8 cài ở `C:\Tools\Godot\editor_data\export_templates\4.8.stable`. Godot chạy ở chế độ tự chứa (file `C:\Tools\Godot\._sc_`), nên cài đặt editor và dữ liệu `user://` khi chạy từ editor nằm trong `C:\Tools\Godot\editor_data`, không ở AppData.
+- Bản web: preset "Web" trong `export_presets.cfg`, không dùng luồng (chạy được trên hosting thường như GitHub Pages), xuất ra `build/web/` (không commit).
 
 ## Lỗi kỹ thuật đã gặp
 - Renderer Compatibility (Godot 4.8): bật bóng mặt trời thì mặt được chiếu sáng bị cháy trắng (sáng gấp khoảng 10 lần). Cách xử lý: khi bật bóng, nhân năng lượng mặt trời với 0,11 (`DayNight.SHADOW_SUN_K`). Nếu bản Godot sau sửa lỗi này thì bỏ hệ số.

@@ -79,3 +79,52 @@ static func hash01(a: int, b: int, c: int = 0) -> float:
 	var h := (a * 73856093) ^ (b * 19349663) ^ (c * 83492791)
 	h = (h ^ (h >> 13)) * 1274126177
 	return float(absi(h) % 10007) / 10007.0
+
+
+static var _cone: CylinderMesh
+
+
+## Unit cone, base radius 0.5 at y = -0.5, tip at y = 0.5 (nón lá, roof tips).
+static func cone() -> CylinderMesh:
+	if _cone == null:
+		_cone = CylinderMesh.new()
+		_cone.top_radius = 0.0
+		_cone.bottom_radius = 0.5
+		_cone.height = 1.0
+		_cone.radial_segments = 12
+		_cone.rings = 1
+	return _cone
+
+
+## Merge primitive parts into one mesh with vertex colours: parts = [[Mesh, Transform3D, Color], ...].
+static func merge(parts: Array) -> ArrayMesh:
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	for part: Array in parts:
+		var mesh: Mesh = part[0]
+		var xf: Transform3D = part[1]
+		var col: Color = part[2]
+		var nb := xf.basis.inverse().transposed()
+		for s in mesh.get_surface_count():
+			var arr := mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+			var base := verts.size()
+			for i in v.size():
+				verts.append(xf * v[i])
+				norms.append((nb * n[i]).normalized())
+				cols.append(col)
+			var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+			for i in ix.size():
+				idx.append(base + ix[i])
+	var out := []
+	out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_VERTEX] = verts
+	out[Mesh.ARRAY_NORMAL] = norms
+	out[Mesh.ARRAY_COLOR] = cols
+	out[Mesh.ARRAY_INDEX] = idx
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
+	return am

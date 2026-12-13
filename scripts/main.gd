@@ -46,7 +46,9 @@ func _ready() -> void:
 
 func _report_and_quit() -> void:
 	print("RUN day=", Game.state.day, " time=", Game.clock_text(), " fps=", Engine.get_frames_per_second(),
-		" visible_npcs=", world.npcs.visible_count(), " agents=", world.npcs.agents.size(), " sent=", world.npcs.stats)
+		" visible_npcs=", world.npcs.visible_count(), " agents=", world.npcs.agents.size(), " faces=", world.faces, " build_ms=", world.build_ms,
+		" draw_calls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		" prims=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " sent=", world.npcs.stats)
 	get_tree().quit()
 
 
