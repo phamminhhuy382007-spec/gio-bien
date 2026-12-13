@@ -88,7 +88,9 @@ func dominant() -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"values": values.duplicate(), "baseline": baseline.duplicate(), "temperament": temperament}
+	return {"values": values.duplicate(), "baseline": baseline.duplicate(), "temperament": temperament,
+		"drift_rate": drift_rate, "trust_drift_rate": trust_drift_rate, "intensity_scale": intensity_scale,
+		"neutral_threshold": neutral_threshold}
 
 
 static func from_dict(d: Dictionary) -> EmotionModel:
@@ -96,4 +98,8 @@ static func from_dict(d: Dictionary) -> EmotionModel:
 	m.values = (d.get("values", {}) as Dictionary).duplicate()
 	m.baseline = (d.get("baseline", {}) as Dictionary).duplicate()
 	m.temperament = str(d.get("temperament", "normal"))
+	m.drift_rate = float(d.get("drift_rate", m.drift_rate))
+	m.trust_drift_rate = float(d.get("trust_drift_rate", m.trust_drift_rate))
+	m.intensity_scale = float(d.get("intensity_scale", m.intensity_scale))
+	m.neutral_threshold = float(d.get("neutral_threshold", m.neutral_threshold))
 	return m

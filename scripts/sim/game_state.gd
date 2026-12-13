@@ -134,11 +134,45 @@ static func from_dict(d: Dictionary) -> GameState:
 	return s
 
 
-## JSON round trip that keeps ints as ints (used by save files and tests).
+## JSON round trip that keeps ints as ints (JSON.from_native) and floats bit-exact, so a loaded game
+## continues exactly like the original (used by save files and tests).
 static func to_json(state: GameState) -> String:
-	return JSON.stringify(JSON.from_native(state.to_dict()), "", true, true)
+	return JSON.stringify(JSON.from_native(_exact(state.to_dict())), "", true, true)
 
 
 static func from_json(text: String) -> GameState:
 	var parsed: Variant = JSON.parse_string(text)
-	return from_dict(JSON.to_native(parsed))
+	return from_dict(_unexact(JSON.to_native(parsed)))
+
+
+## Floats become "x:<16 hex digits of the IEEE-754 double>".
+static func _exact(v: Variant) -> Variant:
+	if v is float:
+		return "x:" + PackedFloat64Array([v]).to_byte_array().hex_encode()
+	if v is Dictionary:
+		var d := {}
+		for k: Variant in (v as Dictionary).keys():
+			d[k] = _exact(v[k])
+		return d
+	if v is Array:
+		var a: Array = []
+		for e: Variant in v:
+			a.append(_exact(e))
+		return a
+	return v
+
+
+static func _unexact(v: Variant) -> Variant:
+	if v is String and (v as String).begins_with("x:") and (v as String).length() == 18:
+		return (v as String).substr(2).hex_decode().decode_double(0)
+	if v is Dictionary:
+		var d := {}
+		for k: Variant in (v as Dictionary).keys():
+			d[k] = _unexact(v[k])
+		return d
+	if v is Array:
+		var a: Array = []
+		for e: Variant in v:
+			a.append(_unexact(e))
+		return a
+	return v

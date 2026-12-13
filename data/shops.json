@@ -1,13 +1,13 @@
 {
   "shops": [
-    {"id": "tiem_banh", "name": {"vi": "Tiệm bánh cô Ba", "en": "Auntie Ba's Bakery"}, "owner": "co_ba", "district": "old_market", "base_revenue": 420000, "fixed_cost": 395000, "cash": 650000, "jobs": 1, "borrowed_from_grandma": true},
+    {"id": "tiem_banh", "name": {"vi": "Tiệm bánh cô Ba", "en": "Auntie Ba's Bakery"}, "owner": "co_ba", "district": "old_market", "base_revenue": 420000, "fixed_cost": 427000, "cash": 500000, "jobs": 1, "borrowed_from_grandma": true},
     {"id": "tap_hoa", "name": {"vi": "Tạp hóa bác Tư", "en": "Uncle Tu's Grocery"}, "owner": "bac_tu", "district": "old_market", "base_revenue": 700000, "fixed_cost": 560000, "cash": 1500000, "jobs": 1, "borrowed_from_grandma": false},
     {"id": "pho", "name": {"vi": "Phở chú Lâm", "en": "Uncle Lam's Phở"}, "owner": "chu_lam", "district": "old_market", "base_revenue": 600000, "fixed_cost": 490000, "cash": 1200000, "jobs": 1, "borrowed_from_grandma": true},
-    {"id": "hoa", "name": {"vi": "Tiệm hoa chị Hồng", "en": "Hong's Flowers"}, "owner": "chi_hong", "district": "old_market", "base_revenue": 300000, "fixed_cost": 288000, "cash": 300000, "jobs": 1, "borrowed_from_grandma": true},
+    {"id": "hoa", "name": {"vi": "Tiệm hoa chị Hồng", "en": "Hong's Flowers"}, "owner": "chi_hong", "district": "old_market", "base_revenue": 300000, "fixed_cost": 317000, "cash": 250000, "jobs": 1, "borrowed_from_grandma": true},
     {"id": "sua_xe", "name": {"vi": "Sửa xe anh Phát", "en": "Phat's Repairs"}, "owner": "anh_phat", "district": "old_market", "base_revenue": 350000, "fixed_cost": 290000, "cash": 600000, "jobs": 1, "borrowed_from_grandma": false},
-    {"id": "sach", "name": {"vi": "Tiệm sách ông Thiện", "en": "Mr Thien's Books"}, "owner": "ong_thien", "district": "old_market", "base_revenue": 260000, "fixed_cost": 252000, "cash": 320000, "jobs": 1, "borrowed_from_grandma": false},
-    {"id": "may", "name": {"vi": "Tiệm may cô Loan", "en": "Loan's Tailor"}, "owner": "co_loan", "district": "old_market", "base_revenue": 280000, "fixed_cost": 262000, "cash": 420000, "jobs": 1, "borrowed_from_grandma": true},
-    {"id": "do_bien", "name": {"vi": "Đồ biển anh Hải", "en": "Hai's Beach Shop"}, "owner": "anh_hai", "district": "old_market", "base_revenue": 380000, "fixed_cost": 340000, "cash": 380000, "jobs": 1, "borrowed_from_grandma": false, "tourist_dependent": true},
+    {"id": "sach", "name": {"vi": "Tiệm sách ông Thiện", "en": "Mr Thien's Books"}, "owner": "ong_thien", "district": "old_market", "base_revenue": 260000, "fixed_cost": 275000, "cash": 300000, "jobs": 1, "borrowed_from_grandma": false},
+    {"id": "may", "name": {"vi": "Tiệm may cô Loan", "en": "Loan's Tailor"}, "owner": "co_loan", "district": "old_market", "base_revenue": 280000, "fixed_cost": 296000, "cash": 350000, "jobs": 1, "borrowed_from_grandma": true},
+    {"id": "do_bien", "name": {"vi": "Đồ biển anh Hải", "en": "Hai's Beach Shop"}, "owner": "anh_hai", "district": "old_market", "base_revenue": 380000, "fixed_cost": 418000, "cash": 350000, "jobs": 1, "borrowed_from_grandma": false, "tourist_dependent": true},
     {"id": "ca", "name": {"vi": "Sạp cá dì Mười", "en": "Aunt Muoi's Fish Stall"}, "owner": "di_muoi", "district": "old_market", "base_revenue": 450000, "fixed_cost": 382000, "cash": 700000, "jobs": 1, "borrowed_from_grandma": false}
   ]
 }

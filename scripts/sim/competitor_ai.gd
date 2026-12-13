@@ -18,7 +18,7 @@ static func threat_level(player_share: float, bal: Dictionary) -> float:
 	return clampf(player_share * float(c["threat_scale"]), 0.0, float(c["threat_max"]))
 
 
-## ctx: {threat, cash, day, last_tactic_day: Dictionary tactic->day, owner_trust, blocked: Array of tactic ids}
+## ctx: {threat, cash, day, last_tactic_day: Dictionary tactic->day, last_any_day, owner_trust, blocked: Array of tactic ids}
 ## Returns the tactic id or "" when none scores above the threshold.
 static func choose_tactic(weights: Dictionary, tactics: Array, ctx: Dictionary, bal: Dictionary) -> String:
 	var c: Dictionary = bal["competitor"]
@@ -27,6 +27,9 @@ static func choose_tactic(weights: Dictionary, tactics: Array, ctx: Dictionary, 
 	var last: Dictionary = ctx.get("last_tactic_day", {})
 	var blocked: Array = ctx.get("blocked", [])
 	var day := int(ctx["day"])
+	# One tactic per rival at most every `cooldown` days (and each tactic has the same cooldown).
+	if day - int(ctx.get("last_any_day", -99)) < int(c["cooldown"]):
+		return ""
 	for t: Dictionary in tactics:
 		var id := str(t["id"])
 		if blocked.has(id):

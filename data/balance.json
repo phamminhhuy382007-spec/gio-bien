@@ -93,12 +93,12 @@
     "w_jobs": 0.25,
     "w_tourist": 0.20,
     "w_trust": 0.20,
-    "shop_norm": 16,
-    "jobs_norm": 40,
+    "shop_norm": 12,
+    "jobs_norm": 45,
     "tourist_norm": 200,
-    "tourists_base_per_day": 25,
-    "vendor_thriving_ratio": 1.15,
-    "festival_legacy_mult": 1.6
+    "tourists_base_per_day": 20,
+    "vendor_thriving_ratio": 1.25,
+    "festival_legacy_mult": 2.0
   },
   "shops": {
     "revenue_base": 0.6,
@@ -113,6 +113,7 @@
   "competitor": {
     "tactic_threshold": 0.5,
     "cooldown": 3,
+    "tactics_start_day": 8,
     "dirty_trust": 65,
     "dirty_mult": 0.3,
     "price_down_min": 0.03,
@@ -141,7 +142,9 @@
   },
   "ethics": {
     "start": 30,
-    "valid_response": 5
+    "valid_response": 5,
+    "min": 0,
+    "max": 100
   },
   "inspection": {
     "plastic_daily_chance": 0.2,

@@ -147,6 +147,11 @@ func pay_back(amount: int) -> void:
 	state.today["repay"] = int(state.today["repay"]) + amount
 
 
+func add_ethics(d: int) -> void:
+	var e: Dictionary = bal["ethics"]
+	state.ethics_score = clampi(state.ethics_score + d, int(e["min"]), int(e["max"]))
+
+
 func total_expense() -> int:
 	var s := 0
 	for k: String in (state.today["expense"] as Dictionary).keys():
@@ -227,8 +232,11 @@ func start_day() -> void:
 				s.festival["happened"] = true
 				s.quests["Q8"] = "done"
 				s.knowledge_points += 1
+				# communityTrust +10 that lasts: raise both the value and the baseline trust drifts back to.
 				for nid: String in db["npcs"]["community"]:
-					s.npc(nid).add("trust", float(bal["festival"]["trust_bonus"]))
+					var m := s.npc(nid)
+					m.add("trust", float(bal["festival"]["trust_bonus"]))
+					m.baseline["trust"] = minf(100.0, float(m.baseline.get("trust", 0.0)) + float(bal["festival"]["trust_bonus"]))
 				verbose_events.append("festival")
 			elif bool(s.festival["started"]):
 				s.festival["failed"] = true
@@ -761,7 +769,7 @@ func _day_summary(profit: int) -> Dictionary:
 		"tactics": (s.today["tactics"] as Array).duplicate(), "policies_new": (s.today["policies_new"] as Array).duplicate(),
 		"closed_today": (s.today["closed_today"] as Array).duplicate(), "spoiled": s.today["spoiled"],
 		"cash_start": int(s.today["cash_start"]), "income": total_income(), "repay": int(s.today["repay"]),
-		"notes": (s.today["notes"] as Array).duplicate(),
+		"notes": (s.today["notes"] as Array).duplicate(), "sold": (s.today["sold"] as Dictionary).duplicate(),
 	}
 
 
@@ -881,6 +889,8 @@ func _update_competitors() -> void:
 			theirs += int(cseg.get(seg, 0))
 		var share := float(mine) / maxf(1.0, float(mine + theirs))
 		var threat := CompetitorAI.threat_level(share, bal)
+		if s.day < int(bal["competitor"]["tactics_start_day"]):
+			continue
 		var blocked: Array = []
 		if cid == "song" and bool(s.flags["hanh_plan"]):
 			blocked.append("price_war")
@@ -890,6 +900,7 @@ func _update_competitors() -> void:
 			blocked.append("grab_lot")
 		var tactic := CompetitorAI.choose_tactic(c["weights"], db["tactics"]["tactics"], {
 			"threat": threat, "cash": int(cs["cash"]), "day": s.day, "last_tactic_day": cs["last_tactic_day"],
+			"last_any_day": int(cs.get("last_any_tactic_day", -99)),
 			"owner_trust": s.trust_of(str(c["owner"])), "blocked": blocked}, bal)
 		if tactic != "":
 			_apply_tactic(cid, tactic)
@@ -900,6 +911,7 @@ func _apply_tactic(cid: String, tactic: String) -> void:
 	var cs: Dictionary = s.competitors[cid]
 	var t: Dictionary = idx["tactics"][tactic]
 	(cs["last_tactic_day"] as Dictionary)[tactic] = s.day
+	cs["last_any_tactic_day"] = s.day
 	cs["cash"] = int(cs["cash"]) - int(t["cost"])
 	s.today["tactics"].append(cid + ":" + tactic)
 	s.tactic_log.append({"day": s.day, "competitor": cid, "tactic": tactic})
@@ -965,7 +977,7 @@ func respond_tactic(cid: String, tactic: String, response: String) -> void:
 	s.add_log("tactic_response", {"competitor": cid, "tactic": tactic, "response": response})
 	if not (t["responses"] as Array).has(response):
 		return
-	s.ethics_score += int(bal["ethics"]["valid_response"])
+	add_ethics(int(bal["ethics"]["valid_response"]))
 	var cs: Dictionary = s.competitors[cid]
 	var days := int(bal["competitor"]["valid_response_days"])
 	var bonus := float(bal["competitor"]["valid_response_bonus"])
@@ -1025,12 +1037,12 @@ func cmd_unethical(cid: String, kind: String) -> Dictionary:
 		spend("fines", int(u["fine"]))
 		for seg: String in s.reputation.keys():
 			_rep_add(seg, -float(u["rep_loss"]))
-		s.ethics_score += int(u["ethics_caught"])
+		add_ethics(int(u["ethics_caught"]))
 		for nid: String in s.npcs.keys():
 			if not nid.begins_with("staff_"):
 				s.npc(nid).add("trust", -float(u["trust_loss"]))
 	else:
-		s.ethics_score += int(u["ethics_uncaught"])
+		add_ethics(int(u["ethics_uncaught"]))
 	s.npc(str(idx["competitors"][cid]["owner"])).appraise(-0.6, true, 0.4)
 	s.unethical_log.append({"day": s.day, "competitor": cid, "kind": kind, "caught": caught})
 	s.add_log("tactic_response", {"competitor": cid, "response": "unethical_" + kind, "caught": caught})
@@ -1380,7 +1392,7 @@ func _final_vote() -> void:
 
 func _settle_debt() -> void:
 	var s := state
-	var q7 := s.quests.get("Q7", "") == "done"
+	var q7: bool = str(s.quests.get("Q7", "")) == "done"
 	var res := Bank.settle_final(s.cash, s.debt, q7, s.vitality, bal)
 	var paid := int(res["paid"])
 	if paid > 0:
@@ -2069,6 +2081,11 @@ func cmd_negotiate(price: int, clauses: Array) -> Dictionary:
 	var res := Negotiation.evaluate(price, clauses, db["endings"]["negotiation_clauses"], has_ev, bal)
 	s.add_log("negotiation", {"price": price, "clauses": clauses, "accepted": res["accepted"], "final": res["price"]})
 	return res
+
+
+func cmd_paper_cups(on: bool) -> void:
+	state.flags["paper_cups"] = on
+	state.add_log("supplier_choice", {"product": "cups", "paper": on})
 
 
 func buy_pos() -> void:

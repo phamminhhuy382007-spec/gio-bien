@@ -45,6 +45,7 @@ static func load_all(force: bool = false) -> Dictionary:
 	var db := {}
 	for key: String in FILES.keys():
 		db[key] = load_json(FILES[key])
+	_normalize(db)
 	var errors := validate(db)
 	for e in errors:
 		push_error("DataDB: " + e)
@@ -62,6 +63,18 @@ static func load_json(path: String) -> Dictionary:
 		push_error("DataDB: invalid JSON in %s" % path)
 		return {}
 	return parsed
+
+
+## JSON numbers are floats; day lists are compared with Array.has(int), which does not match 24.0,
+## so day lists become int arrays here.
+static func _normalize(db: Dictionary) -> void:
+	var t: Dictionary = (db.get("balance", {}) as Dictionary).get("time", {})
+	for key: String in ["council_days", "festival_days", "offer_days"]:
+		if t.has(key):
+			var out: Array = []
+			for v: Variant in t[key]:
+				out.append(int(v))
+			t[key] = out
 
 
 ## Returns a list of human-readable errors (empty when everything is fine).
