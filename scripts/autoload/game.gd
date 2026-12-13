@@ -14,7 +14,12 @@ signal phase_changed(phase: String)
 signal day_opened                      # 08:00, today.visits is ready
 signal day_finished(summary: Dictionary)
 signal game_over(ending: String)
+signal place_changed(building_id: String)  # "" = back in town
 signal interacted(kind: String, id: String)
+signal council_called(final: bool)     # 19:00 on council days (7, 14, 21) and the final session (28)
+signal minutes_spent(minutes: int)     # research actions that take game time
+
+const COUNCIL_MIN := 780               # 19:00
 
 const SECONDS_PER_GAME_HOUR := 10.0
 const SPEEDS: Array[int] = [1, 2, 4]
@@ -41,14 +46,25 @@ func new_game(seed_value: int = 0) -> void:
 		seed_value = Settings.seed_value if Settings.seed_value != 0 else randi_range(1, 999999)
 	runner = DayRunner.new(db)
 	state = runner.new_state(seed_value)
+	runner.strategy = PlayerStrategy.new()
 	GameLog.clear()
 	_begin_day()
 
 
-## Optional automatic player (headless tools, --autoplay).
-func set_strategy(kind: String) -> void:
-	if runner != null:
-		runner.strategy = SimStrategy.new(kind) if kind != "" else null
+## Automatic answers (--autoplay, --days): PlayerStrategy asks the UI, which then answers like `kind`.
+## "" = the human player. `direct` = answer inside the sim without the UI (fast-forwarding days).
+func set_strategy(kind: String, direct: bool = false) -> void:
+	if runner == null:
+		return
+	if direct and kind != "":
+		runner.strategy = SimStrategy.new(kind)
+	else:
+		runner.strategy = PlayerStrategy.new(kind)
+
+
+func auto_kind() -> String:
+	var ps := runner.strategy as PlayerStrategy if runner != null else null
+	return ps.auto.kind if ps != null and ps.auto != null else ""
 
 
 func hour() -> int:
@@ -75,8 +91,17 @@ func _begin_day() -> void:
 
 
 func start_day() -> void:
-	if phase == "prep":
+	if phase == "prep" and runner.pending_of("event").is_empty():
 		_set_phase("running")
+
+
+## Research and errands take game time (GDD 8). Only while the day is running; stops at 21:00.
+func spend_minutes(n: int) -> bool:
+	if phase != "running" or minute >= int(DayRunner.CLOSE_MIN):
+		return false
+	_advance_to(mini(minute + n, int(DayRunner.CLOSE_MIN)))
+	minutes_spent.emit(n)
+	return true
 
 
 func set_speed(s: int) -> void:
@@ -98,7 +123,7 @@ func _set_phase(p: String) -> void:
 func _process(delta: float) -> void:
 	if runner == null:
 		return
-	if phase == "prep" and autoplay:
+	if phase == "prep" and autoplay and not paused:
 		start_day()
 	if phase != "running" or paused:
 		return
@@ -112,9 +137,12 @@ func _process(delta: float) -> void:
 
 ## Fixed 1-minute steps, independent of the frame rate (GDD 6).
 func _advance_to(target: int) -> void:
-	while minute < target and phase == "running":
+	while minute < target and phase == "running" and not paused:
 		minute += 1
 		state.minute = minute
+		if minute == COUNCIL_MIN and _council_tonight():
+			paused = true  # the council room opens; the UI unpauses when it closes
+			council_called.emit(state.day == int(runner.bal["time"]["final_day"]))
 		if minute >= int(DayRunner.OPEN_MIN) and not _opened:
 			_opened = true
 			if not state.sold:
@@ -142,15 +170,28 @@ func _finish_day() -> void:
 	_begin_day()
 
 
+func _council_tonight() -> bool:
+	if state.sold and state.day != int(runner.bal["time"]["final_day"]):
+		return false
+	if state.day == int(runner.bal["time"]["final_day"]):
+		return not bool(state.today.get("final_done", false))
+	return runner.is_council_day() and not bool(state.today.get("council_done", false)) \
+		and not runner.session_proposals(state.day).is_empty()
+
+
 ## Runs a whole day at once (tests, tools). Same result as letting the clock run.
 func run_day() -> Dictionary:
 	if runner == null or runner.is_over():
 		return {}
+	if not runner.pending_of("event").is_empty():
+		runner.resolve_event("none")  # no UI here: an open question counts as no answer
 	start_day()
 	var out := {}
 	var cb := func(s: Dictionary) -> void: out.merge(s)
 	day_finished.connect(cb, CONNECT_ONE_SHOT)
-	_advance_to(int(DayRunner.DAY_MINUTES))
+	while phase == "running" and out.is_empty():
+		_advance_to(int(DayRunner.DAY_MINUTES))
+		paused = false  # no council room without a UI: the session runs at 22:00
 	return out
 
 
@@ -160,6 +201,7 @@ func load_game(path: String = SaveSystem.AUTO_PATH) -> bool:
 		return false
 	runner = DayRunner.new(db)
 	runner.state = s
+	runner.strategy = PlayerStrategy.new()
 	state = s
 	_begin_day()
 	return true

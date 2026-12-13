@@ -45,3 +45,560 @@ NPC_LINE_ANGER,Cháu làm vậy là không được đâu.,That was not right of
 NPC_LINE_FEAR,Không biết rồi thị trấn mình sẽ ra sao.,I wonder what will happen to our town.
 NPC_LINE_TRUST,Có chuyện gì cứ nói với cô chú nhé.,Come to me if you need anything.
 NPC_LINE_NEUTRAL,Chào cháu.,Hello there.
+HUD_COUNTER,Quầy,Counter
+HUD_NOTEBOOK,Sổ tay,Notebook
+HUD_MAP,Bản đồ,Map
+HUD_PHONE,Điện thoại,Phone
+HUD_MENU,Menu,Menu
+HUD_BELL,Tin (%d),News (%d)
+HUD_BELL_NONE,Tin,News
+WEATHER_SUN,Nắng,Sunny
+WEATHER_CLOUD,Nhiều mây,Cloudy
+WEATHER_WIND,Gió nhẹ,Breezy
+WEATHER_RAIN,Mưa lớn,Heavy rain
+PHASE_SOLD,Đã bán quán,Shop sold
+BTN_OK,Được,OK
+BTN_ADD,Thêm,Add
+BTN_REMOVE,Bỏ,Remove
+YES,có,yes
+NO,chưa,no
+TOAST_NOT_NOW,Việc này chỉ làm được khi quán đang mở cửa (8:00–21:00).,You can only do this while the shop is open (8:00–21:00).
+TOAST_NO_CASH,Không đủ tiền mặt.,Not enough cash.
+NOTE_TACTIC,%s dùng chiêu: %s,%s used a tactic: %s
+NOTE_CLOSED,%s đã đóng cửa,%s has closed down
+NOTE_STAFF_QUIT,%s xin nghỉ việc,%s is quitting
+NOTE_POLICY,Bảng tin: %s,Bulletin: %s
+NOTE_CONCEPT,Sổ tay của bà mở trang mới: %s,New page in Grandma's notebook: %s
+NOTE_LETTER,Có thư mới của bà trong Sổ tay,A new letter from Grandma is in the notebook
+NOTE_QUEST,%s nhờ việc: %s,%s asks for help: %s
+Q_EVENT_TITLE,Sự cố: %s,Incident: %s
+Q_TACTIC_TITLE,Đối thủ: %s,Rival: %s
+Q_OFFER_TITLE,Lời đề nghị của Hải Long,Hai Long's offer
+Q_QUIZ_TITLE,Câu hỏi cuối ngày,End-of-day question
+Q_CONCEPT,Khái niệm liên quan: %s,Related idea: %s
+Q_CHOSEN,Đã chọn: %s,Chosen: %s
+Q_TACTIC_DESC,%s vừa dùng chiêu: %s.,%s just used a tactic: %s.
+Q_TACTIC_ASK,Bạn phản ứng thế nào?,How do you respond?
+RESP_NONE,Không làm gì,Do nothing
+Q_DIRTY_HINT,"Hoặc chơi bẩn lại. Có lợi trước mắt, nhưng 40% bị phát hiện: phạt 2 triệu, mất danh tiếng và lòng tin.","Or fight dirty. It helps for a while, but there is a 40% chance of being caught: a 2 million fine, lost reputation and trust."
+Q_DIRTY_CAUGHT,Bị phát hiện! Quán bị phạt và mọi người mất lòng tin.,Caught! The shop is fined and people lose trust.
+Q_DIRTY_DONE,"Đã làm. Không ai phát hiện, nhưng lương tâm thì biết.","Done. Nobody found out, but you know."
+Q_OFFER_DESC,"Ông Đức của công ty Hải Long muốn mua quán với giá %s. Bán thì trả được nợ ngay, nhưng quán của bà sẽ thành một phần dự án resort. Bạn có thể đòi thêm tối đa 2 điều khoản, mỗi điều khoản làm giá giảm.","Mr Duc of Hai Long wants to buy the shop for %s. Selling pays the debt at once, but Grandma's shop becomes part of the resort project. You may ask for up to 2 clauses; each one lowers the price."
+Q_OFFER_CLAUSES,Điều khoản đòi thêm:,Clauses to ask for:
+Q_OFFER_PRICE,Giá sau điều khoản: %s,Price with these clauses: %s
+Q_OFFER_HINT,"Ông Đức chỉ chịu giảm tổng cộng tối đa 12 triệu, hoặc 15 triệu nếu bạn có khảo sát từ 20 người cho thấy dân phản đối resort.","Mr Duc accepts at most 12 million off in total, or 15 million if you have a survey of 20+ people showing residents oppose the resort."
+Q_OFFER_ACCEPT,Bán với các điều khoản này,Sell with these clauses
+Q_OFFER_DECLINE,"Từ chối, giữ quán","Decline, keep the shop"
+Q_OFFER_SOLD,Đã bán quán với giá %s,Shop sold for %s
+Q_OFFER_REFUSED,Ông Đức không chấp nhận. Quán vẫn là của bạn.,Mr Duc refused. The shop is still yours.
+OFFER_DECLINED,đã từ chối,declined
+OFFER_SOLD,đã bán,sold
+QUIZ_RIGHT,Đúng rồi! +1 điểm kiến thức,Correct! +1 knowledge point
+QUIZ_WRONG,Chưa đúng. Xem cách tính:,Not quite. Here is how:
+QUIZ_SKIP,Bỏ qua,Skip
+QUIZ_EXPLAIN_PROFIT,Lợi nhuận = doanh thu − tổng chi phí.,Profit = revenue − total costs.
+QUIZ_EXPLAIN_BREAKEVEN,"Số ly hòa vốn = chi phí cố định ÷ (giá bán − giá vốn), làm tròn lên.","Break-even cups = fixed costs ÷ (price − unit cost), rounded up."
+QUIZ_EXPLAIN_MARGIN,Biên lợi nhuận = (giá bán − giá vốn) ÷ giá bán × 100%.,Margin = (price − unit cost) ÷ price × 100%.
+QUIZ_EXPLAIN_COMPOUND,Lãi kép: nợ sau n ngày = nợ × (1 + lãi suất)^n. Lãi được tính trên cả lãi cũ.,Compound interest: debt after n days = debt × (1 + rate)^n. Interest is charged on past interest too.
+QUIZ_EXPLAIN_CI,"Khoảng tin cậy 95% = trung bình ± 1,96 × độ lệch chuẩn ÷ √n.",95% confidence interval = mean ± 1.96 × sd ÷ √n.
+QUIZ_EXPLAIN_TAX,"Thuế theo doanh thu = doanh thu × 4,5%.",Tax on revenue = revenue × 4.5%.
+QUIZ_EXPLAIN_VITALITY_SHOP,"Mỗi tiệm đóng làm phần cửa hàng giảm 1/12 × 100, nhân trọng số 0,35 trong công thức Sức sống.","Each closed shop lowers the shops part by 1/12 × 100, weighted 0.35 in the Vitality formula."
+EVENT_DESC_MACHINE_BROKEN,Máy pha cà phê hỏng sáng nay. Không có máy thì không bán được cà phê.,"The coffee machine broke this morning. No machine, no coffee."
+EVENT_DESC_MILK_PRICE,Nhà cung cấp tăng giá sữa 30% từ hôm nay.,The supplier raised the milk price by 30% today.
+EVENT_DESC_GROUP_ORDER,Một đoàn 30 khách muốn đặt trước cho buổi trưa.,A group of 30 wants to pre-order for lunch.
+EVENT_DESC_HEAVY_RAIN,"Trời mưa lớn cả ngày, ít người ra đường.","Heavy rain all day, few people go out."
+EVENT_DESC_RAISE_REQUEST,Nhân viên xin tăng lương.,A staff member asks for a raise.
+EVENT_DESC_STAFF_ARGUMENT,Nhân viên cãi nhau với một khách quen.,A staff member argued with a regular customer.
+EVENT_DESC_STAFF_SICK,"Nhân viên bị ốm, hôm nay không đi làm được.",A staff member is sick and cannot work today.
+EVENT_DESC_INFLUENCER,Một người nổi tiếng trên mạng sắp ghé quán.,A social media star is about to visit.
+EVENT_DESC_VENDOR_LOAN,Một tiểu thương ở chợ xin vay gấp 1 triệu.,A market vendor urgently asks to borrow 1 million.
+EVENT_DESC_POWER_CUT,Khu phố mất điện nửa ngày.,The street has a half-day power cut.
+EVOPT_REPAIR,Sửa máy (600.000đ),"Repair it (600,000 VND)"
+EVOPT_NO_COFFEE_TODAY,Ngừng bán cà phê hôm nay,No coffee today
+EVOPT_BUY_NEW,Mua máy mới (2.000.000đ),"Buy a new one (2,000,000 VND)"
+EVOPT_ABSORB,Chịu giá mới,Absorb the cost
+EVOPT_RAISE_PRICE,Tăng giá món có sữa,Raise prices of milk drinks
+EVOPT_CHEAP_SOURCE,Đổi nguồn rẻ (30% hàng kém),Switch to a cheap source (30% poor quality)
+EVOPT_ACCEPT,Nhận đơn,Accept
+EVOPT_DECLINE,Từ chối,Decline
+EVOPT_DELIVERY,Giao hàng tạm,Deliver for the day
+EVOPT_CLOSE_EARLY,Đóng cửa sớm,Close early
+EVOPT_AGREE,Đồng ý,Agree
+EVOPT_REFUSE,Từ chối,Refuse
+EVOPT_HALF,Tăng một nửa,Half of it
+EVOPT_SIDE_STAFF,Bênh nhân viên,Back your staff
+EVOPT_SIDE_CUSTOMER,Bênh khách,Side with the customer
+EVOPT_TALK_PRIVATE,Nói chuyện riêng,Talk in private
+EVOPT_COVER,Tự làm thay (−40% năng lực),Cover yourself (−40% capacity)
+EVOPT_TEMP_WORKER,Thuê thời vụ (300.000đ),"Hire a temp (300,000 VND)"
+EVOPT_SPECIAL,Phục vụ đặc biệt,Special treatment
+EVOPT_NORMAL,Phục vụ bình thường,Serve as usual
+EVOPT_LEND,Cho vay,Lend
+EVOPT_REFER_SUPPORT,Giới thiệu gói hỗ trợ,Refer to the support scheme
+EVOPT_GENERATOR,Thuê máy phát (400.000đ),"Rent a generator (400,000 VND)"
+EVOPT_NO_POWER_ITEMS,Chỉ bán món không cần điện,Sell only items that need no power
+EVOPT_NONE,không trả lời,no answer
+TACTIC_SIGN_PRICE_WAR,"Dấu hiệu: giá bên đó rẻ hơn hẳn, khách quen ít ghé.","Sign: their prices dropped a lot, regulars come less."
+TACTIC_SIGN_COPY_ITEM,Dấu hiệu: menu đối thủ có món giống món mới của bạn.,Sign: the rival's menu has your new item.
+TACTIC_SIGN_FAKE_REVIEW,Dấu hiệu: loạt đánh giá 1 sao giống hệt nhau xuất hiện cùng ngày.,Sign: a batch of identical 1-star reviews on the same day.
+TACTIC_SIGN_RUMOR,Dấu hiệu: người trong phố nhắc tin đồn nguyên liệu bẩn.,Sign: people repeat a rumor about dirty ingredients.
+TACTIC_SIGN_POACH_STAFF,Dấu hiệu: nhân viên kể có người mời làm lương cao hơn 30%.,Sign: staff say someone offered them 30% more pay.
+TACTIC_SIGN_GRAB_LOT,Dấu hiệu: bảng tin báo một lô trống đã có người thuê.,Sign: the bulletin says an empty lot was taken.
+TACTIC_SIGN_REPORT,Dấu hiệu: ủy ban báo sẽ kiểm tra quán trong 2 ngày.,Sign: the town hall will inspect your shop within 2 days.
+TACTIC_SIGN_BOGO,Dấu hiệu: bảng tin quảng cáo mua 1 tặng 1 cuối tuần.,Sign: buy-one-get-one ads for the weekend.
+RESP_DIFFERENTIATE,"Khác biệt hóa (món, không gian riêng)","Differentiate (own items, own space)"
+RESP_LOYALTY_PUSH,Chăm khách quen,Look after regulars
+RESP_SELECTIVE_DISCOUNT,Giảm giá chọn lọc,Selective discounts
+RESP_TALK_OWNER,Nói chuyện thẳng với chủ quán,Talk to the owner
+RESP_IMPROVE_ITEM,Cải tiến món,Improve the item
+RESP_TARGET_OTHER_SEGMENT,Nhắm phân khúc khác,Target another segment
+RESP_REPLY_WITH_EVIDENCE,"Trả lời bình tĩnh, có bằng chứng",Reply calmly with evidence
+RESP_REPORT_PLATFORM,Báo cáo nền tảng (50% được gỡ),Report to the platform (50% removed)
+RESP_INVITE_REAL_REVIEWS,Mời khách thật đánh giá,Invite real customers to review
+RESP_PUBLIC_TEST,Kiểm định công khai,Public quality test
+RESP_RAISE_WAGE,Tăng lương,Raise wages
+RESP_RECOGNIZE,"Ghi nhận, cảm ơn nhân viên",Recognise your staff
+RESP_TRAIN,Đào tạo nhân viên,Train your staff
+RESP_ACT_EARLY,Hành động sớm,Act early
+RESP_CHOOSE_OTHER_LOT,Chọn lô khác,Choose another lot
+RESP_STAY_COMPLIANT,"Rà soát, làm đúng quy định",Check you follow every rule
+RESP_OWN_EVENT,Tổ chức sự kiện riêng,Hold your own event
+PLACE_OBS_TITLE,Điểm quan sát · %s,Observation point · %s
+PLACE_BULLETIN_TITLE,Bảng tin thị trấn,Town bulletin board
+PLACE_REPORT_TITLE,Văn phòng tư vấn,Consultancy office
+PLACE_TOWN_HALL_TITLE,Ủy ban thị trấn,Town hall
+PLACE_OPEN_BANK,Làm việc với ngân hàng,Bank services
+PLACE_OFFER_LINE,Ngày %d: đề nghị %s · %s,Day %d: offer %s · %s
+ROLE_SUPPLIER,Nhà cung cấp,Supplier
+ROLE_RIVAL,Chủ quán đối thủ,Rival owner
+ROLE_HAILONG,Công ty Hải Long,Hai Long company
+ROLE_COUNCIL,Thành viên hội đồng,Council member
+ROLE_BANK,Ngân hàng,Bank
+ROLE_VENDOR,Tiểu thương,Vendor
+TOPIC_BUDGET,Ngân sách mỗi lần mua,Budget per visit
+TOPIC_RESORT_OPINION,Ý kiến về resort (tỉ lệ phản đối),Resort opinion (share against)
+TOPIC_JOBS,Việc làm,Jobs
+TOPIC_ENVIRONMENT,Môi trường,Environment
+TOPIC_EDUCATION,Giáo dục,Education
+TOPIC_DEVELOPMENT,Phát triển,Development
+SURVEY_TITLE,Hỏi khảo sát,Survey
+SURVEY_HINT,"Hỏi những người đang ở khu %s. Mỗi người mất 10 phút, một số người sẽ từ chối, câu trả lời có sai lệch.","Ask people in %s. Each person takes 10 minutes, some refuse, answers are noisy."
+SURVEY_TOPIC,Chủ đề,Topic
+SURVEY_PEOPLE,Số người,People
+SURVEY_DO,Bắt đầu hỏi (%d phút),Start asking (%d min)
+QSTATE_LOCKED,chưa mở,locked
+QSTATE_AVAILABLE,đang nhờ,open
+QSTATE_DONE,đã xong,done
+QSTATE_FAILED,thất bại,failed
+QUEST_HINT_Q1,Chú Năm bán dừa cho quán. Đề xuất giá nhập sao cho chú lời ít nhất 20% trên giá vốn 9.000đ và quán vẫn giữ biên lợi nhuận từ 40% khi bán 30.000đ.,"Uncle Nam sells you coconuts. Offer a price that gives him at least 20% margin over his 9,000 VND cost while the shop keeps a 40% margin selling at 30,000 VND."
+QUEST_HINT_Q2,Cô Hạnh nợ bà 8 triệu. Giúp cô lập kế hoạch trả góp vừa sức: mỗi kỳ từ 500.000đ đến 1.500.000đ.,"Ms Hanh owes Grandma 8 million. Help her plan affordable instalments: 500,000 to 1,500,000 VND each."
+QUEST_HINT_Q3,"Thầy Minh cần khảo sát ít nhất 20 người ở Khu Trường về nhu cầu chỗ học buổi tối (chủ đề Giáo dục), rồi quay lại nộp.",Mr Minh needs a survey of at least 20 people in the School district about an evening study space (Education topic). Then come back.
+QUEST_HINT_Q4,"Cô Ba hỏi vì sao tiệm bánh ế. Đếm lưu lượng ở Chợ Cũ và quan sát một quán đối thủ, rồi quay lại.","Ms Ba wonders why her bakery is quiet. Count traffic in the Old Market and observe a rival, then come back."
+QUEST_HINT_Q5,Tuấn rủ cùng làm Thẻ phố: khách quen tiệm này được ưu đãi ở tiệm khác. Hợp tác hay mỗi người một đường?,Tuan suggests a shared Street Card: regulars of one shop get perks in the others. Cooperate or go alone?
+QUEST_HINT_Q6,Chị Thu hỏi quán dùng bao nhiêu ly trong 7 ngày qua. Ước tính sai không quá 20% là đạt.,Ms Thu asks how many cups the shop used in the last 7 days. Within 20% counts.
+QUEST_HINT_Q7,Anh Quang cần bảng dự báo tiền mặt 7 ngày tới (mỗi ngày một con số) để mở quyền tái cơ cấu nợ.,Mr Quang needs a 7-day cash forecast (one number per day) before he can offer debt restructuring.
+QUEST_HINT_Q8,"Ông Bảo muốn hồi sinh lễ hội biển ngày 24–26: cần 5 chủ tiệm đồng ý, đủ 3 triệu ngân sách và hội đồng cấp phép phiên ngày 21.","Mr Bao wants to revive the sea festival on days 24–26: 5 shop owners must agree, the 3 million budget must be raised and the council must approve it on day 21."
+Q1_PRICE,Giá nhập đề xuất,Proposed price
+Q2_AMOUNT,Mỗi kỳ cô Hạnh trả,Each instalment
+Q5_COOP,Hợp tác làm Thẻ phố,Cooperate on the Street Card
+Q5_ALONE,Mỗi người một đường,Go alone
+Q6_CUPS,Số ly 7 ngày qua,Cups in 7 days
+Q7_DATA,Lợi nhuận trung bình mỗi ngày trong 7 ngày qua: %s,Average daily profit over the last 7 days: %s
+Q8_STATUS,Chủ tiệm đồng ý: %d/%d · Đã góp ngân sách: %s · Hội đồng cấp phép: %s,Owners agreed: %d/%d · Budget raised: %s · Council permit: %s
+Q8_ASK,Mời các chủ tiệm tham gia lễ hội,Invite shop owners to the festival
+Q8_PAY,Góp phần của quán (%s),Pay the shop's share (%s)
+QUEST_SUBMIT,Nộp,Submit
+QUEST_DONE,"Xong nhiệm vụ %s, +1 điểm kiến thức","Quest %s done, +1 knowledge point"
+QUEST_NOT_YET,"Chưa đạt yêu cầu, xem lại gợi ý nhé.","Not there yet, check the hint."
+QUEST_FROM_DAY,Mở từ ngày %d,Opens on day %d
+QUEST_GIVER,Người nhờ: %s,Asked by: %s
+SHOP_OWNER,Chủ: %s · %s,Owner: %s · %s
+SHOP_OPEN,Đang mở cửa,Open
+SHOP_CLOSED,Đã đóng cửa,Closed
+SHOP_TRUST,Tin tưởng bạn,Trusts you
+SHOP_SUPPLIES,Cung cấp cho quán: %s,Supplies you with: %s
+SHOP_GRANDMA,Tiệm này từng mượn tiền bà.,This shop once borrowed from Grandma.
+SHOP_VISIT,Ghé hỏi thăm,Drop by and chat
+SHOP_VISITED,%s vui vì bạn ghé.,%s is glad you came.
+SHOP_ALREADY,Hôm nay bạn đã ghé rồi.,You already visited today.
+SHOP_LEND,Cho vay %s,Lend %s
+SHOP_LENT,Đã cho vay %s (%s),Lent %s (%s)
+SHOP_LEND_HINT,"Cho vay giúp tiệm qua lúc khó, nhưng có thể không đòi lại được.","A loan helps a shop through hard times, but you may not get it back."
+SHOP_CARD_IN,Tiệm đã tham gia Thẻ phố.,This shop is in the Street Card.
+SHOP_CARD_OUT,Tiệm chưa tham gia Thẻ phố (chủ tiệm cần tin bạn từ 60).,Not in the Street Card yet (the owner needs trust 60+).
+SHOP_CARD_INVITE,Mời vào Thẻ phố,Invite to the Street Card
+SHOP_FEST_IN,Chủ tiệm đã đồng ý tham gia lễ hội.,The owner agreed to join the festival.
+SHOP_FEST_OUT,Chủ tiệm chưa tham gia lễ hội.,The owner has not joined the festival.
+RIVAL_NOT_OPEN,Quán sẽ khai trương vào ngày %d.,Opens on day %d.
+RIVAL_OBSERVE,Quan sát quầy (30 phút),Watch the counter (30 min)
+RIVAL_SEEN,Lần quan sát gần nhất: ngày %d,Last observed: day %d
+RIVAL_CUSTOMERS,Khách hôm đó: %d,Customers that day: %d
+RIVAL_PRICE_WAR,Đang phá giá,Price war on
+OBS_HINT,"Đứng đây một giờ đếm người qua lại theo từng nhóm. Số đếm có dao động ngẫu nhiên, đếm nhiều lần sẽ sát hơn.",Stand here for an hour and count passers-by per group. Counts vary by chance; more counts get closer to the truth.
+OBS_COUNT,Đếm người qua lại (1 giờ),Count passers-by (1 hour)
+REPORT_HINT,"Văn phòng bán số liệu dân số thật của một khu, sai số khoảng 5%%. Giá %s một khu.","The office sells true population data for one district, about 5%% error. %s per district."
+REPORT_BUY,Mua báo cáo (%s),Buy report (%s)
+REPORT_LINE,Báo cáo khu %s · ngày %d,Report %s · day %d
+HALL_SCHEDULE,"Hội đồng họp lúc 19:00 các ngày %s, phiên bỏ phiếu cuối lúc 19:00 ngày 28.",The council meets at 19:00 on days %s; the final vote is at 19:00 on day 28.
+HALL_NEXT,Phiên ngày %d sẽ bàn:,Day %d session will discuss:
+BY_CITIZENS,dân đề xuất,citizens
+BY_HAILONG,Hải Long vận động,lobbied by Hai Long
+BY_PLAYER,bạn đề xuất,your proposal
+HALL_TRUST_NEEDED,Niềm tin cộng đồng hiện là %d; cần %d để bạn tự đưa đề xuất.,Community trust is %d; you need %d to make your own proposal.
+HALL_MEMBERS,Thành viên hội đồng (độ tin bạn),Council members (trust in you)
+BULLETIN_POLICIES,Chính sách,Policies
+POL_ACTIVE,đang áp dụng từ ngày %d,in force since day %d
+POL_SOON,có hiệu lực ngày %d,takes effect on day %d
+POLICY_DESC_MIN_WAGE,Lương nhân viên tăng 10%.,Staff wages +10%.
+POLICY_DESC_TAX_PERCENT,"Thuế đổi từ khoán 100.000đ/ngày sang 4,5% doanh thu.","Tax changes from a flat 100,000 VND/day to 4.5% of revenue."
+POLICY_DESC_E_INVOICE,"Phải có máy POS trong 5 ngày, không thì bị phạt 1.500.000đ khi kiểm tra.","A POS machine is needed within 5 days, or a 1,500,000 VND fine at inspection."
+POLICY_DESC_SIDEWALK_BAN,Năng lực phục vụ −20% nếu chưa nâng cấp nội thất.,Service capacity −20% unless the shop was upgraded.
+POLICY_DESC_PLASTIC_LIMIT,Dùng ly nhựa bị phạt 800.000đ mỗi lần kiểm tra.,"Plastic cups are fined 800,000 VND per inspection."
+POLICY_DESC_SUPPORT_PACKAGE,Ngân hàng mở gói vay C lãi thấp cho quán có kế hoạch tốt.,The bank opens low-rate loan C for shops with a good plan.
+POLICY_DESC_ROAD_WORKS,"Một khu sửa đường 5 ngày, người qua lại giảm một nửa.",One district has road works for 5 days; traffic halves.
+POLICY_DESC_POWER_PRICE,Điện nước đắt thêm 15%.,Utilities +15%.
+POLICY_DESC_FOOD_CHECK,"Một nửa số quán sẽ bị kiểm tra, hàng quá hạn bị phạt.",Half the shops get inspected; expired stock is fined.
+BULLETIN_NONE,Chưa có chính sách nào để ước tính.,No policy to estimate yet.
+ESTIMATE_TITLE,Ước tính tác động,Estimate the impact
+ESTIMATE_HINT,Chi phí mỗi ngày của quán sẽ thay đổi bao nhiêu? Sai không quá 20% được +1 điểm kiến thức.,How much will the shop's daily cost change? Within 20% earns +1 knowledge point.
+ESTIMATE_SEND,Gửi ước tính,Submit
+ESTIMATE_OK,Ước tính sát! +1 điểm kiến thức,Close estimate! +1 knowledge point
+ESTIMATE_OFF,Chưa sát. Con số đúng khoảng %s mỗi ngày.,Not close. The real change is about %s per day.
+BULLETIN_LOTS,Lô trống còn lại: %d,Empty lots left: %d
+BULLETIN_NEWS,Ngày %d: %s · %s,Day %d: %s · %s
+NB_TITLE,Sổ tay,Notebook
+NB_RESEARCH,Sổ nghiên cứu,Research
+NB_GRANDMA,Sổ tay của bà,Grandma's notes
+NB_QUESTS,Nhiệm vụ,Quests
+NB_LETTERS,Thư,Letters
+NB_PLANS,Kế hoạch,Plans
+NB_EVIDENCE,Bằng chứng đã thu (✓ dùng được ở hội đồng),Evidence collected (✓ usable at the council)
+NB_EMPTY,Chưa có. Nói chuyện với người trong phố và chọn Hỏi khảo sát.,Nothing yet. Talk to people and choose Survey.
+NB_EVIDENCE_LINE,%s · %s · n=%d · %s · ngày %d,%s · %s · n=%d · %s · day %d
+NB_MIXED,nhiều khu,several districts
+WARN_SMALL_SAMPLE,Mẫu quá nhỏ,Sample too small
+WARN_BIASED_SAMPLE,Mẫu có thể lệch,Sample may be biased
+NB_POOL,Gộp: %s,Pool: %s
+NB_POOL_HINT,Gộp các khảo sát cùng chủ đề ở nhiều khu để có mẫu lớn và đỡ lệch.,"Pool surveys on one topic from several districts for a bigger, less biased sample."
+NB_TRAFFIC,Lưu lượng (người/giờ),Traffic (people/hour)
+NB_TRAFFIC_EMPTY,Chưa đếm. Ra điểm quan sát (cột vàng) để đếm.,No counts yet. Go to an observation point (yellow post).
+NB_PEOPLE_PER_HOUR,người/giờ,people/hour
+NB_RIVALS,Đối thủ đã quan sát,Rivals observed
+NB_RIVALS_EMPTY,"Chưa quan sát. Vào quán đối thủ, xem quầy.",None yet. Visit a rival and watch the counter.
+NB_REPORTS,Báo cáo đã mua,Reports bought
+NB_PRICE_TEST,Thử nghiệm giá,Price test
+NB_PRICE_TEST_HINT,"Đặt hai mức giá khác nhau cho một món ở hai ngày, rồi so sánh. Nhớ để ý các yếu tố gây nhiễu.","Set two different prices for one item on two days, then compare. Watch for confounders."
+NB_COMPARE,So sánh 2 mức giá,Compare two prices
+NB_NEED_TWO_PRICES,Cần ít nhất 2 ngày bán với giá khác nhau.,Needs at least 2 days with different prices.
+NB_AB_RESULT,Giá %s: bán %d ly. Giá %s: bán %d ly.,At %s: %d sold. At %s: %d sold.
+CONFOUND_EVENT,"Một trong hai ngày có sự cố, kết quả có thể bị nhiễu.",One of the days had an incident; the result may be confounded.
+CONFOUND_RIVAL,Đối thủ dùng chiêu trong một trong hai ngày.,A rival used a tactic on one of the days.
+CONFOUND_WEEKEND,"Một ngày là cuối tuần, một ngày là ngày thường.","One day was a weekend, the other a weekday."
+CONFOUND_NONE,Không thấy yếu tố gây nhiễu rõ ràng.,No obvious confounder.
+NB_GRANDMA_HINT,Đã mở %d/%d trang · Điểm kiến thức: %d,%d/%d pages open · Knowledge points: %d
+NB_LOCKED,Chưa mở: %s,Locked: %s
+UNLOCK_C01,Hết ngày 1,After day 1
+UNLOCK_C02,Hết ngày 2,After day 2
+UNLOCK_C03,Đổi giá lần đầu,First price change
+UNLOCK_C04,Hết ngày 3,After day 3
+UNLOCK_C05,Mất từ 10 khách vì giá trong 1 ngày,Losing 10+ customers to price in a day
+UNLOCK_C06,Khảo sát từ 5 người,Survey 5+ people
+UNLOCK_C07,Khảo sát từ 10 người,Survey 10+ people
+UNLOCK_C08,Có cảnh báo mẫu lệch,A biased-sample warning
+UNLOCK_C09,Dùng thử nghiệm giá,Use the price test
+UNLOCK_C10,Quan sát đối thủ lần đầu,Observe a rival
+UNLOCK_C11,Đối thủ sao chép hoặc phá giá,A rival copies or cuts prices
+UNLOCK_C12,Kế hoạch tuần đầu,First weekly plan
+UNLOCK_C13,Có hàng hư,Stock spoils
+UNLOCK_C14,Mở màn ngân hàng,Open the bank screen
+UNLOCK_C15,Nhận Q2 hoặc Q7,Take quest Q2 or Q7
+UNLOCK_C16,Sự cố máy pha hoặc lời đề nghị mua quán,Machine breakdown or buy offer
+UNLOCK_C17,Chính sách thuế hoặc hóa đơn điện tử,Tax or e-invoice policy
+UNLOCK_C18,Nhân viên buồn chán hoặc bị câu kéo,Unhappy or poached staff
+UNLOCK_C19,"Tiệm đầu tiên đóng cửa, hoặc chính sách nhựa","First shop closes, or plastic policy"
+UNLOCK_C20,Lần đầu trình bày ở hội đồng,First council presentation
+UNLOCK_C21,Đàm phán với Hải Long,Negotiation with Hai Long
+UNLOCK_C22,Gặp chiêu trò đầu tiên,First rival tactic
+NB_NO_LETTERS,Chưa có thư nào.,No letters yet.
+LETTER_TITLE,Thư số %d của bà,Grandma's letter no. %d
+LETTER_LATER,"Lá thư nằm trong phong bì cũ, nét chữ của bà.","The letter is in an old envelope, in Grandma's handwriting."
+NB_NO_PLANS,Chưa có kế hoạch tuần nào.,No weekly plan yet.
+PLAN_TITLE,Kế hoạch tuần %d,Weekly plan %d
+REVIEW_TITLE,Tổng kết tuần vừa rồi,Last week's review
+PLAN_SEGMENTS,Phân khúc mục tiêu (1–2),Target segments (1–2)
+PLAN_SEG_DATA,đã hỏi %d người · quan tâm: %s,%d people surveyed · cares about: %s
+PLAN_ACTIONS,Hành động (tối đa %d),Actions (up to %d)
+ACT_ADD_ITEM,Thêm món,Add an item
+ACT_UPGRADE,Nâng cấp nội thất,Upgrade the interior
+ACT_FLYERS,Tờ rơi,Flyers
+ACT_SOCIAL,Mạng xã hội,Social media
+ACT_DELIVERY,Giao hàng qua app (phí 25%),Delivery app (25% fee)
+ACT_TRAINING,Đào tạo nhân viên,Staff training
+ACT_PAPER_CUPS,"Ly giấy, ống hút tre","Paper cups, bamboo straws"
+ACT_LOCAL_ALL,Toàn bộ nguồn hàng địa phương,All local suppliers
+PLAN_COST,Chi phí kế hoạch %s · tiền mặt %s,Plan cost %s · cash %s
+PLAN_TARGETS,Chỉ tiêu tuần,Weekly targets
+PLAN_LAST_WEEK,"Tuần trước (quy ra 7 ngày): doanh thu %s, %d khách, lợi nhuận %s","Last week (per 7 days): revenue %s, %d customers, profit %s"
+TARGET_REVENUE,Doanh thu,Revenue
+TARGET_CUSTOMERS,Số khách,Customers
+TARGET_PROFIT,Lợi nhuận,Profit
+TARGET_VITALITY,Sức sống cuối tuần,Vitality at week end
+PLAN_REASON,Lý do,Reason
+REASON_LAST_WEEK_SALES,Dựa trên doanh số tuần trước,Based on last week's sales
+REASON_SURVEY_DATA,Dựa trên khảo sát,Based on surveys
+REASON_TRAFFIC_DATA,Dựa trên số đếm lưu lượng,Based on traffic counts
+REASON_RIVAL_DATA,Dựa trên quan sát đối thủ,Based on rival observations
+REASON_REPORT_DATA,Dựa trên báo cáo tư vấn,Based on consultancy reports
+REASON_GUESS,Đoán theo cảm giác,A gut feeling
+PLAN_SUBMIT,Chốt kế hoạch,Confirm plan
+PLAN_SKIP,Bỏ qua tuần này,Skip this week
+PLAN_CARD_HEAD,Tuần %d · ngày %d–%d,Week %d · days %d–%d
+PLAN_CARD_BODY,Phân khúc: %s · Hành động: %s · Chi phí: %s,Segments: %s · Actions: %s · Cost: %s
+PLAN_SCORES,Độ chính xác %d/100 · Chất lượng kế hoạch %d/100,Accuracy %d/100 · Plan quality %d/100
+REVIEW_ACCURATE,Chỉ tiêu sát thực tế (%s/100). Bạn đã hiểu quán mình.,Targets were close to reality (%s/100). You know your shop.
+REVIEW_SOMEWHAT,Chỉ tiêu lệch vừa phải (%s/100). Dùng thêm số liệu tuần trước để ước tính.,Targets were somewhat off (%s/100). Use last week's data to estimate.
+REVIEW_OFF,"Chỉ tiêu lệch xa thực tế (%s/100). Hãy đặt mục tiêu từ dữ liệu, không từ mong muốn.","Targets were far off (%s/100). Set targets from data, not from hopes."
+REVIEW_LOSS,"Tuần này lỗ %s. Xem lại giá bán, hàng hư và chi phí cố định.","This week lost %s. Check prices, spoilage and fixed costs."
+REVIEW_LOW_QUALITY,Kế hoạch thiếu dữ liệu (chất lượng %s/100): nên khảo sát phân khúc mục tiêu và quan sát đối thủ.,The plan lacked data (quality %s/100): survey your target segment and observe rivals.
+REVIEW_GOOD_QUALITY,Kế hoạch có cơ sở tốt (chất lượng %s/100).,A well-grounded plan (quality %s/100).
+REPORT_TITLE,Báo cáo cuối ngày %d,End of day %d
+REP_MONEY,Tiền,Money
+REP_CUSTOMERS,Khách,Customers
+REP_TOWN,Thị trấn,Town
+REP_NONE,Chưa có số liệu.,No data yet.
+REP_CONTINUE,Tiếp tục,Continue
+REP_PROFIT,Lãi lỗ hôm nay: %s,Today's profit: %s
+REP_REVENUE,Doanh thu bán hàng,Sales revenue
+REP_REPAID,"Trả nợ, trả vay",Debt and loan repayments
+REP_CASH,Tiền mặt,Cash
+INC_HANH_REPAYMENT,Cô Hạnh trả góp,Ms Hanh's instalment
+INC_LOAN,Tiền vay,Loan
+INC_OFFER_SALE,Bán quán,Shop sale
+INC_VENDOR_REPAYMENT,Tiểu thương trả nợ,Vendor repayment
+EXP_ACTIONS,"Hành động, sự kiện",Actions
+EXP_DELIVERY_FEE,Phí giao hàng,Delivery fees
+EXP_EQUIPMENT,Thiết bị,Equipment
+EXP_FESTIVAL,Lễ hội,Festival
+EXP_FINES,Tiền phạt,Fines
+EXP_MARKETING,Quảng cáo,Marketing
+EXP_PAPER_CUPS,Ly giấy,Paper cups
+EXP_REPAIRS,Sửa chữa,Repairs
+EXP_RESEARCH,Nghiên cứu,Research
+EXP_STOCK,Nhập hàng,Stock
+EXP_TAX,Thuế,Tax
+EXP_TRAINING,Đào tạo,Training
+EXP_UTILITIES,Điện nước,Utilities
+EXP_VENDOR_LOAN,Cho tiểu thương vay,Loans to vendors
+EXP_WAGES,Lương,Wages
+EXP_UNETHICAL,Chiêu bẩn,Dirty tricks
+REP_SPOILED,Hàng hư bỏ đi: %d phần,Spoiled and thrown away: %d
+REP_CASH_LINE,Tiền mặt cuối ngày,Cash at day end
+REP_PROFIT_BARS,Lãi lỗ từng ngày,Daily profit
+REP_SERVED,Đã phục vụ %d khách,Served %d customers
+REP_BY_SEGMENT,Khách theo phân khúc,Customers by segment
+REP_LOST,Khách bỏ đi: %d,Customers lost: %d
+LOST_PRICE,Vì giá cao,Price too high
+LOST_STOCKOUT,Vì hết hàng,Out of stock
+LOST_WAIT,Vì chờ lâu,Waited too long
+REP_SOLD,Đã bán: %s,Sold: %s
+REP_VITALITY,Sức sống thị trấn: %d,Town Vitality: %d
+VPART_OPEN_SHOPS,Cửa hàng còn mở,Shops open
+VPART_JOBS_INDEX,Việc làm địa phương,Local jobs
+VPART_TOURIST_INDEX,Chỉ số du khách,Tourism index
+VPART_COMMUNITY_TRUST,Niềm tin cộng đồng,Community trust
+VPART_TOURISTS,Du khách hôm nay,Tourists today
+REP_VITALITY_LINE,Sức sống theo ngày,Vitality by day
+REP_OPEN_SHOPS,Cửa hàng còn mở: %d/12,Shops still open: %d/12
+REP_EVENT,Sự cố: %s · đã chọn: %s,Incident: %s · chosen: %s
+REP_INSPECTION,Đoàn kiểm tra ghé quán: %s,Inspectors came: %s
+INSPECT_PLASTIC,phạt ly nhựa,plastic cup fine
+INSPECT_E_INVOICE,phạt thiếu hóa đơn điện tử,e-invoice fine
+INSPECT_FOOD,phạt hàng quá hạn,expired stock fine
+INSPECT_OK,không vi phạm,no violation
+COUNCIL_TITLE,Họp hội đồng tối ngày %d,"Council session, day %d"
+COUNCIL_FINAL_TITLE,"Phiên bỏ phiếu cuối, ngày %d","Final vote, day %d"
+COUNCIL_DESC,"Chọn một đề xuất để trình bày và tối đa 3 bằng chứng từ Sổ nghiên cứu. Bằng chứng đúng chủ đề, mẫu đủ lớn sẽ thuyết phục thành viên quan tâm; bằng chứng có cảnh báo bị trừ điểm.",Pick one proposal to present and up to 3 pieces of evidence. On-topic evidence with a good sample convinces members who care; flawed evidence counts against you.
+COUNCIL_FINAL_DESC,Hội đồng bỏ phiếu quy hoạch resort trên khu Chợ Cũ. Chọn phương án bạn trình bày và tối đa 5 bằng chứng. Sức sống thị trấn cũng ảnh hưởng tới lá phiếu.,The council votes on the resort over the Old Market. Pick the option you present and up to 5 pieces of evidence. Town Vitality also sways the vote.
+FINAL_REJECT,Bác bỏ dự án,Reject the project
+FINAL_AMEND,"Thông qua kèm sửa đổi: giữ chợ, tuyển người địa phương","Approve with changes: keep the market, hire locals"
+FINAL_AS_IS,Thông qua nguyên trạng,Approve as it is
+COUNCIL_EVIDENCE,Bằng chứng (%d/%d),Evidence (%d/%d)
+COUNCIL_NO_EVIDENCE,Bạn chưa có bằng chứng nào trong Sổ nghiên cứu.,Your research notebook has no evidence yet.
+COUNCIL_SUPPORT,Mức ủng hộ dự kiến (trên 50 là đồng ý),Expected support (above 50 votes yes)
+COUNCIL_LOBBY_HINT,Hải Long có thể vận động thêm vài thành viên trước giờ bỏ phiếu.,Hai Long may lobby a few members before the vote.
+COUNCIL_PRESENT,Trình bày và bỏ phiếu,Present and vote
+COUNCIL_SKIP,Không trình bày,Do not present
+COUNCIL_RESULT,Kết quả phiên ngày %d,"Results, day %d"
+COUNCIL_RESORT,Quy hoạch resort,Resort plan
+VOTE_PASSED,thông qua,passed
+VOTE_FAILED,không thông qua,rejected
+COUNTER_TITLE,Quầy của Quán Gió,Quán Gió counter
+CT_STOCK,Nhập hàng,Stock
+CT_PRICES,Giá,Prices
+CT_STAFF,Nhân viên,Staff
+CT_REPORT,Báo cáo nhanh,Quick report
+CT_SOLD,"Quán đã bán cho Hải Long. Bạn vẫn đi lại, giúp thị trấn và dự phiên bỏ phiếu cuối.","The shop was sold to Hai Long. You can still walk around, help the town and attend the final vote."
+CT_STOCK_HINT,Hàng quá hạn bị hủy cuối ngày. Nhập vừa đủ bán.,Expired stock is thrown away at night. Order what you can sell.
+CT_SHELF,hạn %d ngày,%d-day shelf life
+CT_SHELF_DAY,hư cuối ngày,spoils tonight
+SUP_CITY,Đại lý thành phố,City wholesaler
+SUP_LOCAL,Địa phương: %s,Local: %s
+CT_ORDER,Nhập,Order
+CT_ORDERED,Đã nhập %d %s,Ordered %d %s
+CT_LOCAL_HINT,"Hàng địa phương đắt hơn, nhưng tiền đi vào chợ: tiệm cung cấp sống khỏe hơn và chủ tiệm tin bạn hơn.","Local goods cost more, but the money stays in the market: the supplier does better and trusts you more."
+CT_PAPER_CUPS,"Dùng ly giấy, ống hút tre (+1.500đ/ly)","Use paper cups and bamboo straws (+1,500 VND/cup)"
+CT_POS_HAVE,Đã có máy POS,POS machine installed
+CT_POS_BUY,Mua máy POS (%s),Buy a POS machine (%s)
+CT_PRICE_HINT,"Biên lợi nhuận = (giá − giá vốn) ÷ giá. Đỏ: dưới 20%, cam: dưới 40%.","Margin = (price − cost) ÷ price. Red: below 20%, orange: below 40%."
+CT_FIRE,Cho nghỉ,Let go
+CT_SHIFT_HINT,"Ca sáng 8:00–14:30, ca chiều 14:30–21:00. Làm cả hai ca lương ×1,5 và mệt hơn.","Morning 8:00–14:30, afternoon 14:30–21:00. Both shifts pay ×1.5 and wear people out."
+CT_HIRE_TITLE,Người đang tìm việc,Looking for work
+CT_SKILL,kỹ năng %d,skill %d
+CT_PER_DAY,/ngày,/day
+CT_LOCAL,người địa phương,local
+CT_HIRE,Thuê,Hire
+TEMPER_CALM,điềm tĩnh,calm
+TEMPER_HOT,nóng nảy,hot-tempered
+TEMPER_NORMAL,bình thường,steady
+TEMPER_SENSITIVE,nhạy cảm,sensitive
+SHIFT_MORNING,Ca sáng,Morning
+SHIFT_AFTERNOON,Ca chiều,Afternoon
+SHIFT_BOTH,Cả hai ca,Both shifts
+CT_TODAY,"Hôm nay: doanh thu %s, %d khách","Today: revenue %s, %d customers"
+CT_LOST,"Mất khách vì giá %d, hết hàng %d, chờ lâu %d","Lost to price %d, stock-outs %d, waiting %d"
+CT_SPENT,Đã chi hôm nay: %s,Spent today: %s
+CT_YESTERDAY,"Hôm qua: doanh thu %s, %d khách, lãi %s","Yesterday: revenue %s, %d customers, profit %s"
+CT_REPUTATION,Danh tiếng theo phân khúc,Reputation by segment
+CT_QUALITY,Chất lượng quán: %d/100,Shop quality: %d/100
+COL_ITEM,Món,Item
+COL_HAVE,Còn,In stock
+COL_SUPPLIER,Nguồn,Supplier
+COL_UNIT_COST,Giá vốn,Unit cost
+COL_QTY,Số lượng,Qty
+COL_PRICE,Giá bán,Price
+COL_MARGIN,Biên LN,Margin
+COL_REF,Tham chiếu,Reference
+COL_RIVAL_SEEN,Đối thủ (lần xem),Rival (seen)
+COL_NAME,Tên,Name
+COL_SKILL,Kỹ năng,Skill
+COL_WAGE,Lương/ngày,Wage/day
+COL_MOOD,Tâm trạng,Mood
+COL_SHIFT,Ca,Shift
+COL_THEIR_PRICE,Giá của họ,Their price
+COL_MY_PRICE,Giá của bạn,Your price
+COL_DAY,Ngày,Day
+COL_DISTRICT,Khu,District
+COL_TOTAL,Tổng,Total
+COL_RIVAL,Đối thủ,Rival
+COL_CUSTOMERS,Khách,Customers
+COL_MENU,Menu và giá,Menu and prices
+COL_SOLD,Đã bán,Sold
+COL_WHAT,Mục,Item
+COL_TARGET,Chỉ tiêu,Target
+COL_ACTUAL,Thực tế,Actual
+COL_AMOUNT,Số tiền,Amount
+COL_RESULT,Kết quả,Result
+PHONE_TITLE,Điện thoại,Phone
+PH_REVIEWS,Đánh giá,Reviews
+PH_NEWS,Tin tức,News
+PH_BANK,Ngân hàng,Bank
+PH_MESSAGES,Tin nhắn,Messages
+PH_MY_SHOP,Quán Gió,Quán Gió
+REVIEW_FAKE,Tệ. Đừng tới. Tệ.,Bad. Don't go. Bad.
+REVIEW_ANON,Tài khoản mới %d,New account %d
+PH_REVIEW_HINT,"Mẹo: đánh giá giả thường cùng ngày, cùng câu chữ, từ tài khoản mới.","Tip: fake reviews often share a day, the same words and new accounts."
+PH_RIVALS,Đối thủ,Rivals
+PH_NO_MESSAGES,Chưa có tin nhắn.,No messages yet.
+REVIEW_GOOD_STUDENT,"Giá hợp túi tiền, có món mới để thử.","Affordable, with new things to try."
+REVIEW_MID_STUDENT,Giá hơi cao với sinh viên.,A bit pricey for students.
+REVIEW_BAD_STUDENT,Đắt mà chẳng có gì mới.,Expensive and nothing new.
+REVIEW_GOOD_OFFICE,"Nhanh, cà phê ngon, đi làm tiện ghé.","Fast, good coffee, handy before work."
+REVIEW_MID_OFFICE,"Được, nhưng đông thì chờ hơi lâu.","Fine, but slow when busy."
+REVIEW_BAD_OFFICE,"Chờ quá lâu, trễ giờ làm.","Waited forever, late for work."
+REVIEW_GOOD_FAMILY,"Sạch sẽ, thoáng, cả nhà thích.","Clean and airy, the family loved it."
+REVIEW_MID_FAMILY,"Ổn, chỗ ngồi hơi chật.","OK, seating a bit tight."
+REVIEW_BAD_FAMILY,Không yên tâm về độ sạch.,Not sure it is clean.
+REVIEW_GOOD_TOURIST,"Đúng vị địa phương, chủ quán thân thiện!","Real local taste, friendly owner!"
+REVIEW_MID_TOURIST,Dễ thương nhưng ít đặc sản.,Cute but few local specialties.
+REVIEW_BAD_TOURIST,Không có gì đặc biệt.,Nothing special.
+REVIEW_GOOD_WORKER,"Rẻ, no bụng, như hồi bà còn bán.","Cheap and filling, like in Grandma's days."
+REVIEW_MID_WORKER,"Tạm được, giá nhích lên rồi.","OK, prices crept up."
+REVIEW_BAD_WORKER,"Giờ đắt quá, không còn như xưa.","Too dear now, not like before."
+NEWS_POLICY,"Chính quyền thông báo: %s, áp dụng từ ngày %d","Town notice: %s, from day %d"
+NEWS_TACTIC,%s: %s,%s: %s
+NEWS_CLOSED,%s đóng cửa,%s closed down
+NEWS_OPENED,%s khai trương,%s opened
+NEWS_COUNCIL,Hội đồng họp phiên ngày %d,Council session on day %d
+NEWS_OFFER,Hải Long đề nghị mua Quán Gió giá %s,Hai Long offered %s for Quán Gió
+NEWS_FESTIVAL,Lễ hội biển đã trở lại!,The sea festival is back!
+NEWS_NONE,Chưa có tin.,No news yet.
+BANK_DEBT,"Nợ của bà: %s, hạn 21:00 ngày %d","Grandma's debt: %s, due 21:00 on day %d"
+BANK_DEBT_RATE,"Lãi %s%%/ngày trên dư nợ, đêm nay thêm khoảng %s","Interest %s%%/day on the balance, about %s tonight"
+BANK_REPAY,Số tiền,Amount
+BANK_REPAY_BTN,Trả,Repay
+BANK_PAID,Đã trả %s,Paid %s
+BANK_RESTRUCTURE,"Tái cơ cấu đã mở: tối ngày 28, nếu trả được ít nhất %d%% dư nợ và Sức sống từ %d, phần còn lại được giãn 60 ngày.","Restructuring is open: on day 28, if you pay at least %d%% of the debt and Vitality is %d or more, the rest is extended 60 days."
+BANK_RESTRUCTURE_LOCKED,Tái cơ cấu nợ mở sau khi nộp bảng dòng tiền cho anh Quang (Q7).,Debt restructuring opens after giving Mr Quang a cash-flow table (Q7).
+BANK_LOANS,Khoản vay thêm,Extra loans
+BANK_NO_LOANS,Chưa vay thêm.,No extra loans.
+BANK_LOAN_LINE,"Gói %s: vay %s, còn %s (ngày %d)","Package %s: borrowed %s, owe %s (day %d)"
+BANK_NEW,Vay mới (so sánh tổng phải trả),New loan (compare totals)
+BANK_PKG,Gói %s · %s%%/ngày · %s,Package %s · %s%%/day · %s
+BANK_COMPOUND,lãi kép,compound
+BANK_SIMPLE,lãi đơn,simple
+BANK_COL_PKG,Gói,Package
+BANK_COL_7,Sau 7 ngày,After 7 days
+BANK_COL_14,Sau 14 ngày,After 14 days
+BANK_COL_28,Sau 28 ngày,After 28 days
+BANK_C_RULE,Gói C chỉ mở khi chính sách hỗ trợ có hiệu lực và kế hoạch tuần gần nhất đạt chất lượng từ 60.,Package C needs the support policy and a latest plan quality of 60+.
+BANK_TAKE,Vay %s (gói %s),Borrow %s (package %s)
+BANK_TAKEN,"Đã vay %s, gói %s","Borrowed %s, package %s"
+MAP_TITLE,Bản đồ thị trấn,Town map
+MAP_HINT,Chạm vào một chỗ để đi tới đó.,Tap a place to walk there.
+MAP_MY_SHOP,Quán Gió,Quán Gió
+MAP_RIVAL,Quán đối thủ,Rival shop
+MAP_VENDOR,Tiểu thương,Vendor
+MAP_SERVICE,"Ngân hàng, ủy ban, văn phòng","Bank, town hall, offices"
+MAP_CLOSED,Đã đóng cửa,Closed
+MAP_LOT,Lô trống,Empty lot
+MAP_OBS,Điểm quan sát,Observation point
+MAP_YOU,Bạn,You
+SET_TITLE,Cài đặt,Settings
+SET_LANGUAGE,Ngôn ngữ,Language
+SET_GRAPHICS,Đồ họa,Graphics
+SET_CONTROLS,Điều khiển,Controls
+SET_MOUSE,Chuột và bàn phím,Mouse and keyboard
+SET_TOUCH,Cảm ứng,Touch
+SET_TEXT_SPEED,Tốc độ chữ,Text speed
+SPEED_SLOW,Chậm,Slow
+SPEED_NORMAL,Vừa,Normal
+SPEED_FAST,Nhanh,Fast
+SET_PLAYER_CODE,Mã người chơi,Player code
+SET_PLAYER_CODE_HINT,không bắt buộc,optional
+SET_SEED,Seed ván mới,New game seed
+SET_SEED_HINT,Seed ván này: %d. Để 0 thì ván mới chọn ngẫu nhiên.,This game's seed: %d. Leave 0 for a random new game.
+SET_SAVE,Lưu,Save
+SET_SAVED,Đã lưu.,Saved.
+SET_LOAD,Tải bản lưu,Load save
+SET_NO_SAVE,Chưa có bản lưu.,No save yet.
+SET_NEW_GAME,Chơi ván mới,New game
+SET_KEYS,"Phím tắt: Tab sổ tay, M bản đồ, P điện thoại, C quầy, E tương tác, Esc đóng bảng hoặc mở menu.","Keys: Tab notebook, M map, P phone, C counter, E interact, Esc close a panel or open the menu."
+END_TITLE,Kết thúc,The end
+END_SCORE,Điểm %d · Hạng %s,Score %d · Rank %s
+END_PROFIT,Lợi nhuận cộng dồn,Total profit
+END_DEBT,Món nợ của bà,Grandma's debt
+END_KNOWLEDGE,Điểm kiến thức,Knowledge points
+END_ETHICS,Điểm đạo đức,Ethics score
+END_RESORT,Dự án resort,Resort project
+END_FESTIVAL,Lễ hội biển,Sea festival
+END_CONCEPTS,Khái niệm đã học (%d),Ideas learned (%d)
+END_AGAIN,Chơi lại,Play again
+DEBT_PAID,đã trả xong,paid off
+DEBT_RESTRUCTURED,được giãn nợ,restructured
+DEBT_FAILED,không trả được,not repaid
+DEBT_OPEN,còn nợ,still owed
+RESORT_AS_IS,thông qua nguyên trạng,approved as it is
+RESORT_AMENDED,thông qua kèm sửa đổi,approved with changes
+RESORT_REJECTED,bị bác bỏ,rejected
+PROMPT_ENTER,E: Vào %s,E: Go into %s
+PROMPT_EXIT,E: Ra ngoài,E: Go outside

@@ -51,6 +51,7 @@ static func build(root: Node3D, map: TownMap, _districts_db: Dictionary, level: 
 	holder.name = "Props"
 	root.add_child(holder)
 	batch.build(holder, mat)
+	var grass := GrassBuilder.build(root, grid, map, level)
 	var water := WaterBuilder.build(root, map, level)
 	var clouds: Node3D = null
 	if not low:
@@ -59,7 +60,7 @@ static func build(root: Node3D, map: TownMap, _districts_db: Dictionary, level: 
 		cloud_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		cloud_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		clouds = PropsBuilder.clouds(root, map, cloud_mat)
-	return {"glow_material": glow_mat, "water": water, "lamps": lamps, "faces": faces, "clouds": clouds}
+	return {"glow_material": glow_mat, "water": water, "lamps": lamps, "faces": faces, "clouds": clouds, "grass": grass}
 
 
 ## Stalls on the harbour square, umbrellas on the beach, motorbikes by shops, flowers on grass.

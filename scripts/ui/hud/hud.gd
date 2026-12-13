@@ -1,31 +1,29 @@
 class_name Hud
 extends Control
-## Temporary HUD for Mốc 2 (full UI in Mốc 3): day, time, act, cash, debt, vitality, FPS, start-day,
-## speed and skip buttons, graphics level, interact prompt / button, NPC emotion panel.
+## HUD (GDD 18): day, weekday, act, time, phase, weather; cash; debt and days left; Town Vitality;
+## minimap; panel buttons (counter, notebook, map, phone, bell, menu); start day, speed, skip;
+## interact prompt and round touch button; toasts.
 
 signal interact_pressed
 signal graphics_changed(level: int)
 
-const EMO_KEYS: Array[String] = ["joy", "sadness", "anger", "fear", "trust"]
-
+var ui: UiRoot = null
 var info := Label.new()
 var money := Label.new()
 var fps := Label.new()
 var prompt := Label.new()
 var toast := Label.new()
-var start_btn := Button.new()
-var skip_btn := Button.new()
+var start_btn: Button = null
+var skip_btn: Button = null
+var bell_btn: Button = null
 var speed_btns: Array[Button] = []
-var gfx_btn := Button.new()
 var interact_btn := Button.new()
 var joystick := TouchJoystick.new()
-var npc_panel := PanelContainer.new()
-var npc_name := Label.new()
-var npc_line := Label.new()
-var npc_icon := TextureRect.new()
-var bars: Dictionary = {}
+var minimap: TownMapView = null
 var _toast_t := 0.0
-var _npc_id := ""
+var _status: PanelContainer = null
+var _mini_panel: PanelContainer = null
+var _keyed: Array = []   # [Button, translation key]
 
 
 func _ready() -> void:
@@ -33,65 +31,105 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(joystick)
 	# top-left status
-	var top := _panel(Vector2(16, 12))
+	_status = _panel(Vector2(12, 10))
 	var vb := VBoxContainer.new()
-	top.add_child(vb)
+	vb.add_theme_constant_override("separation", 2)
+	_status.add_child(vb)
 	vb.add_child(info)
 	vb.add_child(money)
 	vb.add_child(fps)
-	fps.modulate = Color(1, 1, 1, 0.7)
-	# top-right controls
+	fps.modulate = Color(1, 1, 1, 0.6)
+	fps.add_theme_font_size_override("font_size", 16)
+	# top-right: panel buttons, then day controls
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_anchor(col, Vector4(0.45, 0, 1, 0), Vector4(0, 12, -16, 130))
-	var right := HBoxContainer.new()
-	right.alignment = BoxContainer.ALIGNMENT_END
-	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(right)
-	var right2 := HBoxContainer.new()
-	right2.alignment = BoxContainer.ALIGNMENT_END
-	right2.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(right2)
-	right.add_theme_constant_override("separation", 8)
-	start_btn.pressed.connect(func() -> void: Game.start_day())
-	right.add_child(start_btn)
+	col.add_theme_constant_override("separation", 8)
+	_anchor(col, Vector4(0.42, 0, 1, 0), Vector4(0, 10, -12, 130))
+	var row1 := _row(col)
+	for pair: Array in [["HUD_COUNTER", "counter"], ["HUD_NOTEBOOK", "notebook"], ["HUD_MAP", "map"], ["HUD_PHONE", "phone"]]:
+		var which: String = pair[1]
+		var b0 := _btn(tr(pair[0]), func() -> void: ui.toggle(which))
+		_keyed.append([b0, pair[0]])
+		row1.add_child(b0)
+	bell_btn = _btn("", func() -> void: ui.toggle("notes"))
+	row1.add_child(bell_btn)
+	var menu := _btn(tr("HUD_MENU"), func() -> void: ui.toggle("settings"))
+	_keyed.append([menu, "HUD_MENU"])
+	row1.add_child(menu)
+	var row2 := _row(col)
+	start_btn = _btn(tr("BTN_START_DAY"), _on_start)
+	start_btn.add_theme_stylebox_override("normal", UI.sb(Color(UI.CORAL, 0.92), 12, 10))
+	start_btn.add_theme_color_override("font_color", UI.INK)
+	row2.add_child(start_btn)
 	for sp: int in Game.SPEEDS:
-		var b := Button.new()
-		b.text = "x%d" % sp
+		var b := _btn("x%d" % sp, func() -> void: Game.set_speed(sp); refresh())
 		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(56, 52)
-		b.pressed.connect(func() -> void: Game.set_speed(sp); _refresh())
+		b.custom_minimum_size.x = 56
 		speed_btns.append(b)
-		right.add_child(b)
-	skip_btn.pressed.connect(func() -> void: Game.skip_to_evening())
-	right.add_child(skip_btn)
-	gfx_btn.pressed.connect(func() -> void: graphics_changed.emit((Settings.graphics_level + 1) % 3))
-	right2.add_child(gfx_btn)
-	for b: Button in [start_btn, skip_btn, gfx_btn]:
-		b.custom_minimum_size = Vector2(0, 52)
+		row2.add_child(b)
+	skip_btn = _btn(tr("BTN_SKIP_EVENING"), func() -> void: Game.skip_to_evening())
+	row2.add_child(skip_btn)
 	# bottom prompt and toast
 	_anchor(prompt, Vector4(0, 1, 1, 1), Vector4(0, -110, 0, -70))
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	prompt.add_theme_constant_override("outline_size", 6)
-	_anchor(toast, Vector4(0, 0, 1, 0), Vector4(0, 120, 0, 160))
+	_outline(prompt)
+	_anchor(toast, Vector4(0, 0, 1, 0), Vector4(0, 140, 0, 180))
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	toast.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	toast.add_theme_constant_override("outline_size", 6)
+	_outline(toast)
 	# round interact button for touch (≥ 48dp)
 	interact_btn.custom_minimum_size = Vector2(120, 120)
 	_anchor(interact_btn, Vector4(1, 1, 1, 1), Vector4(-150, -150, -30, -30))
 	interact_btn.pressed.connect(func() -> void: interact_pressed.emit())
-	var round := StyleBoxFlat.new()
-	round.bg_color = Color(1, 1, 1, 0.35)
-	round.set_corner_radius_all(60)
-	interact_btn.add_theme_stylebox_override("normal", round)
-	_build_npc_panel()
-	Game.state_changed.connect(_refresh)
-	Game.phase_changed.connect(func(_p: String) -> void: _refresh())
+	interact_btn.add_theme_stylebox_override("normal", UI.sb(Color(1, 1, 1, 0.35), 60, 8))
+	Game.state_changed.connect(refresh)
+	Game.phase_changed.connect(func(_p: String) -> void: refresh())
 	Game.minute_changed.connect(func(_m: int) -> void: _refresh_status())
-	Game.day_finished.connect(_on_day_finished)
-	_refresh()
+	refresh()
+
+
+## Called by main after the world exists.
+func add_minimap(town: TownMap, player: Node3D) -> void:
+	minimap = TownMapView.make(town, player, false)
+	minimap.custom_minimum_size = Vector2(150, 150)
+	minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mini_panel = _panel(Vector2(12, 150))
+	_mini_panel.add_child(minimap)
+	_mini_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_mini_panel.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			ui.toggle("map"))
+
+
+func set_minimap_visible(v: bool) -> void:
+	if _mini_panel != null:
+		_mini_panel.visible = v
+
+
+func _row(parent: Control) -> HBoxContainer:
+	var r := HBoxContainer.new()
+	r.alignment = BoxContainer.ALIGNMENT_END
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_theme_constant_override("separation", 6)
+	parent.add_child(r)
+	return r
+
+
+func _btn(text: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(0, 50)
+	b.add_theme_stylebox_override("normal", UI.sb(Color(0.13, 0.16, 0.2, 0.62), 12, 10))
+	b.add_theme_stylebox_override("hover", UI.sb(Color(0.2, 0.24, 0.3, 0.75), 12, 10))
+	b.add_theme_stylebox_override("pressed", UI.sb(Color(0.25, 0.45, 0.45, 0.85), 12, 10))
+	b.add_theme_stylebox_override("hover_pressed", UI.sb(Color(0.25, 0.45, 0.45, 0.85), 12, 10))
+	b.add_theme_font_size_override("font_size", 19)
+	b.pressed.connect(cb)
+	return b
+
+
+func _outline(l: Label) -> void:
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	l.add_theme_constant_override("outline_size", 6)
 
 
 ## Anchors (left, top, right, bottom) and offsets in pixels.
@@ -111,91 +149,32 @@ func _anchor(c: Control, a: Vector4, o: Vector4) -> void:
 func _panel(pos: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.position = pos
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.13, 0.16, 0.2, 0.62)
-	sb.set_corner_radius_all(14)
-	sb.content_margin_left = 14
-	sb.content_margin_right = 14
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	p.add_theme_stylebox_override("panel", sb)
+	p.add_theme_stylebox_override("panel", UI.sb(Color(0.13, 0.16, 0.2, 0.62), 14, 10))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(p)
 	return p
 
 
-func _build_npc_panel() -> void:
-	npc_panel.custom_minimum_size = Vector2(460, 0)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.13, 0.16, 0.2, 0.92)
-	sb.set_corner_radius_all(18)
-	sb.set_content_margin_all(18)
-	npc_panel.add_theme_stylebox_override("panel", sb)
-	add_child(npc_panel)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
-	npc_panel.add_child(vb)
-	var head := HBoxContainer.new()
-	npc_icon.custom_minimum_size = Vector2(48, 48)
-	npc_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	npc_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	head.add_child(npc_icon)
-	npc_name.add_theme_font_size_override("font_size", 26)
-	head.add_child(npc_name)
-	vb.add_child(head)
-	for k: String in EMO_KEYS:
-		var row := HBoxContainer.new()
-		var l := Label.new()
-		l.text = tr("EMO_" + k.to_upper())
-		l.custom_minimum_size = Vector2(130, 0)
-		row.add_child(l)
-		var bar := ProgressBar.new()
-		bar.max_value = 100
-		bar.show_percentage = false
-		bar.custom_minimum_size = Vector2(260, 22)
-		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var fill := StyleBoxFlat.new()
-		fill.bg_color = EmotionIcons.COLORS[k].darkened(0.1)
-		fill.set_corner_radius_all(6)
-		bar.add_theme_stylebox_override("fill", fill)
-		row.add_child(bar)
-		bars[k] = bar
-		vb.add_child(row)
-	npc_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	npc_line.custom_minimum_size = Vector2(420, 0)
-	vb.add_child(npc_line)
-	var close := Button.new()
-	close.text = tr("BTN_CLOSE")
-	close.custom_minimum_size = Vector2(0, 52)
-	close.pressed.connect(close_npc_panel)
-	vb.add_child(close)
-	npc_panel.visible = false
+func _on_start() -> void:
+	if not Game.runner.pending_of("event").is_empty():
+		ui.ask_next()
+		return
+	Game.start_day()
 
 
-func show_npc(id: String, display_name: String) -> void:
-	_npc_id = id
-	npc_name.text = display_name
-	var em: EmotionModel = Game.state.npcs.get(id)
-	var dom := "neutral"
-	if em != null:
-		for k: String in EMO_KEYS:
-			(bars[k] as ProgressBar).value = em.get_value(k)
-		dom = em.dominant()
-	npc_icon.texture = EmotionIcons.texture(dom)
-	npc_line.text = "“%s”" % tr("NPC_LINE_" + dom.to_upper())
-	npc_panel.visible = true
-	npc_panel.reset_size()
-	npc_panel.position = (get_viewport_rect().size - npc_panel.get_combined_minimum_size()) * 0.5
-	Game.paused = true  # panels pause the clock (GDD 6)
-
-
-func close_npc_panel() -> void:
-	npc_panel.visible = false
-	_npc_id = ""
-	Game.paused = false
+func relabel() -> void:
+	for pair: Array in _keyed:
+		(pair[0] as Button).text = tr(str(pair[1]))
+	refresh()
 
 
 func is_panel_open() -> bool:
-	return npc_panel.visible
+	return ui != null and ui.has_window()
+
+
+func close_transient() -> void:
+	prompt.text = ""
+	interact_btn.visible = false
 
 
 func set_prompt(text: String) -> void:
@@ -209,20 +188,28 @@ func show_toast(text: String, seconds: float = 3.0) -> void:
 	_toast_t = seconds
 
 
-func _on_day_finished(summary: Dictionary) -> void:
-	show_toast(tr("TOAST_DAY_END") % [int(summary.get("day", 0)), Locale.money(int(summary.get("profit", 0)))], 4.0)
-
-
-func _refresh() -> void:
+func refresh() -> void:
+	if start_btn == null:
+		return
 	start_btn.text = tr("BTN_START_DAY")
 	start_btn.visible = Game.phase == "prep"
 	skip_btn.text = tr("BTN_SKIP_EVENING")
-	skip_btn.visible = Game.phase == "running" and Game.minute < int(DayRunner.CLOSE_MIN)
 	for i in speed_btns.size():
 		speed_btns[i].button_pressed = Game.SPEEDS[i] == Game.speed
-	gfx_btn.text = tr("HUD_GFX") % tr(["GFX_LOW", "GFX_MEDIUM", "GFX_HIGH"][Settings.graphics_level])
+	var n := ui.unread() if ui != null else 0
+	bell_btn.text = tr("HUD_BELL") % n if n > 0 else tr("HUD_BELL_NONE")
+	bell_btn.add_theme_color_override("font_color", UI.CORAL.lightened(0.3) if n > 0 else Color.WHITE)
 	joystick.visible = Settings.touch_controls
 	_refresh_status()
+
+
+static func weather_key() -> String:
+	var s := Game.state
+	if s == null:
+		return "WEATHER_SUN"
+	if str(s.today.get("event", "")) == "heavy_rain":
+		return "WEATHER_RAIN"
+	return ["WEATHER_SUN", "WEATHER_SUN", "WEATHER_CLOUD", "WEATHER_SUN", "WEATHER_WIND"][(s.day * 7 + s.seed_value) % 5]
 
 
 func _refresh_status() -> void:
@@ -230,11 +217,15 @@ func _refresh_status() -> void:
 	if s == null:
 		return
 	var phase := tr("PHASE_PREP") if Game.minute < int(DayRunner.OPEN_MIN) else (tr("PHASE_OPEN") if Game.minute < int(DayRunner.CLOSE_MIN) else tr("PHASE_CLOSED"))
+	if s.sold:
+		phase = tr("PHASE_SOLD")
 	if Game.phase == "over":
 		phase = tr("PHASE_OVER")
-	info.text = "%s · %s · %s · %s  %s" % [tr("HUD_DAY") % s.day, tr("WEEKDAY_%d" % Game.weekday()), tr("HUD_ACT") % Game.runner.act(), Game.clock_text(), phase]
+	info.text = "%s · %s · %s · %s  %s · %s" % [tr("HUD_DAY") % s.day, tr("WEEKDAY_%d" % Game.weekday()), tr("HUD_ACT") % Game.runner.act(),
+		Game.clock_text(), phase, tr(weather_key())]
 	money.text = "%s %s   %s %s (%s)\n%s %d" % [tr("HUD_CASH"), Locale.money(s.cash), tr("HUD_DEBT"), Locale.money(s.debt),
 		tr("HUD_DAYS_LEFT") % maxi(0, 28 - s.day), tr("HUD_VITALITY"), roundi(s.vitality)]
+	money.add_theme_color_override("font_color", Color("ffb4a6") if s.cash < 300000 else Color.WHITE)
 	skip_btn.visible = Game.phase == "running" and Game.minute < int(DayRunner.CLOSE_MIN)
 
 
@@ -243,14 +234,11 @@ func _process(delta: float) -> void:
 	if size != vs:  # anchors under a CanvasLayer did not always resolve, keep the HUD full screen
 		position = Vector2.ZERO
 		size = vs
+	if _mini_panel != null:
+		_mini_panel.position = Vector2(12, _status.position.y + _status.size.y + 8)
 	fps.text = "FPS %d" % Engine.get_frames_per_second()
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		toast.visible = _toast_t > 0.0
 	if joystick.visible:
 		joystick.queue_redraw()
-	if npc_panel.visible and _npc_id != "" and Game.state != null:
-		var em: EmotionModel = Game.state.npcs.get(_npc_id)
-		if em != null:
-			for k: String in EMO_KEYS:
-				(bars[k] as ProgressBar).value = em.get_value(k)

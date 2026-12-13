@@ -9,7 +9,7 @@ const PLAIN_FIELDS: Array[String] = [
 	"concepts", "knowledge_points", "ethics_score", "cumulative_profit", "vitality", "vitality_parts",
 	"history", "today", "modifiers", "sold", "bankrupt", "debt_status", "resort_result", "ending",
 	"offers", "log", "tactic_log", "unethical_log", "lots", "week_start_cash", "met_borrowers", "quiz_log",
-	"vendor_loans", "final_score", "rank",
+	"vendor_loans", "final_score", "rank", "pending",
 ]
 
 var seed_value: int = 0
@@ -66,6 +66,7 @@ var quiz_log: Array = []
 var vendor_loans: Array = []
 var final_score: float = 0.0
 var rank: String = ""
+var pending: Array = []   # questions waiting for the player (DayRunner.ASK)
 
 
 func npc(id: String) -> EmotionModel:

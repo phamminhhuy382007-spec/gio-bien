@@ -16,11 +16,11 @@ enum {
 }
 
 const PALETTE := {
-	GRASS: {"color": Color("#79b84a"), "noise": 0.09}, GRASS2: {"color": Color("#8cc657"), "noise": 0.09},
-	DIRT: {"color": Color("#8a6a48")}, ROAD: {"color": Color("#5b5f66"), "noise": 0.05},
-	ROAD_LINE: {"color": Color("#ecebe4"), "noise": 0.03}, SIDEWALK: {"color": Color("#c2bcb0"), "noise": 0.05},
-	PLAZA_A: {"color": Color("#e2cfa9"), "noise": 0.05}, PLAZA_B: {"color": Color("#cdb48a"), "noise": 0.05},
-	SAND: {"color": Color("#f0dca6"), "noise": 0.05}, SEA_FLOOR: {"color": Color("#d4c08e"), "noise": 0.08},
+	GRASS: {"color": Color("#7dbb4c"), "noise": 0.025}, GRASS2: {"color": Color("#84c052"), "noise": 0.025},
+	DIRT: {"color": Color("#8a6a48")}, ROAD: {"color": Color("#5b5f66"), "noise": 0.015},
+	ROAD_LINE: {"color": Color("#ecebe4"), "noise": 0.03}, SIDEWALK: {"color": Color("#c2bcb0"), "noise": 0.015},
+	PLAZA_A: {"color": Color("#e2cfa9"), "noise": 0.015}, PLAZA_B: {"color": Color("#d6bf98"), "noise": 0.015},
+	SAND: {"color": Color("#f0dca6"), "noise": 0.02}, SEA_FLOOR: {"color": Color("#d4c08e"), "noise": 0.08},
 	PLANK: {"color": Color("#a27850"), "noise": 0.1},
 	WALL_0: {"color": Color("#f6efe1"), "noise": 0.03}, WALL_1: {"color": Color("#f4dcb4"), "noise": 0.03},
 	WALL_2: {"color": Color("#d8e9ee"), "noise": 0.03}, WALL_3: {"color": Color("#f7d3d9"), "noise": 0.03},
@@ -32,8 +32,8 @@ const PALETTE := {
 	ROOF_0: {"color": Color("#d9824f"), "noise": 0.06}, ROOF_1: {"color": Color("#5fa9cf"), "noise": 0.06},
 	ROOF_2: {"color": Color("#8f8fb8"), "noise": 0.06}, ROOF_3: {"color": Color("#86b96a"), "noise": 0.06},
 	ROOF_4: {"color": Color("#e2b25a"), "noise": 0.06}, ROOF_FLAT: {"color": Color("#a7a29a"), "noise": 0.05},
-	TRUNK: {"color": Color("#6f4d32"), "noise": 0.08}, LEAF_0: {"color": Color("#4f9e3c"), "noise": 0.12},
-	LEAF_1: {"color": Color("#6bb546"), "noise": 0.12}, LEAF_PALM: {"color": Color("#7fbf45"), "noise": 0.1},
+	TRUNK: {"color": Color("#6f4d32"), "noise": 0.08}, LEAF_0: {"color": Color("#4f9e3c"), "noise": 0.06},
+	LEAF_1: {"color": Color("#6bb546"), "noise": 0.06}, LEAF_PALM: {"color": Color("#7fbf45"), "noise": 0.1},
 	AWN_PLAYER: {"color": Color("#3fb0a3"), "noise": 0.02}, AWN_RIVAL: {"color": Color("#e2694b"), "noise": 0.02},
 	AWN_VENDOR: {"color": Color("#f0b84f"), "noise": 0.02}, AWN_WHITE: {"color": Color("#fbfbf7"), "noise": 0.02},
 	TANK: {"color": Color("#3f7fcf"), "noise": 0.04}, HEDGE: {"color": Color("#3e8a3a"), "noise": 0.12},
@@ -141,7 +141,7 @@ func _ground_block(ch: String, x: int, z: int, h: float) -> int:
 			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 				if _tile_at_block(x + d.x, z + d.y) == "=":
 					return SIDEWALK
-			return GRASS2 if h < 0.35 else GRASS
+			return GRASS
 
 
 func _building(b: Dictionary) -> void:

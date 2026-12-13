@@ -17,6 +17,8 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
   - Đổi phong cách đồ họa theo yêu cầu của người dùng (2026-12-13): cảnh vật kiểu khối vuông có hiệu ứng ánh sáng, nhân vật chibi tròn. Người dùng cũng yêu cầu tự làm tiếp các mốc, không dừng chờ duyệt từng mốc, gom việc [NGƯỜI KIỂM TRA] báo một lần.
   - Sau khi đổi: mức Thấp 54 draw call, khoảng 72 nghìn tam giác mỗi khung; mức Cao 353 draw call, khoảng 344 nghìn (gồm bóng đổ). Dựng thị trấn mất khoảng 0,9 giây trên máy HUY. Bản web (không luồng) 33 MB, chạy được trong trình duyệt.
 
+- Mốc 3: xong phần code (2026-12-13). 108 test pass. Tự chơi 28 ngày qua giao diện (seed 42, mặc định, x4, headless): tới ngày 28 không lỗi script, kết thúc E3, hạng S, 4 kế hoạch tuần, 18 khái niệm. Thêm vào nhà có nội thất và đồ họa mềm hơn theo yêu cầu. Chờ người kiểm tra giao diện trên điện thoại 6 inch.
+
 ## Quyết định Mốc 1
 - Sức sống: dùng đúng công thức GDD với mẫu số 12 tiệm (`shop_norm` = 12). Bản tạm trước dùng 16 để Sức sống ban đầu gần "khoảng 30", nhưng với 16 thì nhóm community không thể đạt 65. Riêng phần tiệm của công thức GDD lúc đầu đã là 11/12 × 35 = 32, nên Sức sống ban đầu thực tế khoảng 47, không phải 30. Chấp nhận lệch này để giữ công thức của GDD.
 - `localJobsIndex`: lao động địa phương (1 người/tiệm nhỏ đang mở, +1 nếu doanh thu ≥ 1,25 × chi phí cố định, lao động địa phương của quán đối thủ, nhân viên địa phương của người chơi) chia cho mức chuẩn 45.
@@ -60,6 +62,28 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Lớp joystick đổi tên thành `TouchJoystick` vì Godot 4.8 đã có lớp dựng sẵn `VirtualJoystick`.
 - Export templates Godot 4.8 cài ở `C:\Tools\Godot\editor_data\export_templates\4.8.stable`. Godot chạy ở chế độ tự chứa (file `C:\Tools\Godot\._sc_`), nên cài đặt editor và dữ liệu `user://` khi chạy từ editor nằm trong `C:\Tools\Godot\editor_data`, không ở AppData.
 - Bản web: preset "Web" trong `export_presets.cfg`, không dùng luồng (chạy được trên hosting thường như GitHub Pages), xuất ra `build/web/` (không commit).
+
+## Quyết định Mốc 3
+- Quyết định của người chơi không chờ bằng `await` trong sim (Godot 4 không cho gọi coroutine mà không await). Chiến lược trả `DayRunner.ASK` / `ASK_INT` / `{"ask": true}`, câu hỏi nằm trong `state.pending` (được lưu cùng bản save) và giao diện trả lời qua `resolve_event`, `resolve_tactic`, `resolve_offer`, `resolve_quiz`, `resolve_plan`. Câu hỏi bỏ ngỏ tới cuối ngày: sự cố tính là "không làm gì", chiêu đối thủ là "không làm gì", loại khác bị bỏ.
+- `PlayerStrategy` hỏi mọi thứ. Khi bật `--autoplay`, các cửa sổ hỏi vẫn mở và tự trả lời bằng chiến lược tự chơi (đóng sau 0,15 giây), nên tự chơi đi qua đúng đường của người chơi thật.
+- Hội đồng họp lúc 19:00 ngày họp (và ngày 28 cho phiên cuối): đồng hồ dừng, mở cửa sổ hội đồng; trình bày xong thì sim không họp lại lúc cuối ngày (`today.council_done`, `today.final_done`).
+- Đồng hồ dừng khi có cửa sổ mở. Việc nghiên cứu tốn giờ chơi: khảo sát 10 phút mỗi người, quan sát đối thủ 30 phút, đếm lưu lượng 60 phút. Mỗi tiệm chỉ ghé hỏi thăm được 1 lần mỗi ngày.
+- Thời tiết trên HUD: mưa khi có sự cố mưa lớn, ngày khác xoay vòng nắng / nhiều mây / gió nhẹ theo seed (chỉ để hiển thị, không ảnh hưởng sim).
+- Giao diện dựng bằng code (`scripts/ui/`): lớp `UI` (màu, nút cao 52 px, bảng, thẻ), `UiWindow` (cửa sổ có tab, cuộn), `Chart` (đường, cột), `TownMapView` (minimap và bản đồ lớn), `UiRoot` (thứ tự câu hỏi: quiz, kế hoạch, chiêu đối thủ, sự cố, lời đề nghị; thông báo chuông; phím tắt Tab, M, P, C, Esc).
+- Tham số dòng lệnh thêm: `--autoplay [chiến lược]`, `--quit-on-end`, `--open WHICH` (mở sẵn một bảng để chụp ảnh).
+
+## Vào trong nhà (yêu cầu của người dùng, Mốc 3)
+- Mọi tòa nhà đều vào được. Đứng ở cửa bấm E (hoặc nút tương tác) để vào; đi ra cửa thì về đúng chỗ cửa ngoài thị trấn, camera trở lại góc cũ.
+- Phòng là một "bản đồ" riêng (`scripts/world/interior.gd`): chỉ dựng khi bước vào và xóa khi ra. Thị trấn được ẩn (giữ trong bộ nhớ, không dựng lại), đám đông ẩn và dừng xử lý, minimap ẩn. Nhờ vậy thị trấn không phải chứa đồ nội thất.
+- Phòng dùng khối 0,5 m (mịn hơn khối 1 m ngoài phố) và lưới đi 1 m là một `TownMap` nhỏ, nên đi phím, chạm để đi và A* dùng lại nguyên bộ cũ. Kích thước phòng theo diện tích nhà (4 m mỗi ô), giới hạn 14 × 11 m.
+- Cửa luôn ở tường trước, phía camera; tường trước chỉ cao 0,5 m để nhìn vào phòng từ trên. Xung quanh phòng là nền tối, có một đèn ấm trong phòng.
+- Nội thất theo loại nhà: quán cà phê (quầy, máy pha, kệ, bảng menu, bàn ghế; quán của bà có ảnh bà), tiệm tạp hóa (kệ hàng, thùng hàng, quầy cân), ngân hàng / văn phòng (quầy giao dịch, tủ, ghế chờ), ủy ban (bàn họp dài, băng rôn), trường (bảng, bàn học), nhà dân (giường, tủ, bàn thờ, bếp, tủ lạnh, sofa), nhà nghỉ, kho thuyền.
+- Nhà có chủ (quán, tiệm, ngân hàng, Hải Long, văn phòng tư vấn, ủy ban) có người đứng sau quầy; đứng trước quầy bấm E mở đúng bảng của nơi đó như trước. Nhà dân không có bảng.
+
+## Đồ họa mềm hơn (yêu cầu của người dùng, Mốc 3)
+- Người dùng thấy "đồ họa bị pixel quá", muốn "mềm mại hơn như có cỏ". Giữ nhà khối, nhưng: bỏ ô cỏ hai màu lốm đốm và giảm độ lệch màu từng khối trên mặt đất, đường, vỉa hè, lá cây; khử răng cưa MSAA (Thấp 2x trên PC, tắt trên web/điện thoại; Trung bình 2x; Cao 4x); mức Thấp chỉ giảm độ phân giải 3D trên web/điện thoại.
+- Cỏ: búi cỏ 5 lá thuôn (MultiMesh, 1 draw call) trên khối cỏ, lay theo gió bằng shader ở mức Trung bình/Cao; mức Thấp ít cỏ, đứng yên. Bụi cây tròn (MultiMesh) từ mức Trung bình.
+- Chế độ tự chơi chỉ tự đóng bảng câu hỏi/báo cáo/hội đồng; bảng người chơi tự mở (E, nút, phím tắt) thì giữ nguyên. (Lỗi người dùng gặp: bấm E bảng bật ra rồi đóng ngay, vì lúc đó cửa sổ tự chơi thử đang chạy.) Các lần chạy thử dài chạy `--headless` để không bật cửa sổ lên màn hình người dùng.
 
 ## Lỗi kỹ thuật đã gặp
 - Renderer Compatibility (Godot 4.8): bật bóng mặt trời thì mặt được chiếu sáng bị cháy trắng (sáng gấp khoảng 10 lần). Cách xử lý: khi bật bóng, nhân năng lượng mặt trời với 0,11 (`DayNight.SHADOW_SUN_K`). Nếu bản Godot sau sửa lỗi này thì bỏ hệ số.

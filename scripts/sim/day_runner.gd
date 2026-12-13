@@ -8,6 +8,10 @@ const OPEN_MIN := 120      # 08:00 in minutes since 06:00
 const SPLIT_MIN := 510     # 14:30
 const CLOSE_MIN := 900     # 21:00
 const DAY_MINUTES := 960   # 06:00–22:00
+## A strategy returns ASK (or {"ask": true} / ASK_INT) when the player answers later through the UI.
+## The question is then kept in state.pending until a resolve_* call (GDD 6: dialogs pause the clock).
+const ASK := "?ask"
+const ASK_INT := -2
 
 var db: Dictionary
 var bal: Dictionary
@@ -265,7 +269,10 @@ func start_day() -> void:
 		var choice := "none"
 		if strategy != null:
 			choice = strategy.on_event(self, ev)
-		apply_event(ev, choice)
+		if choice == ASK:
+			s.pending.append({"kind": "event", "event": ev, "day": day})
+		else:
+			apply_event(ev, choice)
 	# Morning decisions
 	if strategy != null and not s.sold:
 		strategy.on_morning(self)
@@ -388,6 +395,9 @@ func _is_weekend(day: int) -> bool:
 
 func run_open_hours() -> void:
 	var s := state
+	# An event must be answered before opening; an unanswered one counts as "none".
+	for p: Dictionary in pending_of("event"):
+		resolve_event("none")
 	var r := s.rng.stream("demand")
 	var demand: Dictionary = bal["demand"]
 	var dist: Dictionary = db["districts"]["distances"]
@@ -649,6 +659,7 @@ func _rep_add(seg_id: String, d: float) -> void:
 func end_day() -> Dictionary:
 	var s := state
 	var day := s.day
+	_expire_pending()
 	s.minute = DAY_MINUTES
 	if not s.sold:
 		# Spoilage
@@ -740,7 +751,8 @@ func end_day() -> Dictionary:
 	if day == 1:
 		_weekly_plan()
 	if (bal["time"]["council_days"] as Array).has(day):
-		_council_session(day)
+		if not bool(s.today.get("council_done", false)):
+			_council_session(day)
 		_weekly_review()
 		_weekly_plan()
 	# Profit and bankruptcy
@@ -754,7 +766,8 @@ func end_day() -> Dictionary:
 		_finish("E5")
 	# Final day
 	if day == int(bal["time"]["final_day"]) and s.ending == "":
-		_final_vote()
+		if not bool(s.today.get("final_done", false)):
+			_final_vote()
 		_unlock_letter(8)
 		if strategy != null:
 			strategy.before_debt_due(self)
@@ -788,6 +801,8 @@ func _day_summary(profit: int) -> Dictionary:
 		"closed_today": (s.today["closed_today"] as Array).duplicate(), "spoiled": s.today["spoiled"],
 		"cash_start": int(s.today["cash_start"]), "income": total_income(), "repay": int(s.today["repay"]),
 		"notes": (s.today["notes"] as Array).duplicate(), "sold": (s.today["sold"] as Dictionary).duplicate(),
+		"prices": s.prices.duplicate(), "menu": s.menu.duplicate(),
+		"expense_by": (s.today["expense"] as Dictionary).duplicate(), "income_by": (s.today["income"] as Dictionary).duplicate(),
 	}
 
 
@@ -976,7 +991,15 @@ func _apply_tactic(cid: String, tactic: String) -> void:
 	var response := "none"
 	if strategy != null:
 		response = strategy.on_tactic(self, cid, tactic)
+	if response == ASK:
+		s.pending.append({"kind": "tactic", "competitor": cid, "tactic": tactic, "day": s.day})
+		return
 	respond_tactic(cid, tactic, response)
+	_after_tactic_response(cid, tactic)
+
+
+func _after_tactic_response(_cid: String, tactic: String) -> void:
+	var s := state
 	if tactic == "poach_staff":
 		var r := s.rng.stream("staff")
 		var keep: Array = []
@@ -1288,13 +1311,15 @@ func session_proposals(day: int) -> Array:
 	return out
 
 
-func _council_session(day: int) -> void:
+func _council_session(day: int, given: Variant = null) -> void:
 	var s := state
 	var proposals := session_proposals(day)
 	if proposals.is_empty():
 		return
 	var pres := {}
-	if strategy != null:
+	if given is Dictionary:
+		pres = given
+	elif strategy != null:
 		pres = strategy.on_council(self, day, proposals)
 	var present_id := str(pres.get("proposal", ""))
 	var evidence := _evidence_by_ids(pres.get("evidence", []), int(bal["council"]["max_evidence"]))
@@ -1381,10 +1406,12 @@ func _apply_proposal_effect(effect: String) -> void:
 			s.npc("thay_minh").add("trust", 10.0)
 
 
-func _final_vote() -> void:
+func _final_vote(given: Variant = null) -> void:
 	var s := state
 	var pres := {}
-	if strategy != null:
+	if given is Dictionary:
+		pres = given
+	elif strategy != null:
 		pres = strategy.on_final_vote(self)
 	var option := str(pres.get("option", ""))
 	if option == "" or option == "as_is":
@@ -1449,7 +1476,9 @@ func _handle_offer(price: int) -> void:
 	var decision := {}
 	if strategy != null:
 		decision = strategy.on_offer(self, offer)
-	if bool(decision.get("accept", false)):
+	if bool(decision.get("ask", false)):
+		s.pending.append({"kind": "offer", "price": price, "offer": s.offers.size(), "day": s.day})
+	elif bool(decision.get("accept", false)):
 		var clauses: Array = decision.get("clauses", [])
 		var res := cmd_negotiate(price, clauses)
 		if bool(res["accepted"]):
@@ -1478,6 +1507,9 @@ func _weekly_plan() -> void:
 	var plan := {}
 	if strategy != null:
 		plan = strategy.on_plan(self)
+	if bool(plan.get("ask", false)):
+		s.pending.append({"kind": "plan", "start_day": s.day + 1, "day": s.day, "week": s.plans.size() + 1})
+		return
 	if plan.is_empty():
 		plan = {"segments": [], "actions": [], "targets": {}, "reason": ""}
 	cmd_weekly_plan(plan)
@@ -1534,6 +1566,14 @@ func _quiz() -> void:
 	var answer := -1
 	if strategy != null:
 		answer = strategy.on_quiz(self, q)
+	if answer == ASK_INT:
+		s.pending.append({"kind": "quiz", "q": q, "day": s.day})
+		return
+	_score_quiz(q, answer)
+
+
+func _score_quiz(q: Dictionary, answer: int) -> void:
+	var s := state
 	if answer < 0:
 		return
 	var correct := answer == int(q["correct"])
@@ -1980,8 +2020,10 @@ func policy_true_cost_change(policy_id: String) -> float:
 	return 0.0
 
 
-func cmd_weekly_plan(plan: Dictionary) -> void:
+func cmd_weekly_plan(plan: Dictionary, start_day: int = -1) -> void:
 	var s := state
+	if start_day < 0:
+		start_day = s.day + 1
 	var actions: Array = plan.get("actions", [])
 	actions = actions.slice(0, int(bal["plan"]["action_limit"]))
 	var cost := 0
@@ -2007,7 +2049,7 @@ func cmd_weekly_plan(plan: Dictionary) -> void:
 	var match_seg := false
 	for a2: Dictionary in applied:
 		match_seg = match_seg or _action_matches_segments(a2, seg_targets)
-	var entry := {"week": s.plans.size() + 1, "start_day": s.day + 1, "end_day": s.day + 7, "segments": seg_targets,
+	var entry := {"week": s.plans.size() + 1, "start_day": start_day, "end_day": start_day + 6, "segments": seg_targets,
 		"actions": applied, "targets": plan.get("targets", {}), "reason": plan.get("reason", ""), "cost": cost,
 		"quality_flags": {"survey_target_n10": survey_ok, "competitor_observed": observed, "actions_match_segment": match_seg,
 		"cost_within_half_cash": cost <= s.cash / 2 + cost}}
@@ -2110,3 +2152,144 @@ func buy_pos() -> void:
 	if not bool(state.flags["pos_machine"]):
 		spend("equipment", int(bal["inspection"]["pos_cost"]))
 		state.flags["pos_machine"] = true
+
+
+# =====================================================================
+# Questions answered later by the player (state.pending)
+# =====================================================================
+
+func pending_of(kind: String) -> Array:
+	var out: Array = []
+	for p: Dictionary in state.pending:
+		if str(p["kind"]) == kind:
+			out.append(p)
+	return out
+
+
+func _take_pending(kind: String) -> Dictionary:
+	for i in state.pending.size():
+		var p: Dictionary = state.pending[i]
+		if str(p["kind"]) == kind:
+			state.pending.remove_at(i)
+			return p
+	return {}
+
+
+## Questions from earlier days that were never answered: tactics count as no response, offers as
+## declined, quizzes and plans as skipped.
+func _expire_pending() -> void:
+	var keep: Array = []
+	for p: Dictionary in state.pending:
+		if int(p.get("day", state.day)) >= state.day:
+			keep.append(p)
+		elif str(p["kind"]) == "tactic":
+			respond_tactic(str(p["competitor"]), str(p["tactic"]), "none")
+			_after_tactic_response(str(p["competitor"]), str(p["tactic"]))
+	state.pending = keep
+
+
+func resolve_event(choice: String) -> bool:
+	var p := _take_pending("event")
+	if p.is_empty():
+		return false
+	apply_event(str(p["event"]), choice)
+	return true
+
+
+func resolve_tactic(response: String) -> bool:
+	var p := _take_pending("tactic")
+	if p.is_empty():
+		return false
+	respond_tactic(str(p["competitor"]), str(p["tactic"]), response)
+	_after_tactic_response(str(p["competitor"]), str(p["tactic"]))
+	return true
+
+
+## Accept with clauses runs the negotiation; returns its result ({} when declined).
+func resolve_offer(accept: bool, clauses: Array) -> Dictionary:
+	var p := _take_pending("offer")
+	if p.is_empty() or not accept:
+		return {}
+	var res := cmd_negotiate(int(p["price"]), clauses)
+	if bool(res["accepted"]):
+		var o: Dictionary = state.offers[int(p["offer"])]
+		o["result"] = "sold"
+		o["final_price"] = res["price"]
+		sell_shop(int(res["price"]), clauses)
+	return res
+
+
+## Returns true when the answer is correct.
+func resolve_quiz(answer: int) -> bool:
+	var p := _take_pending("quiz")
+	if p.is_empty():
+		return false
+	_score_quiz(p["q"], answer)
+	return answer == int(p["q"]["correct"])
+
+
+func resolve_plan(plan: Dictionary) -> void:
+	var p := _take_pending("plan")
+	cmd_weekly_plan(plan, int(p.get("start_day", state.day)))
+
+
+func is_council_day(day: int = -1) -> bool:
+	return (bal["time"]["council_days"] as Array).has(state.day if day < 0 else day)
+
+
+## The player presents at tonight's council session (it then does not run again at 22:00).
+func cmd_council_present(pres: Dictionary) -> Dictionary:
+	var s := state
+	if not is_council_day() or bool(s.today.get("council_done", false)):
+		return {}
+	_council_session(s.day, pres)
+	s.today["council_done"] = true
+	return s.council_results[-1] if not s.council_results.is_empty() and int(s.council_results[-1]["day"]) == s.day else {}
+
+
+## Final session on day 28 at 19:00.
+func cmd_final_present(pres: Dictionary) -> Dictionary:
+	var s := state
+	if s.day != int(bal["time"]["final_day"]) or bool(s.today.get("final_done", false)):
+		return {}
+	_final_vote(pres)
+	s.today["final_done"] = true
+	return s.council_results[-1] if not s.council_results.is_empty() else {}
+
+
+## Price test (GDD 8): compares two days with different prices for one item.
+func price_test_rows(pid: String) -> Array:
+	var rows: Array = []
+	for h: Dictionary in state.history:
+		var prices: Dictionary = h.get("prices", {})
+		if not prices.has(pid) or not (h.get("menu", []) as Array).has(pid):
+			continue
+		rows.append({"day": int(h["day"]), "price": int(prices[pid]), "sold": int((h["sold"] as Dictionary).get(pid, 0)),
+			"customers": int(h["customers"]), "event": str(h.get("event", "")), "tactics": (h.get("tactics", []) as Array).size(),
+			"weekday": (int(h["day"]) - 1) % 7})
+	return rows
+
+
+func cmd_ab_test(pid: String) -> Dictionary:
+	var rows := price_test_rows(pid)
+	var a := {}
+	var b := {}
+	for i in range(rows.size() - 1, -1, -1):
+		if a.is_empty():
+			a = rows[i]
+		elif int(rows[i]["price"]) != int(a["price"]):
+			b = rows[i]
+			break
+	if b.is_empty():
+		return {}
+	_unlock_concept("C09")
+	var confounders: Array = []
+	if str(a["event"]) != "" or str(b["event"]) != "":
+		confounders.append("event")
+	if int(a["tactics"]) > 0 or int(b["tactics"]) > 0:
+		confounders.append("rival")
+	if (int(a["weekday"]) >= 5) != (int(b["weekday"]) >= 5):
+		confounders.append("weekend")
+	var rec := {"product": pid, "a": b, "b": a, "confounders": confounders}
+	state.add_log("ab_test", rec)
+	return rec

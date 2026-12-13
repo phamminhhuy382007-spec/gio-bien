@@ -8,9 +8,11 @@ extends Node
 ##   --shot PATH     save a screenshot to PATH after a short wait, then quit
 ##   --autoplay      start each day automatically with the default strategy
 ##   --speed 1|2|4   clock speed          --quit-after S  print a status line and quit after S seconds
+##   --quit-on-end   print the ending line and quit when the game ends
 
 var world: World = null
 var hud: Hud = null
+var ui: UiRoot = null
 var _args := {}
 
 
@@ -20,12 +22,12 @@ func _ready() -> void:
 		Settings.graphics_level = clampi(int(_args["level"]), 0, 2)
 	Game.new_game(int(_args.get("seed", "0")))
 	if _args.has("days"):
-		Game.set_strategy("default")
+		Game.set_strategy("default", true)
 		for i in int(_args["days"]):
 			Game.run_day()
 		Game.set_strategy("")
 	if _args.has("autoplay"):
-		Game.set_strategy("default")
+		Game.set_strategy(str(_args.get("strategy", "default")) if _args["autoplay"] == "1" else str(_args["autoplay"]))
 		Game.autoplay = true
 	var layer := CanvasLayer.new()
 	hud = Hud.new()
@@ -34,13 +36,31 @@ func _ready() -> void:
 	world.name = "World"
 	world.setup(hud, Settings.graphics_level)
 	add_child(world)
+	ui = UiRoot.new()
+	ui.setup(hud, world)
+	layer.add_child(ui)
 	add_child(layer)
+	hud.add_minimap(world.map, world.player)
 	hud.graphics_changed.connect(_on_graphics)
 	if _args.has("speed"):
 		Game.set_speed(int(_args["speed"]))
 	if _args.has("shot"):
 		_screenshot.call_deferred()
-	elif _args.has("quit-after"):
+	if _args.has("trace"):
+		var tm := Timer.new()
+		tm.wait_time = 5.0
+		tm.autostart = true
+		tm.timeout.connect(func() -> void:
+			print("TRACE day=", Game.state.day, " t=", Game.clock_text(), " phase=", Game.phase, " paused=", Game.paused,
+				" windows=", ui._windows.map(func(w: Variant) -> String: return (w as Node).get_class() + ":" + str((w as UiWindow).title_text)),
+				" pending=", Game.state.pending.map(func(p: Variant) -> String: return str(p["kind"]))))
+		add_child(tm)
+	if _args.has("quit-on-end"):
+		Game.game_over.connect(func(_e: String) -> void:
+			print("END day=", Game.state.day, " ending=", Game.state.ending, " score=", Game.state.final_score, " rank=", Game.state.rank,
+				" cash=", Game.state.cash, " vitality=", Game.state.vitality, " plans=", Game.state.plans.size(), " concepts=", Game.state.concepts.size())
+			get_tree().create_timer(1.0).timeout.connect(get_tree().quit))
+	if _args.has("quit-after"):
 		get_tree().create_timer(float(_args["quit-after"])).timeout.connect(_report_and_quit)
 
 
@@ -55,7 +75,7 @@ func _report_and_quit() -> void:
 func _on_graphics(lv: int) -> void:
 	world.apply_graphics(lv)
 	Settings.save_settings()
-	hud._refresh()
+	hud.refresh()
 
 
 func _parse(args: PackedStringArray) -> Dictionary:
@@ -95,6 +115,13 @@ func _screenshot() -> void:
 		world.day_night.update_minute(Game.minute)
 	if _args.has("noshadow"):
 		world.day_night.set_shadows(false)
+	if _args.has("enter"):
+		for b: Dictionary in world.map.buildings:
+			if str(b["id"]) == str(_args["enter"]):
+				world.enter_building(b)
+		if _args.has("yaw"):
+			world.rig.yaw = deg_to_rad(float(_args["yaw"]))
+			world.rig.snap()
 	# let the crowd walk a little so people are spread out
 	for i in 40:
 		world.npcs._process(0.25)
@@ -103,7 +130,28 @@ func _screenshot() -> void:
 		var n := world.npcs.nearest_named(world.map.cell_to_world(Vector2i(int(world.map.npc_spots[_args["npc"]][0]), int(world.map.npc_spots[_args["npc"]][1]))), 5.0)
 		world.player.position = (n["pos"] as Vector3) + Vector3(1.5, 0, 1.5)
 		world.rig.snap()
-		hud.show_npc(str(n["id"]), str(n["name"]))
+		ui.open(PlaceWindow.create(ui, "npc", str(n["id"])))
+	if _args.has("open"):
+		var which := str(_args["open"])
+		match which:
+			"report":
+				ui.open(ReportWindow.create(ui, Game.state.history[-1] if not Game.state.history.is_empty() else {}))
+			"council":
+				ui.open(CouncilWindow.create(ui, false))
+			"plan":
+				ui.open(PlanWindow.create(ui, {"kind": "plan", "start_day": Game.state.day, "week": Game.state.plans.size() + 1}))
+			"end":
+				ui.open(EndWindow.create(ui))
+			"pending":
+				ui.ask_next()
+			_:
+				if which.begins_with("place:"):
+					var parts := which.split(":")
+					ui.open(PlaceWindow.create(ui, parts[1], parts[2]))
+				else:
+					ui.toggle(which.split(":")[0])
+					if which.contains(":"):
+						ui._windows[-1].select_tab(int(which.split(":")[1]))
 	for i in 30:
 		await get_tree().process_frame
 	var img := get_viewport().get_texture().get_image()

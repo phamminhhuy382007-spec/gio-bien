@@ -19,6 +19,8 @@ var _static_root: Node3D = null
 var faces := 0
 var build_ms := 0
 var _interact_target: Dictionary = {}
+var interior: Interior = null    # the room the player is in, or null in town
+var _outside := {}               # where to put the player and camera back
 var _right_drag := false
 # touch state
 var _touches: Dictionary = {}   # index -> {start, pos, time, role}
@@ -99,9 +101,14 @@ func apply_graphics(new_level: int) -> void:
 	npcs.max_visible = [20, 40, 60][level]
 	npcs.set_low(level == 0)
 	var vp := get_viewport()
-	vp.scaling_3d_scale = 0.75 if level == 0 else 1.0
+	# Low renders at 3/4 size only on phones and the web; on a PC that looked pixelated.
+	var small := OS.has_feature("web") or OS.has_feature("mobile")
+	vp.scaling_3d_scale = 0.75 if level == 0 and small else 1.0
+	# smooth edges of the blocks (Huy: "đồ họa bị pixel quá")
+	vp.msaa_3d = [Viewport.MSAA_DISABLED if small else Viewport.MSAA_2X, Viewport.MSAA_2X, Viewport.MSAA_4X][level]
 	if rebuild:
 		_build_static()
+		_static_root.visible = interior == null
 	day_night.update_minute(Game.minute)
 
 
@@ -113,8 +120,6 @@ func _on_new_day() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if hud != null and hud.is_panel_open():
-		if event.is_action_pressed("interact") or (event is InputEventKey and (event as InputEventKey).keycode == KEY_ESCAPE and event.is_pressed()):
-			hud.close_npc_panel()
 		return
 	if event.is_action_pressed("interact"):
 		interact()
@@ -235,28 +240,37 @@ func _npc_at_screen(screen_pos: Vector2) -> Dictionary:
 # ---------------------------------------------------------------- interaction
 
 func _process(_delta: float) -> void:
+	if interior != null and interior.map.world_to_cell(player.position) == interior.door:
+		exit_interior()
 	_interact_target = _find_interactable()
 	if hud == null:
 		return
 	if _interact_target.is_empty() or hud.is_panel_open():
 		hud.set_prompt("")
 	else:
-		var key := "PROMPT_TALK" if str(_interact_target["kind"]) == "npc" else "PROMPT_VIEW"
-		hud.set_prompt(tr(key) % str(_interact_target["label"]))
+		match str(_interact_target["kind"]):
+			"npc":
+				hud.set_prompt(tr("PROMPT_TALK") % str(_interact_target["label"]))
+			"enter":
+				hud.set_prompt(tr("PROMPT_ENTER") % str(_interact_target["label"]))
+			"exit":
+				hud.set_prompt(tr("PROMPT_EXIT"))
+			_:
+				hud.set_prompt(tr("PROMPT_VIEW") % str(_interact_target["label"]))
 
 
 func _find_interactable() -> Dictionary:
 	var p := player.position
+	if interior != null:
+		return interior.find(p)
 	var n := npcs.nearest_named(p, INTERACT_DIST)
 	if not n.is_empty():
 		return {"kind": "npc", "id": n["id"], "label": n["name"], "npc": n}
 	var cell := map.world_to_cell(p)
 	for b: Dictionary in map.buildings:
 		var r: Dictionary = b.get("ref", {})
-		if str(r.get("type", "none")) == "none":
-			continue
 		if map.door_cell(b).distance_to(cell) <= 1.0:
-			return {"kind": str(r["type"]), "id": str(r["id"]), "label": Locale.pick(b["name"])}
+			return {"kind": "enter", "id": str(b["id"]), "label": Locale.pick(b["name"]), "building": b}
 	var bb: Array = map.props.get("bulletin_board", [])
 	if bb.size() == 2 and Vector2i(int(bb[0]), int(bb[1])).distance_to(cell) <= 1.0:
 		return {"kind": "bulletin", "id": "bulletin_board", "label": tr("PLACE_BULLETIN")}
@@ -269,16 +283,70 @@ func _find_interactable() -> Dictionary:
 func interact() -> void:
 	if _interact_target.is_empty():
 		return
-	var kind := str(_interact_target["kind"])
-	Game.interacted.emit(kind, str(_interact_target["id"]))
-	if kind == "npc":
-		_open_npc(_interact_target["npc"])
-	elif hud != null:
-		hud.show_toast(tr("TOAST_COMING_SOON") % str(_interact_target["label"]))
+	player.path.clear()
+	match str(_interact_target["kind"]):
+		"enter":
+			enter_building(_interact_target["building"])
+			return
+		"exit":
+			exit_interior()
+			return
+	Game.interacted.emit(str(_interact_target["kind"]), str(_interact_target["id"]))
 
 
 func _open_npc(n: Dictionary) -> void:
 	player.path.clear()
 	Game.interacted.emit("npc", str(n["id"]))
+
+
+# ---------------------------------------------------------------- inside buildings
+
+## Walks into a building: the town is hidden (kept in memory, nothing rebuilt) and a small room
+## of its own is built; nothing of it exists while the player is outside.
+func enter_building(b: Dictionary) -> void:
+	if interior != null:
+		exit_interior()
+	_outside = {"pos": map.cell_to_world(map.door_cell(b)), "yaw": rig.yaw, "pitch": rig.pitch, "dist": rig.distance}
+	interior = Interior.new()
+	interior.name = "Interior"
+	interior.plan(b)
+	interior.build(level == 0)
+	add_child(interior)
+	_static_root.visible = false
+	npcs.visible = false
+	npcs.process_mode = Node.PROCESS_MODE_DISABLED
+	player.map = interior.map
+	player.pathfinder = Pathfinder.new(interior.map)
+	player.path.clear()
+	player.position = interior.cell_to_world(interior.spawn)
+	player.body.rotation.y = PI
+	rig.map = interior.map
+	rig.yaw = 0.0
+	rig.pitch = deg_to_rad(58.0)
+	rig.distance = 12.0
+	rig.snap()
 	if hud != null:
-		hud.show_npc(str(n["id"]), str(n["name"]))
+		hud.set_minimap_visible(false)
+	Game.place_changed.emit(str(b["id"]))
+
+
+func exit_interior() -> void:
+	if interior == null:
+		return
+	interior.queue_free()
+	interior = null
+	_static_root.visible = true
+	npcs.visible = true
+	npcs.process_mode = Node.PROCESS_MODE_INHERIT
+	player.map = map
+	player.pathfinder = pathfinder
+	player.path.clear()
+	player.position = _outside.get("pos", map.cell_to_world(map.player_spawn))
+	rig.map = map
+	rig.yaw = float(_outside.get("yaw", rig.yaw))
+	rig.pitch = float(_outside.get("pitch", rig.pitch))
+	rig.distance = float(_outside.get("dist", rig.distance))
+	rig.snap()
+	if hud != null:
+		hud.set_minimap_visible(true)
+	Game.place_changed.emit("")
