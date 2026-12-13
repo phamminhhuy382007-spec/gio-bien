@@ -120,7 +120,7 @@ func _fresh_today() -> Dictionary:
 		"delivery_revenue": 0, "spoiled": 0, "spoiled_value": 0, "event": "", "event_choice": "", "tactics": [],
 		"policies_new": [], "closed_today": [], "unavailable_machine": false, "machine_half": false,
 		"pop_mult": 1.0, "capacity_mult": 1.0, "quality_delta": 0.0, "close_min": CLOSE_MIN, "cost_mult": {},
-		"suppliers_paid": [], "temp_worker": false, "paper_cups_cost": 0, "notes": []}
+		"suppliers_paid": [], "temp_worker": false, "paper_cups_cost": 0, "notes": [], "visits": {}}
 
 
 # =====================================================================
@@ -444,6 +444,7 @@ func run_open_hours() -> void:
 					var k: int = counts[i]
 					if k <= 0:
 						continue
+					_record_visit(hour, did, sid, "player" if ids[i] == "_player" else str(ids[i]), k)
 					if ids[i] == "_player":
 						for j in k:
 							arrivals.append([(hour - int(bal["time"]["day_start_hour"])) * 60 + r.randi_range(0, 59), sid, false])
@@ -459,6 +460,23 @@ func run_open_hours() -> void:
 						arrivals.append([(hour - int(bal["time"]["day_start_hour"])) * 60 + r.randi_range(0, 59), sid, true])
 	arrivals.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	_run_counter(arrivals)
+
+
+## Shop choices of the day by hour, district and segment, for the 3D crowd (GDD 22, Mốc 2 #3):
+## today.visits["<hour>"]["<district>"]["<segment>"]["<shop>"] = people who chose that shop.
+func _record_visit(hour: int, district: String, segment: String, shop: String, k: int) -> void:
+	var v: Dictionary = state.today["visits"]
+	var hk := str(hour)
+	if not v.has(hk):
+		v[hk] = {}
+	var hd: Dictionary = v[hk]
+	if not hd.has(district):
+		hd[district] = {}
+	var dd: Dictionary = hd[district]
+	if not dd.has(segment):
+		dd[segment] = {}
+	var sd: Dictionary = dd[segment]
+	sd[shop] = int(sd.get(shop, 0)) + k
 
 
 func _avg_liked_price(c: Dictionary, seg: Dictionary) -> int:

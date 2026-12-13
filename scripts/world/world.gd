@@ -1,0 +1,274 @@
+class_name World
+extends Node3D
+## The 3D town: builds the map, owns player, camera, crowd and day/night, and turns input into
+## movement, camera moves and interactions (GDD 4, 5). Reads Game.state only; sends commands to Game.
+
+const INTERACT_DIST := 3.2
+const TAP_MAX_MOVE := 18.0
+const TAP_MAX_TIME := 0.35
+
+var map: TownMap = null
+var pathfinder: Pathfinder = null
+var level := 1
+var hud: Hud = null
+var player := PlayerController.new()
+var rig := CameraRig.new()
+var npcs := NpcLayer.new()
+var day_night := DayNight.new()
+var _static_root: Node3D = null
+var _interact_target: Dictionary = {}
+var _right_drag := false
+# touch state
+var _touches: Dictionary = {}   # index -> {start, pos, time, role}
+var _pinch_dist := 0.0
+
+
+static func ensure_input_actions() -> void:
+	var keys := {
+		"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN], "move_left": [KEY_A, KEY_LEFT],
+		"move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "zoom_in": [KEY_EQUAL, KEY_KP_ADD],
+		"zoom_out": [KEY_MINUS, KEY_KP_SUBTRACT],
+	}
+	for action: String in keys.keys():
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		for k: Key in keys[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = k
+			InputMap.action_add_event(action, ev)
+
+
+func setup(hud_node: Hud, graphics_level: int) -> void:
+	hud = hud_node
+	level = graphics_level
+
+
+func _ready() -> void:
+	ensure_input_actions()
+	map = TownMap.load_default()
+	pathfinder = Pathfinder.new(map)
+	add_child(day_night)
+	rig.map = map
+	add_child(rig)
+	player.name = "Player"
+	add_child(player)
+	player.setup(map, pathfinder, rig, level == 0)
+	rig.target = player
+	npcs.name = "Npcs"
+	npcs.setup(map, pathfinder, player, level)
+	add_child(npcs)
+	_build_static()
+	apply_graphics(level)
+	rig.snap()
+	Game.minute_changed.connect(func(m: int) -> void: day_night.update_minute(m))
+	Game.state_changed.connect(_on_new_day)
+	npcs.reset_day()
+	day_night.update_minute(Game.minute)
+	if hud != null:
+		hud.interact_pressed.connect(interact)
+
+
+func _build_static() -> void:
+	if _static_root != null:
+		_static_root.queue_free()
+	_static_root = Node3D.new()
+	_static_root.name = "Town"
+	add_child(_static_root)
+	var info := WorldBuilder.build(_static_root, map, Game.db.get("districts", {}), level)
+	day_night.bulb_material = info["bulb_material"]
+	day_night.set_lamps(day_night.lamps_on)
+
+
+## Graphics levels (GDD 4.3): Low = no shadows, 20 NPC, no waves, 3D scale 0.75, per-vertex light.
+func apply_graphics(new_level: int) -> void:
+	var rebuild := new_level != level
+	level = new_level
+	Settings.graphics_level = new_level
+	day_night.set_shadows(level >= 1)
+	npcs.max_visible = [20, 40, 60][level]
+	npcs.low = level == 0
+	var vp := get_viewport()
+	vp.scaling_3d_scale = 0.75 if level == 0 else 1.0
+	if rebuild:
+		_build_static()
+	day_night.update_minute(Game.minute)
+
+
+func _on_new_day() -> void:
+	day_night.update_minute(Game.minute)
+
+
+# ---------------------------------------------------------------- input
+
+func _unhandled_input(event: InputEvent) -> void:
+	if hud != null and hud.is_panel_open():
+		if event.is_action_pressed("interact") or (event is InputEventKey and (event as InputEventKey).keycode == KEY_ESCAPE and event.is_pressed()):
+			hud.close_npc_panel()
+		return
+	if event.is_action_pressed("interact"):
+		interact()
+	elif event.is_action_pressed("zoom_in"):
+		rig.zoom_by(0.85)
+	elif event.is_action_pressed("zoom_out"):
+		rig.zoom_by(1.18)
+	elif event is InputEventScreenTouch:
+		_touch(event as InputEventScreenTouch)
+	elif event is InputEventScreenDrag:
+		_touch_drag(event as InputEventScreenDrag)
+	elif event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.device == InputEvent.DEVICE_ID_EMULATION:
+			return  # touch already handled
+		match mb.button_index:
+			MOUSE_BUTTON_LEFT:
+				if mb.pressed:
+					_tap(mb.position)
+			MOUSE_BUTTON_RIGHT:
+				_right_drag = mb.pressed
+			MOUSE_BUTTON_WHEEL_UP:
+				rig.zoom_by(0.9)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				rig.zoom_by(1.1)
+	elif event is InputEventMouseMotion and _right_drag:
+		var mm := event as InputEventMouseMotion
+		if mm.device != InputEvent.DEVICE_ID_EMULATION:
+			rig.rotate_by(mm.relative.x, mm.relative.y)
+	elif event is InputEventMagnifyGesture:
+		rig.zoom_by(1.0 / (event as InputEventMagnifyGesture).factor)
+
+
+func _touch(e: InputEventScreenTouch) -> void:
+	var w := get_viewport().get_visible_rect().size.x
+	if e.pressed:
+		var role := "joystick" if e.position.x < w * 0.4 and not _role_taken("joystick") else "camera"
+		_touches[e.index] = {"start": e.position, "pos": e.position, "time": Time.get_ticks_msec() / 1000.0, "role": role}
+		if role == "joystick" and hud != null:
+			hud.joystick.press(e.position)
+		if _touches.size() == 2:
+			_pinch_dist = _pinch_distance()
+	else:
+		var t: Dictionary = _touches.get(e.index, {})
+		_touches.erase(e.index)
+		if t.is_empty():
+			return
+		if str(t["role"]) == "joystick" and hud != null:
+			hud.joystick.release()
+			player.joystick = Vector2.ZERO
+		var short := Time.get_ticks_msec() / 1000.0 - float(t["time"]) < TAP_MAX_TIME
+		if short and e.position.distance_to(t["start"]) < TAP_MAX_MOVE and _touches.is_empty():
+			_tap(e.position)
+
+
+func _touch_drag(e: InputEventScreenDrag) -> void:
+	if not _touches.has(e.index):
+		return
+	var t: Dictionary = _touches[e.index]
+	t["pos"] = e.position
+	if _touches.size() >= 2:
+		var d := _pinch_distance()
+		if _pinch_dist > 0.0 and d > 0.0:
+			rig.zoom_by(_pinch_dist / d)
+		_pinch_dist = d
+		return
+	if str(t["role"]) == "joystick":
+		hud.joystick.drag(e.position)
+		player.joystick = hud.joystick.vector()
+	else:
+		rig.rotate_by(e.relative.x, e.relative.y)
+
+
+func _role_taken(role: String) -> bool:
+	for t: Dictionary in _touches.values():
+		if str(t["role"]) == role:
+			return true
+	return false
+
+
+func _pinch_distance() -> float:
+	var ps: Array = []
+	for t: Dictionary in _touches.values():
+		ps.append(t["pos"])
+	return (ps[0] as Vector2).distance_to(ps[1]) if ps.size() >= 2 else 0.0
+
+
+## Click / tap: on a named NPC → walk there (interact when close); on the ground → walk there.
+func _tap(screen_pos: Vector2) -> void:
+	var hit := _npc_at_screen(screen_pos)
+	if not hit.is_empty():
+		if (hit["pos"] as Vector3).distance_to(player.position) <= INTERACT_DIST:
+			_open_npc(hit)
+		else:
+			player.move_to(hit["pos"])
+		return
+	var g: Variant = rig.ground_point(screen_pos)
+	if g != null:
+		player.move_to(g)
+
+
+func _npc_at_screen(screen_pos: Vector2) -> Dictionary:
+	var best := {}
+	var bd := 48.0
+	for n: Dictionary in npcs.named:
+		if n["node"] == null:
+			continue
+		var p: Vector3 = n["pos"] + Vector3(0, 1.0, 0)
+		if rig.camera.is_position_behind(p):
+			continue
+		var d := rig.camera.unproject_position(p).distance_to(screen_pos)
+		if d < bd:
+			bd = d
+			best = n
+	return best
+
+
+# ---------------------------------------------------------------- interaction
+
+func _process(_delta: float) -> void:
+	_interact_target = _find_interactable()
+	if hud == null:
+		return
+	if _interact_target.is_empty() or hud.is_panel_open():
+		hud.set_prompt("")
+	else:
+		var key := "PROMPT_TALK" if str(_interact_target["kind"]) == "npc" else "PROMPT_VIEW"
+		hud.set_prompt(tr(key) % str(_interact_target["label"]))
+
+
+func _find_interactable() -> Dictionary:
+	var p := player.position
+	var n := npcs.nearest_named(p, INTERACT_DIST)
+	if not n.is_empty():
+		return {"kind": "npc", "id": n["id"], "label": n["name"], "npc": n}
+	var cell := map.world_to_cell(p)
+	for b: Dictionary in map.buildings:
+		var r: Dictionary = b.get("ref", {})
+		if str(r.get("type", "none")) == "none":
+			continue
+		if map.door_cell(b).distance_to(cell) <= 1.0:
+			return {"kind": str(r["type"]), "id": str(r["id"]), "label": Locale.pick(b["name"])}
+	var bb: Array = map.props.get("bulletin_board", [])
+	if bb.size() == 2 and Vector2i(int(bb[0]), int(bb[1])).distance_to(cell) <= 1.0:
+		return {"kind": "bulletin", "id": "bulletin_board", "label": tr("PLACE_BULLETIN")}
+	for o: Dictionary in map.observation_points:
+		if Vector2i(int(o["x"]), int(o["y"])).distance_to(cell) <= 0.0:
+			return {"kind": "observation", "id": str(o["id"]), "label": tr("PLACE_OBSERVATION")}
+	return {}
+
+
+func interact() -> void:
+	if _interact_target.is_empty():
+		return
+	var kind := str(_interact_target["kind"])
+	Game.interacted.emit(kind, str(_interact_target["id"]))
+	if kind == "npc":
+		_open_npc(_interact_target["npc"])
+	elif hud != null:
+		hud.show_toast(tr("TOAST_COMING_SOON") % str(_interact_target["label"]))
+
+
+func _open_npc(n: Dictionary) -> void:
+	player.path.clear()
+	Game.interacted.emit("npc", str(n["id"]))
+	if hud != null:
+		hud.show_npc(str(n["id"]), str(n["name"]))

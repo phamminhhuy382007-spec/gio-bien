@@ -3,3 +3,45 @@ GAME_TITLE,Gió Biển: Quán Của Bà,Breezy Bay: Grandma's Shop
 LANG_VI,Tiếng Việt,Tiếng Việt
 LANG_EN,English,English
 MAIN_PLACEHOLDER,Đang dựng game. Chạy tools/simulate.gd để xem mô phỏng.,Game under construction. Run tools/simulate.gd to see the simulation.
+HUD_DAY,Ngày %d,Day %d
+HUD_ACT,Hồi %d,Act %d
+WEEKDAY_0,Thứ Hai,Monday
+WEEKDAY_1,Thứ Ba,Tuesday
+WEEKDAY_2,Thứ Tư,Wednesday
+WEEKDAY_3,Thứ Năm,Thursday
+WEEKDAY_4,Thứ Sáu,Friday
+WEEKDAY_5,Thứ Bảy,Saturday
+WEEKDAY_6,Chủ Nhật,Sunday
+HUD_CASH,Tiền:,Cash:
+HUD_DEBT,Nợ:,Debt:
+HUD_DAYS_LEFT,còn %d ngày,%d days left
+HUD_VITALITY,Sức sống:,Vitality:
+HUD_GFX,Đồ họa: %s,Graphics: %s
+GFX_LOW,Thấp,Low
+GFX_MEDIUM,Trung bình,Medium
+GFX_HIGH,Cao,High
+PHASE_PREP,Chuẩn bị,Preparing
+PHASE_OPEN,Mở cửa,Open
+PHASE_CLOSED,Đóng cửa,Closed
+PHASE_OVER,Kết thúc,Game over
+BTN_START_DAY,Bắt đầu ngày,Start day
+BTN_SKIP_EVENING,Bỏ qua tới tối,Skip to evening
+BTN_INTERACT,Tương tác,Interact
+BTN_CLOSE,Đóng,Close
+PROMPT_TALK,E: Nói chuyện với %s,E: Talk to %s
+PROMPT_VIEW,E: Xem %s,E: Look at %s
+PLACE_BULLETIN,bảng tin,the bulletin board
+PLACE_OBSERVATION,điểm quan sát,the observation point
+TOAST_COMING_SOON,%s: chức năng này có ở bản sau.,%s: available in a later build.
+TOAST_DAY_END,"Hết ngày %d, lãi %s","Day %d over, profit %s"
+EMO_JOY,Vui,Joy
+EMO_SADNESS,Buồn,Sadness
+EMO_ANGER,Giận,Anger
+EMO_FEAR,Sợ,Fear
+EMO_TRUST,Tin tưởng,Trust
+NPC_LINE_JOY,Hôm nay trời đẹp ghê. Cháu khỏe không?,Lovely day today. How are you?
+NPC_LINE_SADNESS,Dạo này buôn bán khó quá cháu à.,Business has been hard lately.
+NPC_LINE_ANGER,Cháu làm vậy là không được đâu.,That was not right of you.
+NPC_LINE_FEAR,Không biết rồi thị trấn mình sẽ ra sao.,I wonder what will happen to our town.
+NPC_LINE_TRUST,Có chuyện gì cứ nói với cô chú nhé.,Come to me if you need anything.
+NPC_LINE_NEUTRAL,Chào cháu.,Hello there.

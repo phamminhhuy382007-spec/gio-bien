@@ -11,7 +11,9 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
     - community: E1 10/10, Sức sống 67, không tiệm nào đóng, lễ hội diễn ra.
     - dirty: ethicsScore 0 (thấp nhất), Sức sống 33 (< default), E5 10/10.
   - 84 test pass.
-- Mốc 2: chưa làm.
+- Mốc 2: xong phần code (2026-12-13), chờ người kiểm tra (FPS web/Android, cảm giác điều khiển).
+  - 96 test pass (12 test mới trong `tests/test_world.gd`).
+  - Máy HUY (RX 7600, desktop): mức Thấp, x4, tự chơi 75 giây không lỗi, khoảng 200 FPS. Chưa đo trên web và điện thoại thật.
 
 ## Quyết định Mốc 1
 - Sức sống: dùng đúng công thức GDD với mẫu số 12 tiệm (`shop_norm` = 12). Bản tạm trước dùng 16 để Sức sống ban đầu gần "khoảng 30", nhưng với 16 thì nhóm community không thể đạt 65. Riêng phần tiệm của công thức GDD lúc đầu đã là 11/12 × 35 = 32, nên Sức sống ban đầu thực tế khoảng 47, không phải 30. Chấp nhận lệch này để giữ công thức của GDD.
@@ -30,7 +32,24 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Chiến lược tự chơi nằm trong `scripts/sim/sim_strategy.gd` (lớp `SimStrategy`), dùng chung cho `tools/simulate.gd`, test và chế độ `--autoplay` ở Mốc 3. `simulate.gd` có thêm `--seeds N` (tối đa 10), `--detail`, `--quiet`.
 - Việc để sau: điểm cuối ván hiện ra hạng S ở mọi chiến lược trừ idle vì lợi nhuận/100.000 chiếm phần lớn điểm (khoảng 150–180). Sẽ chỉnh ngưỡng xếp hạng khi cân bằng lối chơi ở Mốc 3.
 
+## Quyết định Mốc 2
+- Bản đồ sinh bằng `tools/gen_map.py` ra `data/map.json` (32×32 ô, 4 m). Ký hiệu: `.` cỏ, `=` đường, `p` quảng trường, `,` cát, `D` cầu tàu, `L` lô trống, `B` nhà, `T` cây, `W` nước. Đường ngang ở hàng 10, 16, 23; đường dọc ở cột 7, 15, 24. Quán của bà ở ô (16,17), người chơi xuất hiện ở (17,20).
+- Giờ mở cửa được mô phỏng một lần lúc 08:00 (như sim Mốc 1). Đám đông 3D phát lại kết quả đó theo giờ: `today.visits[giờ][khu][phân khúc][quán]`. Vì vậy đổi giá trong ngày chỉ có tác dụng từ ngày hôm sau (Mốc 3 sẽ xem lại nếu cần).
+- NPC đi tới quán là bản thu nhỏ của kết quả mô hình lựa chọn: mỗi giờ tối đa 16 người, chia theo phương pháp phần dư lớn nhất nên tỷ lệ giữa các quán giữ đúng (sai tối đa 1 người mỗi ô). Người đi dạo: 12 người/giờ, chia theo dân số khu × phân khúc, giờ cao điểm của phân khúc tính đủ, ngoài cao điểm ×0,35. Đường đi dài quá 30 ô thì cắt bớt đoạn đầu (coi như người đó đi từ xa tới).
+- Tốc độ đi của NPC nhân theo tốc độ đồng hồ (x2, x4). Khi mở bảng (đồng hồ dừng) NPC đứng yên. Lúc chuẩn bị (06:00, đồng hồ chưa chạy) chỉ có NPC có tên đứng ở chỗ của mình.
+- Khách rời quán người chơi hiện biểu tượng cảm xúc theo kết quả trong ngày (tỷ lệ khách bị mất vì chờ, hết hàng, giá).
+- NPC có tên đứng ở chỗ riêng (`npc_spots`), biểu tượng lấy từ `EmotionModel.dominant()`. Bấm E hoặc chạm vào NPC mở bảng 5 thanh cảm xúc và một câu chào tạm (hội thoại đầy đủ ở Mốc 4). Bảng mở thì đồng hồ dừng.
+- Tương tác với công trình (ngân hàng, ủy ban, quán đối thủ, bảng tin, điểm quan sát) ở Mốc 2 chỉ báo "có ở bản sau"; Mốc 3 nối vào bảng thật.
+- Camera: mặc định nhìn từ phía đông (yaw 90°), cao 48°, cách 18 m, zoom 6–40 m. Kiểm tra bị nhà che bằng cách bước 0,5 m dọc tia và so với chiều cao nhà trên lưới (không dùng physics).
+- Va chạm người chơi: kiểm tra 5 điểm (tâm và 4 phía, bán kính 0,35 m) trên lưới, trượt theo từng trục. Bấm chuột hoặc chạm lên mặt đất: tìm đường A* rồi đi tới đúng điểm bấm.
+- Cảm ứng: chạm ở 40% bên trái là joystick, chỗ khác kéo để xoay camera, 2 ngón để zoom, chạm nhanh để đi tới. Sự kiện chuột giả lập từ cảm ứng bị bỏ qua để không xử lý hai lần.
+- Đèn đường: mọi bóng đèn chung một MultiMesh, bật bằng emission lúc 18:00.
+- HUD tạm (`scripts/ui/hud/hud.gd`) dựng bằng code; bảng đầy đủ làm ở Mốc 3.
+- Lệnh chụp màn hình kiểm tra: `godot_console.exe --path . -- --seed 42 --level 1 --minute 180 --shot <file.png>` (thêm `--days N`, `--npc ID`, `--cell X,Y`, `--yaw/--pitch/--dist`, `--gfx`). Chạy thử: `-- --autoplay --speed 4 --quit-after 60`.
+
 ## Lỗi kỹ thuật đã gặp
+- Renderer Compatibility (Godot 4.8): bật bóng mặt trời thì mặt được chiếu sáng bị cháy trắng (sáng gấp khoảng 10 lần). Cách xử lý: khi bật bóng, nhân năng lượng mặt trời với 0,11 (`DayNight.SHADOW_SUN_K`). Nếu bản Godot sau sửa lỗi này thì bỏ hệ số.
+- Control con trực tiếp của CanvasLayer đôi khi không tự giãn theo anchors (kích thước 0), nên HUD tự đặt kích thước bằng khung nhìn mỗi khung hình.
 - Số trong JSON nạp vào là float, và `Array.has(7)` không khớp `7.0`, nên ngày họp hội đồng và ngày lễ hội không bao giờ chạy. `DataDB._normalize` đổi các danh sách ngày trong `balance.json` thành int.
 - `JSON.from_native` làm tròn số thực, nên game nạp lại chạy lệch rất nhỏ so với game gốc. `GameState.to_json` lưu số thực dạng `"x:<16 chữ số hex>"` (đúng từng bit).
 

@@ -1,0 +1,1136 @@
+{
+ "size": 32,
+ "tile_m": 4.0,
+ "legend": {
+  ".": "grass",
+  "=": "road",
+  "p": "paving",
+  ",": "sand",
+  "D": "pier",
+  "W": "water",
+  "B": "building",
+  "L": "lot",
+  "T": "tree"
+ },
+ "walkable": [
+  ",",
+  ".",
+  "=",
+  "D",
+  "L",
+  "p"
+ ],
+ "tiles": [
+  ".......=.......=........=.......",
+  ".BBBBBT=.BBBBB.=.BBBBBB.=.BBBBB.",
+  ".BBBBB.=.BBBBB.=.BBBBBB.=.BBBBB.",
+  ".BBBBB.=.BBBBB.=.BBBBBB.=.BBBBB.",
+  ".......=.......=........=.......",
+  ".......=....T..=........=......T",
+  ".BBBB..=....BB.=.BB.BBB.=.BB.BB.",
+  ".BBBB..=.BB.BB.=.BB.BBB.=.BB.BB.",
+  ".BBBB..=.BB....=....BBB.=.BB.BB.",
+  ".......=.......=........=.......",
+  "================================",
+  ".......=.......=.BBBB.LL=BB.BBB.",
+  ".BB.BB.=.LL.BB.=.BBBB.LL=BB.BBB.",
+  ".BB.BB.=.LL.BB.=.BBBB...=.......",
+  "T.....T=.......=........=BB.BBBB",
+  ".......=.......=........=BB.BBBB",
+  "================================",
+  ".BB.BB.=...T...=BBB.BBB.=BB.BB..",
+  ".BB.BB.=.T...T.=BBB.BBB.=BB.BB..",
+  ".......=.......=pppppppp=.......",
+  ".BB.BB.=.......=pppppppp=BB.BBB.",
+  ".BB.BB.=.T...T.=BBBBBBBB=BB.BBBT",
+  ".......=.......=BBBBBBBB=.......",
+  "================================",
+  "........BBB.LL.=pppppppp.BBB....",
+  "........BBB.LL.=pppppppp.BBB....",
+  ",,,T,,,,,,,,,,,=,,,,,,,,,,,,,,T,",
+  ",,,,,,,,,,T,,,,=,,,,,T,,,,,,,,,,",
+  "WWWWDDWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWDDWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWDDWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "districts": [
+  {
+   "id": "school",
+   "rect": [
+    0,
+    0,
+    14,
+    9
+   ]
+  },
+  {
+   "id": "new_street",
+   "rect": [
+    15,
+    0,
+    31,
+    9
+   ]
+  },
+  {
+   "id": "residential",
+   "rect": [
+    0,
+    10,
+    14,
+    22
+   ]
+  },
+  {
+   "id": "old_market",
+   "rect": [
+    15,
+    10,
+    31,
+    22
+   ]
+  },
+  {
+   "id": "harbor",
+   "rect": [
+    0,
+    23,
+    31,
+    31
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b_high_school",
+   "kind": "school",
+   "district": "school",
+   "x": 1,
+   "y": 1,
+   "w": 5,
+   "h": 3,
+   "door": [
+    3,
+    4
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Trường cấp 3",
+    "en": "High school"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_college",
+   "kind": "school",
+   "district": "school",
+   "x": 9,
+   "y": 1,
+   "w": 5,
+   "h": 3,
+   "door": [
+    11,
+    4
+   ],
+   "floors": 3,
+   "name": {
+    "vi": "Trường cao đẳng",
+    "en": "College"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_dorm",
+   "kind": "house",
+   "district": "school",
+   "x": 1,
+   "y": 6,
+   "w": 4,
+   "h": 3,
+   "door": [
+    2,
+    9
+   ],
+   "floors": 3,
+   "name": {
+    "vi": "Ký túc xá",
+    "en": "Dormitory"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_may",
+   "kind": "rival",
+   "district": "school",
+   "x": 9,
+   "y": 7,
+   "w": 2,
+   "h": 2,
+   "door": [
+    10,
+    9
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Trà Sữa Mây",
+    "en": "Cloud Milk Tea"
+   },
+   "ref": {
+    "type": "competitor",
+    "id": "may"
+   }
+  },
+  {
+   "id": "b_house_s1",
+   "kind": "house",
+   "district": "school",
+   "x": 12,
+   "y": 6,
+   "w": 2,
+   "h": 2,
+   "door": [
+    12,
+    8
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_bank",
+   "kind": "bank",
+   "district": "new_street",
+   "x": 17,
+   "y": 1,
+   "w": 3,
+   "h": 3,
+   "door": [
+    18,
+    4
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Ngân hàng",
+    "en": "Bank"
+   },
+   "ref": {
+    "type": "npc",
+    "id": "anh_quang"
+   }
+  },
+  {
+   "id": "b_hailong",
+   "kind": "office",
+   "district": "new_street",
+   "x": 20,
+   "y": 1,
+   "w": 3,
+   "h": 3,
+   "door": [
+    21,
+    4
+   ],
+   "floors": 3,
+   "name": {
+    "vi": "Văn phòng Hải Long",
+    "en": "Hai Long office"
+   },
+   "ref": {
+    "type": "npc",
+    "id": "ong_duc"
+   }
+  },
+  {
+   "id": "b_consult",
+   "kind": "office",
+   "district": "new_street",
+   "x": 17,
+   "y": 6,
+   "w": 2,
+   "h": 2,
+   "door": [
+    17,
+    8
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Văn phòng tư vấn thị trường",
+    "en": "Market research office"
+   },
+   "ref": {
+    "type": "service",
+    "id": "report"
+   }
+  },
+  {
+   "id": "b_corner",
+   "kind": "rival",
+   "district": "new_street",
+   "x": 20,
+   "y": 6,
+   "w": 3,
+   "h": 3,
+   "door": [
+    21,
+    9
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "The Corner",
+    "en": "The Corner"
+   },
+   "ref": {
+    "type": "competitor",
+    "id": "corner"
+   }
+  },
+  {
+   "id": "b_office_1",
+   "kind": "office",
+   "district": "new_street",
+   "x": 26,
+   "y": 1,
+   "w": 5,
+   "h": 3,
+   "door": [
+    28,
+    4
+   ],
+   "floors": 4,
+   "name": {
+    "vi": "Tòa văn phòng",
+    "en": "Office tower"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_office_2",
+   "kind": "office",
+   "district": "new_street",
+   "x": 26,
+   "y": 6,
+   "w": 2,
+   "h": 3,
+   "door": [
+    26,
+    9
+   ],
+   "floors": 3,
+   "name": {
+    "vi": "Văn phòng",
+    "en": "Offices"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_office_3",
+   "kind": "office",
+   "district": "new_street",
+   "x": 29,
+   "y": 6,
+   "w": 2,
+   "h": 3,
+   "door": [
+    29,
+    9
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Văn phòng",
+    "en": "Offices"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r1",
+   "kind": "house",
+   "district": "residential",
+   "x": 1,
+   "y": 12,
+   "w": 2,
+   "h": 2,
+   "door": [
+    1,
+    14
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r2",
+   "kind": "house",
+   "district": "residential",
+   "x": 4,
+   "y": 12,
+   "w": 2,
+   "h": 2,
+   "door": [
+    4,
+    14
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r3",
+   "kind": "house",
+   "district": "residential",
+   "x": 12,
+   "y": 12,
+   "w": 2,
+   "h": 2,
+   "door": [
+    12,
+    14
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r4",
+   "kind": "house",
+   "district": "residential",
+   "x": 1,
+   "y": 17,
+   "w": 2,
+   "h": 2,
+   "door": [
+    1,
+    16
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r5",
+   "kind": "house",
+   "district": "residential",
+   "x": 4,
+   "y": 17,
+   "w": 2,
+   "h": 2,
+   "door": [
+    4,
+    16
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r6",
+   "kind": "house",
+   "district": "residential",
+   "x": 1,
+   "y": 20,
+   "w": 2,
+   "h": 2,
+   "door": [
+    1,
+    22
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_r7",
+   "kind": "house",
+   "district": "residential",
+   "x": 4,
+   "y": 20,
+   "w": 2,
+   "h": 2,
+   "door": [
+    4,
+    22
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà dân",
+    "en": "House"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_town_hall",
+   "kind": "civic",
+   "district": "old_market",
+   "x": 17,
+   "y": 11,
+   "w": 4,
+   "h": 3,
+   "door": [
+    18,
+    14
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Ủy ban thị trấn",
+    "en": "Town hall"
+   },
+   "ref": {
+    "type": "service",
+    "id": "town_hall"
+   }
+  },
+  {
+   "id": "b_tiem_banh",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 25,
+   "y": 11,
+   "w": 2,
+   "h": 2,
+   "door": [
+    25,
+    13
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Tiệm bánh cô Ba",
+    "en": "Auntie Ba's Bakery"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "tiem_banh"
+   }
+  },
+  {
+   "id": "b_tap_hoa",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 28,
+   "y": 11,
+   "w": 3,
+   "h": 2,
+   "door": [
+    29,
+    13
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Tạp hóa bác Tư",
+    "en": "Uncle Tu's Grocery"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "tap_hoa"
+   }
+  },
+  {
+   "id": "b_pho",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 25,
+   "y": 14,
+   "w": 2,
+   "h": 2,
+   "door": [
+    25,
+    13
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Phở chú Lâm",
+    "en": "Uncle Lam's Phở"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "pho"
+   }
+  },
+  {
+   "id": "b_hoa",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 28,
+   "y": 14,
+   "w": 2,
+   "h": 2,
+   "door": [
+    28,
+    13
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Tiệm hoa chị Hồng",
+    "en": "Hong's Flowers"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "hoa"
+   }
+  },
+  {
+   "id": "b_sua_xe",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 30,
+   "y": 14,
+   "w": 2,
+   "h": 2,
+   "door": [
+    30,
+    13
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Sửa xe anh Phát",
+    "en": "Phat's Repairs"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "sua_xe"
+   }
+  },
+  {
+   "id": "b_quan_gio",
+   "kind": "player",
+   "district": "old_market",
+   "x": 16,
+   "y": 17,
+   "w": 3,
+   "h": 2,
+   "door": [
+    17,
+    19
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Quán Gió",
+    "en": "Quán Gió"
+   },
+   "ref": {
+    "type": "player",
+    "id": "player"
+   }
+  },
+  {
+   "id": "b_song",
+   "kind": "rival",
+   "district": "old_market",
+   "x": 20,
+   "y": 17,
+   "w": 3,
+   "h": 2,
+   "door": [
+    21,
+    19
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Cà Phê Sóng",
+    "en": "Wave Coffee"
+   },
+   "ref": {
+    "type": "competitor",
+    "id": "song"
+   }
+  },
+  {
+   "id": "b_sach",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 16,
+   "y": 21,
+   "w": 2,
+   "h": 2,
+   "door": [
+    16,
+    20
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Tiệm sách ông Thiện",
+    "en": "Mr Thien's Books"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "sach"
+   }
+  },
+  {
+   "id": "b_may_tailor",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 18,
+   "y": 21,
+   "w": 2,
+   "h": 2,
+   "door": [
+    18,
+    20
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Tiệm may cô Loan",
+    "en": "Loan's Tailor"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "may"
+   }
+  },
+  {
+   "id": "b_do_bien",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 20,
+   "y": 21,
+   "w": 2,
+   "h": 2,
+   "door": [
+    20,
+    20
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Đồ biển anh Hải",
+    "en": "Hai's Beach Shop"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "do_bien"
+   }
+  },
+  {
+   "id": "b_ca",
+   "kind": "vendor",
+   "district": "old_market",
+   "x": 22,
+   "y": 21,
+   "w": 2,
+   "h": 2,
+   "door": [
+    22,
+    20
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Sạp cá dì Mười",
+    "en": "Aunt Muoi's Fish Stall"
+   },
+   "ref": {
+    "type": "shop",
+    "id": "ca"
+   }
+  },
+  {
+   "id": "b_house_m1",
+   "kind": "house",
+   "district": "old_market",
+   "x": 25,
+   "y": 17,
+   "w": 2,
+   "h": 2,
+   "door": [
+    25,
+    16
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà phố",
+    "en": "Townhouse"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_m2",
+   "kind": "house",
+   "district": "old_market",
+   "x": 28,
+   "y": 17,
+   "w": 2,
+   "h": 2,
+   "door": [
+    28,
+    16
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà phố",
+    "en": "Townhouse"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_m3",
+   "kind": "house",
+   "district": "old_market",
+   "x": 25,
+   "y": 20,
+   "w": 2,
+   "h": 2,
+   "door": [
+    25,
+    22
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà phố",
+    "en": "Townhouse"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_house_m4",
+   "kind": "house",
+   "district": "old_market",
+   "x": 28,
+   "y": 20,
+   "w": 3,
+   "h": 2,
+   "door": [
+    28,
+    22
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà phố",
+    "en": "Townhouse"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_boat_shed",
+   "kind": "shed",
+   "district": "harbor",
+   "x": 8,
+   "y": 24,
+   "w": 3,
+   "h": 2,
+   "door": [
+    9,
+    26
+   ],
+   "floors": 1,
+   "name": {
+    "vi": "Nhà thuyền",
+    "en": "Boat shed"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  },
+  {
+   "id": "b_guesthouse",
+   "kind": "guesthouse",
+   "district": "harbor",
+   "x": 25,
+   "y": 24,
+   "w": 3,
+   "h": 2,
+   "door": [
+    26,
+    26
+   ],
+   "floors": 2,
+   "name": {
+    "vi": "Nhà nghỉ",
+    "en": "Guesthouse"
+   },
+   "ref": {
+    "type": "none",
+    "id": ""
+   }
+  }
+ ],
+ "lots": [
+  {
+   "id": "lot_market",
+   "district": "old_market",
+   "x": 22,
+   "y": 11,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "id": "lot_residential",
+   "district": "residential",
+   "x": 9,
+   "y": 12,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "id": "lot_harbor",
+   "district": "harbor",
+   "x": 12,
+   "y": 24,
+   "w": 2,
+   "h": 2
+  }
+ ],
+ "observation_points": [
+  {
+   "id": "obs_school_1",
+   "district": "school",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "id": "obs_school_2",
+   "district": "school",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "id": "obs_new_1",
+   "district": "new_street",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "id": "obs_new_2",
+   "district": "new_street",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "id": "obs_res_1",
+   "district": "residential",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "id": "obs_res_2",
+   "district": "residential",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "id": "obs_market_1",
+   "district": "old_market",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "id": "obs_market_2",
+   "district": "old_market",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "id": "obs_harbor_1",
+   "district": "harbor",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "id": "obs_harbor_2",
+   "district": "harbor",
+   "x": 29,
+   "y": 25
+  }
+ ],
+ "props": {
+  "bulletin_board": [
+   21,
+   14
+  ],
+  "boats": [
+   [
+    8,
+    29
+   ],
+   [
+    14,
+    30
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    27,
+    30
+   ]
+  ],
+  "benches": [
+   [
+    10,
+    19
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    18,
+    24
+   ],
+   [
+    22,
+    25
+   ]
+  ]
+ },
+ "npc_spots": {
+  "chu_nam": [
+   5,
+   27
+  ],
+  "co_hanh": [
+   21,
+   19
+  ],
+  "tuan": [
+   10,
+   9
+  ],
+  "chi_vy": [
+   21,
+   9
+  ],
+  "ong_duc": [
+   21,
+   4
+  ],
+  "ong_bao": [
+   18,
+   14
+  ],
+  "ba_lan": [
+   19,
+   14
+  ],
+  "thay_minh": [
+   3,
+   4
+  ],
+  "chi_thu": [
+   17,
+   26
+  ],
+  "anh_khoi": [
+   20,
+   14
+  ],
+  "anh_quang": [
+   18,
+   4
+  ],
+  "co_ba": [
+   26,
+   13
+  ],
+  "bac_tu": [
+   30,
+   13
+  ],
+  "chu_lam": [
+   24,
+   15
+  ],
+  "chi_hong": [
+   29,
+   13
+  ],
+  "anh_phat": [
+   31,
+   13
+  ],
+  "ong_thien": [
+   17,
+   20
+  ],
+  "co_loan": [
+   19,
+   20
+  ],
+  "anh_hai": [
+   20,
+   19
+  ],
+  "di_muoi": [
+   23,
+   20
+  ]
+ },
+ "player_spawn": [
+  17,
+  20
+ ]
+}
