@@ -111,6 +111,7 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Xuất dữ liệu: dựng lại nhật ký từ `state.log` (còn sau khi tải lại) thay vì bộ nhớ của GameLog. Cột CSV tổng kết ngày lấy theo khóa có trong dữ liệu (phân khúc, lý do mất khách, thành phần Sức sống).
 - Android: preset APK không dùng Gradle (chỉ arm64-v8a, ký bằng keystore debug); preset AAB dùng Gradle, chưa xuất (cần Android Build Template). JDK 17 Temurin và Android SDK (build-tools 36.1.0, platform 36) cài ở `C:\Tools`, đường dẫn đặt trong `C:\Tools\Godot\editor_data\editor_settings-4.8.tres` (Godot chạy chế độ tự chứa).
 - Biểu tượng game `icon.svg` vẽ tay bằng SVG.
+- Phát hành công khai (người dùng đồng ý 2026-12-13): release v0.1.0 trên GitHub kèm APK bản release (ký bằng keystore debug, không có công cụ debug F9), bản web ở nhánh `gh-pages` qua GitHub Pages: https://phamminhhuy382007-spec.github.io/gio-bien/
 
 ## Nhà chi tiết hơn (yêu cầu của người dùng, theo ảnh mẫu)
 - Mái dốc thật (33°) thay cho mái bậc thang bằng khối: hai tấm mái có hàng ngói cong vẽ bằng shader, nóc mái, diềm mái trắng, đầu hồi cùng màu tường. Có ở mọi mức đồ họa.

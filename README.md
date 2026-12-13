@@ -2,6 +2,8 @@
 
 [Tiếng Việt](#tiếng-việt) · [English](#english)
 
+**Chơi ngay / Play now**: https://phamminhhuy382007-spec.github.io/gio-bien/ · **APK (Android)**: https://github.com/phamminhhuy382007-spec/gio-bien/releases/latest
+
 ---
 
 ## Tiếng Việt
@@ -92,6 +94,10 @@ Sau khi sửa `translations/strings.csv`, mở Godot một lần (hoặc chạy 
    Cài lên máy: chép file APK sang điện thoại và mở, hoặc `adb install build/android/gio-bien.apk`.
 5. Bản phát hành: tạo keystore riêng (giữ kỹ, mất là không cập nhật được app), điền vào preset (Release Keystore), dùng `--export-release`.
 6. Dung lượng hiện tại: khoảng **27 MB** (chỉ arm64-v8a).
+
+### Đưa lên GitHub (đang dùng)
+- Bản web nằm ở nhánh `gh-pages` (chỉ chứa các file trong `build/web` và `.nojekyll`), GitHub Pages phục vụ nhánh này.
+- APK đính kèm trong GitHub Releases (`gh release create vX.Y.Z build/android/gio-bien.apk`).
 
 ### Đưa lên itch.io
 1. Nén **nội dung** thư mục `build/web` (không nén cả thư mục) thành `gio-bien-web.zip`.
