@@ -1,0 +1,18 @@
+{
+  "acts": [
+    {"act": 1, "first_day": 1, "last_day": 7, "name": {"vi": "Về quê", "en": "Coming home"}},
+    {"act": 2, "first_day": 8, "last_day": 14, "name": {"vi": "Những món nợ của bà", "en": "Grandma's debts"}},
+    {"act": 3, "first_day": 15, "last_day": 21, "name": {"vi": "Cơn sóng", "en": "The wave"}},
+    {"act": 4, "first_day": 22, "last_day": 28, "name": {"vi": "Quyết định", "en": "The decision"}}
+  ],
+  "letters": [
+    {"id": 1, "trigger": "day_start_1"},
+    {"id": 2, "trigger": "day_end_3"},
+    {"id": 3, "trigger": "met_borrowers_3"},
+    {"id": 4, "trigger": "first_tactic"},
+    {"id": 5, "trigger": "first_offer"},
+    {"id": 6, "trigger": "festival_quest"},
+    {"id": 7, "trigger": "day_start_22"},
+    {"id": 8, "trigger": "after_final_vote"}
+  ]
+}

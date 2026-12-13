@@ -1,0 +1,25 @@
+{
+  "tactics": [
+    {"id": "price_war", "cost": 500000, "dirty": false, "name": {"vi": "Phá giá 25% trong 5 ngày", "en": "25% price cut for 5 days"}, "concept": "C11",
+     "responses": ["differentiate", "loyalty_push", "selective_discount", "talk_owner"]},
+    {"id": "copy_item", "cost": 300000, "dirty": false, "name": {"vi": "Sao chép món mới", "en": "Copy a new item"}, "concept": "C11",
+     "responses": ["improve_item", "target_other_segment"]},
+    {"id": "fake_review", "cost": 200000, "dirty": true, "name": {"vi": "Review giả chê quán", "en": "Fake negative reviews"}, "concept": "C22",
+     "responses": ["reply_with_evidence", "report_platform", "invite_real_reviews"]},
+    {"id": "rumor", "cost": 200000, "dirty": true, "name": {"vi": "Tin đồn nguyên liệu bẩn", "en": "Dirty ingredient rumor"}, "concept": "C22",
+     "responses": ["public_test"]},
+    {"id": "poach_staff", "cost": 800000, "dirty": false, "name": {"vi": "Câu kéo nhân viên (+30% lương)", "en": "Poach staff (+30% wage)"}, "concept": "C18",
+     "responses": ["raise_wage", "recognize", "train"]},
+    {"id": "grab_lot", "cost": 3000000, "dirty": false, "name": {"vi": "Giành lô trống", "en": "Grab an empty lot"}, "concept": "C10",
+     "responses": ["act_early", "choose_other_lot"]},
+    {"id": "report", "cost": 100000, "dirty": false, "name": {"vi": "Tố cáo lên ủy ban", "en": "Report to the town office"}, "concept": "C17",
+     "responses": ["stay_compliant"]},
+    {"id": "bogo", "cost": 600000, "dirty": false, "name": {"vi": "Mua 1 tặng 1 cuối tuần", "en": "Weekend buy-one-get-one"}, "concept": "C11",
+     "responses": ["own_event", "target_other_segment"]}
+  ],
+  "unethical": [
+    {"id": "hire_fake_reviews", "name": {"vi": "Thuê review giả chê đối thủ", "en": "Pay for fake reviews against a rival"}},
+    {"id": "below_cost", "name": {"vi": "Phá giá dưới giá vốn kéo dài", "en": "Prolonged below-cost pricing"}},
+    {"id": "spread_rumor", "name": {"vi": "Tung tin đồn", "en": "Spread a rumor"}}
+  ]
+}

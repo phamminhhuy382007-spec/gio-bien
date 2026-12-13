@@ -1,0 +1,242 @@
+{
+  "start": {
+    "cash": 6000000,
+    "debt": 20000000,
+    "quality": 0.4,
+    "reputation_default": 35,
+    "reputation_overrides": {"family": 45, "worker": 45},
+    "staff": ["tu"],
+    "initial_stock": 25
+  },
+  "time": {
+    "days": 28,
+    "open_hour": 8,
+    "close_hour": 21,
+    "day_start_hour": 6,
+    "shift_split_hour": 14.5,
+    "council_days": [7, 14, 21],
+    "final_day": 28,
+    "corner_open_day": 10,
+    "offer_days": [15, 25],
+    "festival_start_day": 15,
+    "festival_days": [24, 25, 26]
+  },
+  "debt": {
+    "daily_interest": 0.001,
+    "due_day": 28
+  },
+  "demand": {
+    "need_prob": 0.08,
+    "peak_mult": 2.0,
+    "radius_m": 200,
+    "w_menu_fit": 1.2,
+    "w_quality": 0.8,
+    "w_distance": 0.007,
+    "budget_noise_sd": 0.1,
+    "patience_min": 6,
+    "patience_max": 20,
+    "pop_vitality_base": 0.7,
+    "pop_vitality_slope": 0.6,
+    "closed_shop_pop_loss": 0.04,
+    "delivery_share": 0.15,
+    "delivery_fee": 0.25,
+    "loyal_max": 30,
+    "loyal_chance": 0.3,
+    "loyal_mood": 65,
+    "loyal_full_count": 6,
+    "happy_mood": 55,
+    "angry_threshold": 60,
+    "bad_review_chance": 0.2,
+    "street_card_bonus": 0.15,
+    "copied_item_penalty": 0.25
+  },
+  "reputation": {
+    "happy": 0.3,
+    "angry": -0.8,
+    "angry_extra": -0.5,
+    "daily_cap": 8
+  },
+  "costs": {
+    "utilities": 50000,
+    "tax_flat": 100000,
+    "tax_rate": 0.045,
+    "local_markup": 0.10,
+    "local_all_markup": 0.08,
+    "price_min": 5000,
+    "price_max": 100000,
+    "price_step": 1000,
+    "paper_cup_cost": 1500
+  },
+  "staff": {
+    "service_base": 6.0,
+    "double_shift_mult": 1.5,
+    "quit_mood": 20,
+    "quit_days": 3,
+    "poach_mood": 50,
+    "poach_quit_chance": 0.5,
+    "temp_worker_cost": 300000,
+    "max_staff": 4
+  },
+  "bank": {
+    "packages": {
+      "A": {"rate": 0.01, "compound": false},
+      "B": {"rate": 0.008, "compound": true},
+      "C": {"rate": 0.004, "compound": false, "needs_support_policy": true, "min_plan_quality": 60}
+    },
+    "loan_limit": 10000000,
+    "restructure_min_paid": 0.6,
+    "restructure_min_vitality": 45,
+    "restructure_extension_days": 60
+  },
+  "vitality": {
+    "w_shops": 0.35,
+    "w_jobs": 0.25,
+    "w_tourist": 0.20,
+    "w_trust": 0.20,
+    "shop_norm": 16,
+    "jobs_norm": 40,
+    "tourist_norm": 200,
+    "tourists_base_per_day": 25,
+    "vendor_thriving_ratio": 1.15,
+    "festival_legacy_mult": 1.6
+  },
+  "shops": {
+    "revenue_base": 0.6,
+    "revenue_vitality_div": 125,
+    "neg_days_close": 3,
+    "revenue_noise": 0.12,
+    "loan_amount": 1000000,
+    "loan_repay_chance": 0.6,
+    "street_card_revenue_mult": 1.08,
+    "council_fund_cost_cut": 0.15
+  },
+  "competitor": {
+    "tactic_threshold": 0.5,
+    "cooldown": 3,
+    "dirty_trust": 65,
+    "dirty_mult": 0.3,
+    "price_down_min": 0.03,
+    "price_down_max": 0.05,
+    "price_up_min": 0.02,
+    "price_up_max": 0.03,
+    "price_floor_markup": 0.15,
+    "price_cap_mult": 1.4,
+    "threat_scale": 2.0,
+    "threat_max": 1.5,
+    "price_war_mult": 0.75,
+    "price_war_days": 5,
+    "bogo_bonus": 0.6,
+    "valid_response_bonus": 0.25,
+    "valid_response_days": 5
+  },
+  "unethical": {
+    "catch_chance": 0.4,
+    "fine": 2000000,
+    "rep_loss": 15,
+    "ethics_caught": -20,
+    "ethics_uncaught": -10,
+    "trust_loss": 15,
+    "share_penalty": 0.6,
+    "days": 3
+  },
+  "ethics": {
+    "start": 30,
+    "valid_response": 5
+  },
+  "inspection": {
+    "plastic_daily_chance": 0.2,
+    "plastic_fine": 800000,
+    "einvoice_fine": 1500000,
+    "einvoice_grace_days": 5,
+    "pos_cost": 1000000,
+    "food_check_chance": 0.5,
+    "food_spoil_threshold": 10,
+    "food_fine": 1000000,
+    "report_delay": 2
+  },
+  "council": {
+    "base": 50,
+    "trust_weight": 0.3,
+    "evidence_match": 15,
+    "evidence_related": 5,
+    "evidence_bad": -10,
+    "lobby_bonus": 10,
+    "lobby_members": 2,
+    "pass_votes": 3,
+    "player_proposal_trust": 40,
+    "final_vitality_weight": 0.4,
+    "max_evidence": 3,
+    "max_evidence_final": 5
+  },
+  "festival": {
+    "min_owners": 5,
+    "owner_trust": 60,
+    "budget": 3000000,
+    "owner_contribution": 300000,
+    "tourist_mult": 2.5,
+    "shop_revenue_mult": 1.8,
+    "trust_bonus": 10
+  },
+  "events": {
+    "start_day": 3,
+    "chance": 0.25,
+    "no_repeat_days": 7
+  },
+  "emotion": {
+    "drift": 0.05,
+    "trust_drift": 0.005,
+    "intensity_scale": 20,
+    "neutral_threshold": 55,
+    "temperaments": {"calm": 0.6, "normal": 1.0, "hot": 1.5, "sensitive": 1.3}
+  },
+  "research": {
+    "survey_noise": 0.15,
+    "refuse_base": 0.3,
+    "small_sample": 10,
+    "bias_share": 0.7,
+    "report_cost": 500000,
+    "report_noise": 0.05
+  },
+  "plan": {
+    "action_limit": 2,
+    "survey_n": 10
+  },
+  "actions": {
+    "add_item": 300000,
+    "upgrade": 2000000,
+    "upgrade_quality": 0.2,
+    "flyers": 300000,
+    "flyers_bonus": 0.4,
+    "social": 500000,
+    "social_bonus": 0.5,
+    "training": 400000,
+    "paper_cups": 0,
+    "public_test": 400000
+  },
+  "negotiation": {
+    "max_clauses": 2,
+    "limit": 12000000,
+    "limit_with_evidence": 15000000,
+    "evidence_min_n": 20
+  },
+  "quests": {
+    "q1_discount": 0.10,
+    "q2_installment": 1000000,
+    "q2_every_days": 3,
+    "q2_total": 8000000,
+    "q4_bread_discount": 0.15,
+    "trust_reward": 15
+  },
+  "score": {
+    "profit_div": 100000,
+    "knowledge_mult": 5,
+    "plan_mult": 0.5,
+    "rank_s": 230,
+    "rank_a": 170,
+    "rank_b": 110
+  },
+  "endings": {
+    "e1_vitality": 65,
+    "e2_vitality": 50
+  }
+}

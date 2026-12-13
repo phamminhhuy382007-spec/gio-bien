@@ -1,0 +1,44 @@
+{
+  "members": ["ong_bao", "ba_lan", "thay_minh", "chi_thu", "anh_khoi"],
+  "topic_relations": {
+    "jobs": ["development", "budget"],
+    "education": ["jobs"],
+    "environment": ["development"],
+    "budget": ["development", "jobs"],
+    "development": ["jobs", "budget"],
+    "resort_opinion": ["development", "jobs", "environment"]
+  },
+  "sessions": {
+    "7": [
+      {"id": "p7_support", "by": "citizens", "topic": "budget", "effect": "support_package", "name": {"vi": "Gói hỗ trợ doanh nghiệp nhỏ", "en": "Small business support package"},
+       "stance": {"ong_bao": 0, "ba_lan": 5, "thay_minh": 0, "chi_thu": 0, "anh_khoi": -10}},
+      {"id": "p7_tax_break", "by": "hailong", "topic": "development", "effect": "resort_tax_break", "name": {"vi": "Ưu đãi thuế cho nhà đầu tư resort", "en": "Tax break for resort investors"},
+       "stance": {"ong_bao": 5, "ba_lan": -5, "thay_minh": -5, "chi_thu": -10, "anh_khoi": 5}}
+    ],
+    "14": [
+      {"id": "p14_walking", "by": "citizens", "topic": "development", "effect": "walking_street", "name": {"vi": "Phố đi bộ cuối tuần ở Bến Cảng", "en": "Weekend walking street at the Harbor"},
+       "stance": {"ong_bao": 0, "ba_lan": 0, "thay_minh": 0, "chi_thu": 5, "anh_khoi": -5}},
+      {"id": "p14_lots", "by": "hailong", "topic": "development", "effect": "lots_to_hailong", "name": {"vi": "Cho Hải Long thuê 3 lô trống", "en": "Lease 3 empty lots to Hai Long"},
+       "stance": {"ong_bao": 5, "ba_lan": 0, "thay_minh": -5, "chi_thu": -5, "anh_khoi": 5}},
+      {"id": "p14_vendor_fund", "by": "player", "topic": "jobs", "effect": "vendor_fund", "name": {"vi": "Quỹ hỗ trợ tiểu thương Chợ Cũ", "en": "Old Market vendor fund"},
+       "stance": {"ong_bao": -5, "ba_lan": 5, "thay_minh": 0, "chi_thu": 0, "anh_khoi": -10}}
+    ],
+    "21": [
+      {"id": "p21_festival", "by": "citizens", "topic": "development", "effect": "festival_permit", "requires": "festival_ready", "name": {"vi": "Cấp phép lễ hội biển", "en": "Permit the sea festival"},
+       "stance": {"ong_bao": 5, "ba_lan": 5, "thay_minh": 5, "chi_thu": -5, "anh_khoi": -5}},
+      {"id": "p21_parking", "by": "hailong", "topic": "development", "effect": "resort_parking", "name": {"vi": "Bãi xe cho resort ở Bến Cảng", "en": "Resort parking at the Harbor"},
+       "stance": {"ong_bao": 5, "ba_lan": 0, "thay_minh": -5, "chi_thu": -15, "anh_khoi": 5}},
+      {"id": "p21_study_space", "by": "player", "topic": "education", "effect": "study_space", "name": {"vi": "Không gian học tối cho học sinh", "en": "Evening study space for students"},
+       "stance": {"ong_bao": 0, "ba_lan": 0, "thay_minh": 10, "chi_thu": 0, "anh_khoi": -10}}
+    ]
+  },
+  "final": {
+    "id": "resort_final",
+    "topic": "resort_opinion",
+    "options": {
+      "reject": {"ong_bao": -20, "ba_lan": -10, "thay_minh": 0, "chi_thu": 10, "anh_khoi": -15},
+      "amend": {"ong_bao": 0, "ba_lan": 5, "thay_minh": 0, "chi_thu": 0, "anh_khoi": -5},
+      "as_is": {"ong_bao": 10, "ba_lan": 0, "thay_minh": -5, "chi_thu": -15, "anh_khoi": 10}
+    }
+  }
+}

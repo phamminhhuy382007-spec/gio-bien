@@ -1,0 +1,26 @@
+{
+  "concepts": [
+    {"id": "C01", "name": {"vi": "Doanh thu, chi phí, lợi nhuận", "en": "Revenue, cost, profit"}},
+    {"id": "C02", "name": {"vi": "Chi phí cố định, biến đổi", "en": "Fixed and variable costs"}},
+    {"id": "C03", "name": {"vi": "Biên lợi nhuận", "en": "Profit margin"}},
+    {"id": "C04", "name": {"vi": "Điểm hòa vốn", "en": "Break-even point"}},
+    {"id": "C05", "name": {"vi": "Cung, cầu và giá", "en": "Supply, demand and price"}},
+    {"id": "C06", "name": {"vi": "Phân khúc khách hàng", "en": "Customer segments"}},
+    {"id": "C07", "name": {"vi": "Lấy mẫu và sai số", "en": "Sampling and error"}},
+    {"id": "C08", "name": {"vi": "Thiên lệch mẫu", "en": "Sampling bias"}},
+    {"id": "C09", "name": {"vi": "Thử nghiệm A/B, biến gây nhiễu", "en": "A/B tests, confounders"}},
+    {"id": "C10", "name": {"vi": "Thị phần, cạnh tranh", "en": "Market share, competition"}},
+    {"id": "C11", "name": {"vi": "Khác biệt hóa", "en": "Differentiation"}},
+    {"id": "C12", "name": {"vi": "Kế hoạch và chỉ tiêu SMART", "en": "Plans and SMART targets"}},
+    {"id": "C13", "name": {"vi": "Tồn kho, hàng hư", "en": "Inventory and spoilage"}},
+    {"id": "C14", "name": {"vi": "Lãi đơn, lãi kép", "en": "Simple and compound interest"}},
+    {"id": "C15", "name": {"vi": "Dòng tiền", "en": "Cash flow"}},
+    {"id": "C16", "name": {"vi": "Chi phí cơ hội", "en": "Opportunity cost"}},
+    {"id": "C17", "name": {"vi": "Thuế và tuân thủ", "en": "Tax and compliance"}},
+    {"id": "C18", "name": {"vi": "Động lực nhân viên", "en": "Staff motivation"}},
+    {"id": "C19", "name": {"vi": "Hiệu ứng lan tỏa, ngoại ứng", "en": "Spillovers and externalities"}},
+    {"id": "C20", "name": {"vi": "Bằng chứng và vận động chính sách", "en": "Evidence and advocacy"}},
+    {"id": "C21", "name": {"vi": "Đàm phán", "en": "Negotiation"}},
+    {"id": "C22", "name": {"vi": "Đạo đức kinh doanh", "en": "Business ethics"}}
+  ]
+}

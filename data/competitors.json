@@ -1,0 +1,19 @@
+{
+  "competitors": [
+    {"id": "song", "name": {"vi": "Cà Phê Sóng", "en": "Wave Coffee"}, "owner": "co_hanh", "district": "old_market", "open_day": 1,
+     "menu": ["ca_phe_sua", "ca_phe_den", "banh_mi", "tra_dao"], "price_mult": 0.9, "quality": 0.4,
+     "reputation": {"student": 35, "office": 35, "family": 42, "tourist": 30, "worker": 45},
+     "cash": 2500000, "fixed_cost": 320000, "local_jobs": 1, "focus": ["worker", "family"],
+     "weights": {"price_war": 1.2, "copy_item": 0.3, "fake_review": 0.2, "rumor": 0.2, "poach_staff": 0.2, "grab_lot": 0.1, "report": 0.3, "bogo": 0.8}},
+    {"id": "may", "name": {"vi": "Trà Sữa Mây", "en": "Cloud Milk Tea"}, "owner": "tuan", "district": "school", "open_day": 1,
+     "menu": ["tra_sua", "tra_dao", "banh_trang_tron", "nuoc_ep_cam"], "price_mult": 1.0, "quality": 0.5,
+     "reputation": {"student": 50, "office": 30, "family": 35, "tourist": 30, "worker": 25},
+     "cash": 4000000, "fixed_cost": 380000, "local_jobs": 1, "focus": ["student", "family"],
+     "weights": {"price_war": 0.4, "copy_item": 1.3, "fake_review": 1.0, "rumor": 0.4, "poach_staff": 0.3, "grab_lot": 0.3, "report": 0.2, "bogo": 0.6}},
+    {"id": "corner", "name": {"vi": "The Corner", "en": "The Corner"}, "owner": "chi_vy", "district": "new_street", "open_day": 10,
+     "menu": ["ca_phe_sua", "ca_phe_muoi", "nuoc_ep_cam", "sinh_to_bo", "banh_mi", "tra_dao"], "price_mult": 1.15, "quality": 0.8,
+     "reputation": {"student": 45, "office": 50, "family": 45, "tourist": 50, "worker": 25},
+     "cash": 60000000, "fixed_cost": 900000, "local_jobs": 3, "focus": ["office", "tourist", "student"],
+     "weights": {"price_war": 0.5, "copy_item": 0.4, "fake_review": 0.4, "rumor": 0.5, "poach_staff": 1.2, "grab_lot": 1.0, "report": 0.9, "bogo": 0.7}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "notice_days": 3,
+  "per_game_min": 5,
+  "per_game_max": 6,
+  "policies": [
+    {"id": "min_wage", "name": {"vi": "Tăng lương tối thiểu 10%", "en": "Minimum wage +10%"}, "concept": "C18", "wage_mult": 1.1},
+    {"id": "tax_percent", "name": {"vi": "Thuế: từ khoán 100.000đ/ngày sang 4,5% doanh thu", "en": "Tax: from flat 100,000 VND/day to 4.5% of revenue"}, "concept": "C17"},
+    {"id": "e_invoice", "name": {"vi": "Bắt buộc hóa đơn điện tử", "en": "Mandatory e-invoices"}, "concept": "C17"},
+    {"id": "sidewalk_ban", "name": {"vi": "Cấm bàn ghế trên vỉa hè", "en": "No tables on sidewalks"}, "concept": "C02", "capacity_mult": 0.8},
+    {"id": "plastic_limit", "name": {"vi": "Hạn chế ly nhựa", "en": "Plastic cup restrictions"}, "concept": "C19"},
+    {"id": "support_package", "name": {"vi": "Gói hỗ trợ doanh nghiệp nhỏ", "en": "Small business support package"}, "concept": "C14"},
+    {"id": "road_works", "name": {"vi": "Sửa đường 1 khu trong 5 ngày", "en": "Road works in one district for 5 days"}, "concept": "C16", "duration": 5, "traffic_mult": 0.5},
+    {"id": "power_price", "name": {"vi": "Tăng giá điện 15%", "en": "Electricity price +15%"}, "concept": "C02", "utility_mult": 1.15},
+    {"id": "food_check", "name": {"vi": "Đợt kiểm tra an toàn thực phẩm", "en": "Food safety inspection campaign"}, "concept": "C13", "duration": 5}
+  ]
+}

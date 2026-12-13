@@ -1,0 +1,19 @@
+{
+  "endings": [
+    {"id": "E5", "name": {"vi": "Mất quán", "en": "The shop is lost"}},
+    {"id": "E4", "name": {"vi": "Bán để cứu", "en": "Sold to save"}},
+    {"id": "E1", "name": {"vi": "Gió lại thổi", "en": "The breeze returns"}},
+    {"id": "E2", "name": {"vi": "Thỏa hiệp", "en": "Compromise"}},
+    {"id": "E3", "name": {"vi": "Quán còn, phố vắng", "en": "The shop survives, the street empties"}}
+  ],
+  "negotiation_clauses": [
+    {"id": "keep_market", "cut": 8000000, "name": {"vi": "Giữ khu chợ trong quy hoạch", "en": "Keep the market in the plan"}},
+    {"id": "local_hiring", "cut": 5000000, "name": {"vi": "Tuyển 50% lao động địa phương", "en": "Hire 50% local workers"}},
+    {"id": "fund_festival", "cut": 3000000, "name": {"vi": "Tài trợ lễ hội biển hằng năm", "en": "Fund the sea festival yearly"}},
+    {"id": "keep_name", "cut": 2000000, "name": {"vi": "Giữ tên Quán Gió", "en": "Keep the name Quán Gió"}}
+  ],
+  "offers": [
+    {"day": 15, "price": 30000000},
+    {"day": 25, "price": 35000000}
+  ]
+}

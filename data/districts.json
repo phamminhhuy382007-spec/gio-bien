@@ -1,0 +1,18 @@
+{
+  "player_district": "old_market",
+  "districts": [
+    {"id": "old_market", "name": {"vi": "Chợ Cũ", "en": "Old Market"}, "roof_color": "#e8a87c", "population": {"worker": 70, "family": 45, "student": 12, "office": 12, "tourist": 6}},
+    {"id": "school", "name": {"vi": "Khu Trường", "en": "School Quarter"}, "roof_color": "#85c7de", "population": {"student": 130, "family": 15, "worker": 10, "office": 6, "tourist": 0}},
+    {"id": "new_street", "name": {"vi": "Phố Mới", "en": "New Street"}, "roof_color": "#b8b8d1", "population": {"office": 110, "worker": 20, "student": 15, "family": 10, "tourist": 4}},
+    {"id": "residential", "name": {"vi": "Khu Dân Cư", "en": "Residential"}, "roof_color": "#c3e0a8", "population": {"family": 75, "worker": 25, "student": 20, "office": 15, "tourist": 0}},
+    {"id": "harbor", "name": {"vi": "Bến Cảng", "en": "Harbor"}, "roof_color": "#f6d186", "population": {"tourist": 22, "worker": 35, "family": 20, "student": 5, "office": 0}}
+  ],
+  "distances": {
+    "old_market": {"old_market": 60, "school": 250, "new_street": 220, "residential": 170, "harbor": 140},
+    "school": {"old_market": 250, "school": 60, "new_street": 180, "residential": 150, "harbor": 320},
+    "new_street": {"old_market": 220, "school": 180, "new_street": 60, "residential": 160, "harbor": 280},
+    "residential": {"old_market": 170, "school": 150, "new_street": 160, "residential": 60, "harbor": 230},
+    "harbor": {"old_market": 140, "school": 320, "new_street": 280, "residential": 230, "harbor": 60}
+  },
+  "tourist_districts": ["harbor", "old_market"]
+}

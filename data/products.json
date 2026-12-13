@@ -1,0 +1,14 @@
+{
+  "products": [
+    {"id": "ca_phe_sua", "name": {"vi": "Cà phê sữa", "en": "Milk coffee"}, "cost": 8000, "ref_price": 20000, "shelf_days": 5, "available": true, "supplier": "tap_hoa", "milk": true, "machine": true},
+    {"id": "ca_phe_den", "name": {"vi": "Cà phê đen", "en": "Black coffee"}, "cost": 6000, "ref_price": 15000, "shelf_days": 5, "available": true, "supplier": "tap_hoa", "milk": false, "machine": true},
+    {"id": "banh_mi", "name": {"vi": "Bánh mì", "en": "Bánh mì sandwich"}, "cost": 7000, "ref_price": 18000, "shelf_days": 0, "available": true, "supplier": "tiem_banh", "milk": false, "machine": false},
+    {"id": "tra_dao", "name": {"vi": "Trà đào", "en": "Peach tea"}, "cost": 10000, "ref_price": 25000, "shelf_days": 3, "available": false, "supplier": "tap_hoa", "milk": false, "machine": false},
+    {"id": "tra_sua", "name": {"vi": "Trà sữa", "en": "Milk tea"}, "cost": 9000, "ref_price": 25000, "shelf_days": 2, "available": false, "supplier": "tap_hoa", "milk": true, "machine": false},
+    {"id": "nuoc_ep_cam", "name": {"vi": "Nước ép cam", "en": "Orange juice"}, "cost": 12000, "ref_price": 28000, "shelf_days": 2, "available": false, "supplier": "tap_hoa", "milk": false, "machine": false},
+    {"id": "sinh_to_bo", "name": {"vi": "Sinh tố bơ", "en": "Avocado smoothie"}, "cost": 15000, "ref_price": 35000, "shelf_days": 1, "available": false, "supplier": "tap_hoa", "milk": true, "machine": false},
+    {"id": "ca_phe_muoi", "name": {"vi": "Cà phê muối", "en": "Salt coffee"}, "cost": 11000, "ref_price": 32000, "shelf_days": 5, "available": false, "supplier": "tap_hoa", "milk": true, "machine": true},
+    {"id": "nuoc_dua", "name": {"vi": "Nước dừa", "en": "Coconut water"}, "cost": 13000, "ref_price": 30000, "shelf_days": 3, "available": false, "supplier": "chu_nam", "milk": false, "machine": false},
+    {"id": "banh_trang_tron", "name": {"vi": "Bánh tráng trộn", "en": "Rice paper salad"}, "cost": 6000, "ref_price": 15000, "shelf_days": 0, "available": false, "supplier": "tap_hoa", "milk": false, "machine": false}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "events": [
+    {"id": "machine_broken", "concept": "C16", "name": {"vi": "Máy pha hỏng", "en": "Coffee machine broken"}, "options": ["repair", "no_coffee_today", "buy_new"]},
+    {"id": "milk_price", "concept": "C03", "name": {"vi": "Nhà cung cấp tăng giá sữa 30%", "en": "Milk supplier +30%"}, "options": ["absorb", "raise_price", "cheap_source"]},
+    {"id": "group_order", "concept": "C13", "name": {"vi": "Đoàn 30 khách đặt trước", "en": "Group of 30 pre-orders"}, "options": ["accept", "decline"]},
+    {"id": "heavy_rain", "concept": "C16", "name": {"vi": "Mưa lớn", "en": "Heavy rain"}, "options": ["delivery", "close_early"]},
+    {"id": "raise_request", "concept": "C18", "name": {"vi": "Nhân viên xin tăng lương", "en": "Staff asks for a raise"}, "options": ["agree", "refuse", "half"]},
+    {"id": "staff_argument", "concept": "C18", "name": {"vi": "Nhân viên cãi khách", "en": "Staff argues with a customer"}, "options": ["side_staff", "side_customer", "talk_private"]},
+    {"id": "staff_sick", "concept": "C16", "name": {"vi": "Nhân viên ốm", "en": "Staff is sick"}, "options": ["cover", "temp_worker"]},
+    {"id": "influencer", "concept": "C11", "name": {"vi": "Người nổi tiếng mạng ghé", "en": "Influencer visits"}, "options": ["special", "normal"]},
+    {"id": "vendor_loan", "concept": "C15", "name": {"vi": "Tiểu thương xin vay gấp 1 triệu", "en": "Vendor asks for an urgent 1M loan"}, "options": ["lend", "refuse", "refer_support"]},
+    {"id": "power_cut", "concept": "C16", "name": {"vi": "Mất điện nửa ngày", "en": "Half-day power cut"}, "options": ["generator", "no_power_items"]}
+  ]
+}

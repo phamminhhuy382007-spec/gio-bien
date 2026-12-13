@@ -1,0 +1,12 @@
+{
+  "quests": [
+    {"id": "Q1", "giver": "chu_nam", "available_day": 2, "concept": "C03", "name": {"vi": "Giá nước dừa cho cả hai bên", "en": "A coconut price that works for both"}},
+    {"id": "Q2", "giver": "co_hanh", "available_day": 8, "concept": "C15", "name": {"vi": "Kế hoạch trả nợ của cô Hạnh", "en": "Hanh's repayment plan"}},
+    {"id": "Q3", "giver": "thay_minh", "available_day": 8, "concept": "C07", "name": {"vi": "Khảo sát chỗ học buổi tối", "en": "Evening study space survey"}},
+    {"id": "Q4", "giver": "co_ba", "available_day": 8, "concept": "C09", "name": {"vi": "Vì sao tiệm bánh ế", "en": "Why is the bakery quiet"}},
+    {"id": "Q5", "giver": "tuan", "available_day": 10, "concept": "C10", "name": {"vi": "Thẻ phố hay đường ai nấy đi", "en": "Street card or go it alone"}},
+    {"id": "Q6", "giver": "chi_thu", "available_day": 8, "concept": "C19", "name": {"vi": "Rác nhựa của quán", "en": "The shop's plastic waste"}},
+    {"id": "Q7", "giver": "anh_quang", "available_day": 8, "concept": "C15", "name": {"vi": "Bảng dòng tiền 7 ngày", "en": "7-day cash flow table"}},
+    {"id": "Q8", "giver": "ong_bao", "available_day": 15, "concept": "C19", "name": {"vi": "Hồi sinh lễ hội biển", "en": "Revive the sea festival"}}
+  ]
+}

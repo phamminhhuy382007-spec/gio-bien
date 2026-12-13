@@ -1,0 +1,28 @@
+{
+  "community": ["chu_nam", "co_hanh", "tuan", "chi_vy", "ong_bao", "ba_lan", "thay_minh", "chi_thu", "anh_khoi", "anh_quang", "co_ba", "bac_tu", "chu_lam", "chi_hong", "anh_phat", "ong_thien", "co_loan", "anh_hai", "di_muoi"],
+  "npcs": [
+    {"id": "chu_nam", "name": "Chú Năm", "role": "supplier", "temperament": "normal", "trust": 30},
+    {"id": "co_hanh", "name": "Cô Hạnh", "role": "rival", "temperament": "sensitive", "trust": 35},
+    {"id": "tuan", "name": "Tuấn", "role": "rival", "temperament": "hot", "trust": 30},
+    {"id": "chi_vy", "name": "Chị Vy", "role": "rival", "temperament": "calm", "trust": 25},
+    {"id": "ong_duc", "name": "Ông Đức", "role": "hailong", "temperament": "calm", "trust": 40},
+    {"id": "ong_bao", "name": "Ông Bảo", "role": "council", "temperament": "calm", "trust": 40, "interest": "development"},
+    {"id": "ba_lan", "name": "Bà Lan", "role": "council", "temperament": "normal", "trust": 40, "interest": "jobs"},
+    {"id": "thay_minh", "name": "Thầy Minh", "role": "council", "temperament": "calm", "trust": 40, "interest": "education"},
+    {"id": "chi_thu", "name": "Chị Thu", "role": "council", "temperament": "sensitive", "trust": 35, "interest": "environment"},
+    {"id": "anh_khoi", "name": "Anh Khôi", "role": "council", "temperament": "normal", "trust": 35, "interest": "budget"},
+    {"id": "anh_quang", "name": "Anh Quang", "role": "bank", "temperament": "calm", "trust": 40},
+    {"id": "co_ba", "name": "Cô Ba", "role": "vendor", "temperament": "sensitive", "trust": 35},
+    {"id": "bac_tu", "name": "Bác Tư", "role": "vendor", "temperament": "calm", "trust": 40},
+    {"id": "chu_lam", "name": "Chú Lâm", "role": "vendor", "temperament": "normal", "trust": 35},
+    {"id": "chi_hong", "name": "Chị Hồng", "role": "vendor", "temperament": "sensitive", "trust": 35},
+    {"id": "anh_phat", "name": "Anh Phát", "role": "vendor", "temperament": "hot", "trust": 30},
+    {"id": "ong_thien", "name": "Ông Thiện", "role": "vendor", "temperament": "calm", "trust": 40},
+    {"id": "co_loan", "name": "Cô Loan", "role": "vendor", "temperament": "normal", "trust": 35},
+    {"id": "anh_hai", "name": "Anh Hải", "role": "vendor", "temperament": "normal", "trust": 30},
+    {"id": "di_muoi", "name": "Dì Mười", "role": "vendor", "temperament": "normal", "trust": 35}
+  ],
+  "baseline": {"joy": 30, "sadness": 15, "anger": 10, "fear": 10},
+  "customer_baseline": {"joy": 30, "sadness": 10, "anger": 10, "fear": 10, "trust": 30},
+  "staff_baseline": {"joy": 45, "sadness": 10, "anger": 10, "fear": 10, "trust": 50}
+}

@@ -1,0 +1,9 @@
+{
+  "segments": [
+    {"id": "student", "name": {"vi": "Học sinh – sinh viên", "en": "Students"}, "budget": [15000, 30000], "sensitivity": 1.4, "peaks": [[10, 12], [16, 19]], "likes": ["tra_sua", "tra_dao", "banh_trang_tron"], "cares": {"vi": "giá, món mới", "en": "price, new items"}},
+    {"id": "office", "name": {"vi": "Dân văn phòng", "en": "Office workers"}, "budget": [30000, 60000], "sensitivity": 0.8, "peaks": [[7, 9], [12, 13]], "likes": ["ca_phe_sua", "banh_mi", "nuoc_ep_cam"], "cares": {"vi": "nhanh, chất lượng", "en": "speed, quality"}},
+    {"id": "family", "name": {"vi": "Gia đình", "en": "Families"}, "budget": [25000, 50000], "sensitivity": 1.0, "peaks": [[8, 10], [17, 20]], "likes": ["nuoc_ep_cam", "sinh_to_bo", "banh_mi"], "cares": {"vi": "sạch, không gian", "en": "cleanliness, space"}},
+    {"id": "tourist", "name": {"vi": "Du khách", "en": "Tourists"}, "budget": [40000, 90000], "sensitivity": 0.6, "peaks": [[9, 17]], "likes": ["nuoc_dua", "ca_phe_muoi", "sinh_to_bo"], "cares": {"vi": "đặc sản, thân thiện môi trường", "en": "local specialties, eco-friendly"}},
+    {"id": "worker", "name": {"vi": "Người lao động", "en": "Workers"}, "budget": [12000, 25000], "sensitivity": 1.6, "peaks": [[6, 8], [11, 13]], "likes": ["ca_phe_den", "banh_mi"], "cares": {"vi": "rẻ, no", "en": "cheap, filling"}}
+  ]
+}

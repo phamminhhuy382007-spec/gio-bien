@@ -1,0 +1,10 @@
+{
+  "staff": [
+    {"id": "tu", "name": "Tú", "skill": 2, "wage": 200000, "temperament": "calm", "local": true, "afternoon_only": false, "tourist_bonus": 0.0, "note": {"vi": "Làm cho bà từ trước, người địa phương", "en": "Worked for Grandma, local"}},
+    {"id": "mai", "name": "Mai", "skill": 4, "wage": 350000, "temperament": "sensitive", "local": true, "afternoon_only": false, "tourist_bonus": 0.0, "note": {"vi": "Người địa phương", "en": "Local"}},
+    {"id": "hung", "name": "Hùng", "skill": 3, "wage": 250000, "temperament": "hot", "local": false, "afternoon_only": false, "tourist_bonus": 0.0, "note": {"vi": "Từ thành phố", "en": "From the city"}},
+    {"id": "ngoc", "name": "Ngọc", "skill": 3, "wage": 280000, "temperament": "normal", "local": true, "afternoon_only": false, "tourist_bonus": 0.0, "note": {"vi": "Người địa phương, ổn định", "en": "Local, steady"}},
+    {"id": "khang", "name": "Khang", "skill": 2, "wage": 190000, "temperament": "normal", "local": true, "afternoon_only": true, "tourist_bonus": 0.0, "note": {"vi": "Sinh viên, chỉ ca chiều", "en": "Student, afternoons only"}},
+    {"id": "lily", "name": "Lily", "skill": 3, "wage": 300000, "temperament": "normal", "local": false, "afternoon_only": false, "tourist_bonus": 0.3, "note": {"vi": "Giỏi tiếng Anh, du khách thích", "en": "Good English, tourists like her"}}
+  ]
+}
