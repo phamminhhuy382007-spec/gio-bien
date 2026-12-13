@@ -602,3 +602,19 @@ RESORT_AMENDED,thông qua kèm sửa đổi,approved with changes
 RESORT_REJECTED,bị bác bỏ,rejected
 PROMPT_ENTER,E: Vào %s,E: Go into %s
 PROMPT_EXIT,E: Ra ngoài,E: Go outside
+SCENE_NEXT,Tiếp,Next
+SCENE_DONE,Xong,Done
+SCENE_SKIP,Bỏ qua,Skip
+NEW_TITLE,Về quê,Coming home
+NEW_HINT,"Bạn là sinh viên kinh tế năm cuối, vừa về Gió Biển sau khi bà mất.","You are a final-year economics student, back in Gió Biển after your grandmother's death."
+NEW_NAME,Tên,Name
+NEW_NAME_HINT,Tên của bạn,Your name
+NEW_OUTFIT,Trang phục,Outfit
+NEW_START,Bắt đầu,Begin
+NEW_DEFAULT_NAME,An,An
+TUT_SKIP,Bỏ qua hướng dẫn,Skip tutorial
+TUT_TU,Tú:,Tú:
+LETTER_READ,Đọc,Read
+END_LETTER,Đọc thư cuối của bà,Read Grandma's last letter
+HUD_VIEW,Góc nhìn (V),View (V)
+HINT_FIRST_PERSON,Chuột để nhìn quanh · giữ Alt để bấm nút · lăn chuột ra để nhìn từ sau lưng,Mouse to look around · hold Alt to click buttons · scroll out for the over-the-shoulder view

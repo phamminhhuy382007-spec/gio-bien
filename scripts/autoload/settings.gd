@@ -9,6 +9,7 @@ var touch_controls: bool = false
 var text_speed: float = 1.0
 var seed_value: int = 0            # 0 = random
 var player_code: String = ""
+var first_person: bool = true      # camera view (user request); V switches
 
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func load_settings() -> void:
 	text_speed = float(cfg.get_value("general", "text_speed", text_speed))
 	seed_value = int(cfg.get_value("general", "seed", seed_value))
 	player_code = str(cfg.get_value("general", "player_code", player_code))
+	first_person = bool(cfg.get_value("general", "first_person", first_person))
 
 
 func save_settings() -> void:
@@ -38,4 +40,5 @@ func save_settings() -> void:
 	cfg.set_value("general", "text_speed", text_speed)
 	cfg.set_value("general", "seed", seed_value)
 	cfg.set_value("general", "player_code", player_code)
+	cfg.set_value("general", "first_person", first_person)
 	cfg.save(PATH)

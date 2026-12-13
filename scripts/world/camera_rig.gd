@@ -1,7 +1,8 @@
 class_name CameraRig
 extends Node3D
-## Third-person camera that follows the player smoothly, rotates, zooms, and pulls in when a house
-## is in the way (ray march over the grid heights: no physics, GDD 5).
+## Camera that follows the player. First person (default, user request): eyes at the chibi's head
+## height, mouse / drag looks around. Third person: follows smoothly, rotates, zooms, and pulls
+## in when a house is in the way (ray march over the grid heights: no physics, GDD 5).
 
 const MIN_DIST := 6.0
 const MAX_DIST := 40.0
@@ -17,6 +18,11 @@ var camera := Camera3D.new()
 var _focus := Vector3.ZERO
 var _cur_dist := 18.0
 var _cur_pitch := deg_to_rad(48.0)
+var free_view := false   # story scenes use preset cameras: no pulling in front of houses
+var first_person := true
+var look_pitch := 0.0      # first person: up (+) / down (-)
+const EYE := 1.05
+const FP_PITCH := deg_to_rad(70.0)
 
 
 func _ready() -> void:
@@ -28,12 +34,39 @@ func _ready() -> void:
 
 
 func rotate_by(dx: float, dy: float) -> void:
+	if first_person:
+		yaw -= dx * 0.005
+		look_pitch = clampf(look_pitch - dy * 0.004, -FP_PITCH, FP_PITCH)
+		return
 	yaw -= dx * 0.008
 	pitch = clampf(pitch + dy * 0.006, MIN_PITCH, MAX_PITCH)
 
 
+## Zooming out of first person goes to third person; zooming all the way in comes back.
 func zoom_by(factor: float) -> void:
+	if first_person:
+		if factor > 1.0:
+			set_first_person(false)
+			distance = MIN_DIST * 1.5
+			snap()
+		return
+	if factor < 1.0 and distance <= MIN_DIST + 0.01:
+		set_first_person(true)
+		return
 	distance = clampf(distance * factor, MIN_DIST, MAX_DIST)
+
+
+signal view_changed(first: bool)
+
+
+func set_first_person(on: bool) -> void:
+	if on == first_person:
+		return
+	first_person = on
+	look_pitch = 0.0
+	camera.near = 0.05 if on else 0.3
+	view_changed.emit(on)
+	snap()
 
 
 ## Unit vectors on the ground for "forward" (away from the camera) and "right".
@@ -46,6 +79,9 @@ func ground_right() -> Vector3:
 
 
 func snap() -> void:
+	if first_person and target != null:
+		_place_fp()
+		return
 	if target != null:
 		_focus = target.global_position + Vector3(0, 1.4, 0)
 	_cur_dist = distance
@@ -55,6 +91,9 @@ func snap() -> void:
 
 func _process(delta: float) -> void:
 	if target == null:
+		return
+	if first_person:
+		_place_fp()
 		return
 	var k := 1.0 - exp(-delta * 8.0)
 	_focus = _focus.lerp(target.global_position + Vector3(0, 1.4, 0), k)
@@ -83,7 +122,7 @@ func _dir(p: float) -> Vector3:
 
 ## Longest distance along dir from `from` that does not go through a building.
 func clear_distance(from: Vector3, dir: Vector3, max_d: float) -> float:
-	if map == null:
+	if map == null or free_view:
 		return max_d
 	var step := 0.5
 	var d := step
@@ -106,3 +145,11 @@ func ground_point(screen_pos: Vector2) -> Variant:
 	if t <= 0.0:
 		return null
 	return o + n * t
+
+
+
+func _place_fp() -> void:
+	var eye := target.global_position + Vector3(0, EYE, 0)
+	camera.global_position = eye
+	var f := ground_forward() * cos(look_pitch) + Vector3.UP * sin(look_pitch)
+	camera.look_at(eye + f, Vector3.UP)

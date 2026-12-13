@@ -40,6 +40,7 @@ func _ready() -> void:
 	Game.council_called.connect(func(final: bool) -> void: open(CouncilWindow.create(self, final)))
 	Game.game_over.connect(func(_e: String) -> void: _open_end.call_deferred())
 	Game.interacted.connect(_on_interacted)
+	hud.tutorial_skipped.connect(func() -> void: Game.state.flags["tutorial_done"] = true; hud.set_tutorial(""))
 	_remember_progress()
 	_on_state_changed()
 
@@ -52,7 +53,12 @@ func _process(delta: float) -> void:
 	_dim.size = vs
 	for w: UiWindow in _windows:
 		if is_instance_valid(w):
-			w.position = ((vs - w.size) * 0.5).round()
+			if w.has_meta("bottom"):
+				w.position = Vector2(((vs.x - w.size.x) * 0.5), vs.y - w.size.y - 20).round()
+			else:
+				w.position = ((vs - w.size) * 0.5).round()
+	_dim.visible = not _windows.is_empty() and not _windows[-1].has_meta("bottom")
+	_tutorial_tick()
 	if Game.autoplay and not _windows.is_empty():
 		_auto_t += delta
 		if _auto_t > 0.15:  # let each window draw once, then answer it
@@ -118,6 +124,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			toggle("phone")
 		KEY_C:
 			toggle("counter")
+		KEY_F9:
+			if OS.is_debug_build():
+				open(DebugWindow.create(self))
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -150,6 +159,8 @@ func toggle(which: String) -> void:
 	if w != null:
 		w.set_meta("which", which)
 		open(w)
+		if which == "counter":
+			tut_mark("counter")
 
 
 # ---------------------------------------------------------------- game events
@@ -158,6 +169,7 @@ func _on_day_finished(summary: Dictionary) -> void:
 	_collect_notes(summary)
 	if Game.phase == "over" or Game.runner.is_over():
 		return
+	tut_mark("report")
 	open(ReportWindow.create(self, summary))
 
 
@@ -167,9 +179,22 @@ func _on_state_changed() -> void:
 		ask_next.call_deferred()
 
 
-## Opens the next pending question (quiz, plan, tactic, event, offer).
+## Opens what comes next: the start-of-game form, a story scene, an unread letter, then the
+## pending questions (quiz, plan, tactic, event, offer).
 func ask_next() -> void:
 	if not _windows.is_empty() or Game.state == null or Game.phase == "over":
+		return
+	var s := Game.state
+	if not s.flags.has("player_name"):
+		open(NewGameWindow.create(self))
+		return
+	var sc := Story.due_scene(s)
+	if sc != "":
+		open(SceneWindow.create(self, sc, Story.scene_panels(Game.db, sc)))
+		return
+	var unread := Story.unread_letters(s)
+	if not unread.is_empty():
+		open(LetterWindow.create(self, int(unread[0])))
 		return
 	for kind: String in ORDER:
 		var list := Game.runner.pending_of(kind)
@@ -188,13 +213,17 @@ func _open_end() -> void:
 		if is_instance_valid(w):
 			w.closable = true
 			w.close()
-	open(EndWindow.create(self))
+	var sc := SceneWindow.create(self, "ending", Story.ending_panels(Game.db, Game.state))
+	sc.closed.connect(func() -> void: open(EndWindow.create(self)), CONNECT_DEFERRED)
+	open(sc)
 
 
 func _on_interacted(kind: String, id: String) -> void:
 	if kind == "player":
 		toggle("counter")
 		return
+	if kind == "npc":
+		tut_mark("talk")
 	var w := PlaceWindow.create(self, kind, id)
 	w.set_meta("manual", true)
 	open(w)
@@ -305,3 +334,41 @@ func reset_after_load() -> void:
 	met_today.clear()
 	_remember_progress()
 	hud.refresh()
+
+
+
+# ---------------------------------------------------------------- day-1 tutorial (Tú)
+
+func tut_mark(id: String) -> void:
+	if Game.state == null:
+		return
+	if not Game.state.flags.has("tut"):
+		Game.state.flags["tut"] = []
+	if not (Game.state.flags["tut"] as Array).has(id):
+		(Game.state.flags["tut"] as Array).append(id)
+
+
+## Shows Tú's next hint on day 1; a step is done once the player has done it (any order).
+func _tutorial_tick() -> void:
+	var s := Game.state
+	if s == null or hud == null:
+		return
+	if s.day > 1 or bool(s.flags.get("tutorial_done", false)) or not s.flags.has("player_name") or not _windows.is_empty() and _windows[-1].has_meta("bottom"):
+		hud.set_tutorial("")
+		if s != null and s.day > 1:
+			s.flags["tutorial_done"] = true
+		return
+	if int(s.today.get("expense", {}).get("stock", 0)) > 0:
+		tut_mark("order")
+	if Game.phase != "prep":
+		tut_mark("open")
+	if int(s.research.get("surveys", 0)) > 0:
+		tut_mark("survey")
+	var done: Array = s.flags.get("tut", [])
+	for step: Dictionary in Game.db["scenes"]["tutorial"]:
+		if not done.has(str(step["id"])):
+			hud.set_tutorial(tr("TUT_TU") + " " + Story.fill(Locale.pick(step["text"]), s))
+			return
+	s.flags["tutorial_done"] = true
+	hud.set_tutorial("")
+	notify(Story.fill(Locale.pick(Game.db["scenes"]["tutorial_done"]), s))

@@ -195,6 +195,25 @@ func run_day() -> Dictionary:
 	return out
 
 
+## Debug: play days with the default strategy until `day` starts.
+func debug_jump(day: int) -> void:
+	var keep := runner.strategy
+	runner.strategy = SimStrategy.new("default")
+	while state.day < day and not runner.is_over():
+		run_day()
+	runner.strategy = keep
+	paused = false
+	state_changed.emit()
+
+
+## Debug: end the game now with this ending.
+func debug_force_ending(ending: String) -> void:
+	runner.debug_force_ending(ending)
+	_set_phase("over")
+	state_changed.emit()
+	game_over.emit(state.ending)
+
+
 func load_game(path: String = SaveSystem.AUTO_PATH) -> bool:
 	var s := SaveSystem.load_state(path)
 	if s == null:

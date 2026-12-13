@@ -19,6 +19,9 @@ const FILES := {
 	"quests": "res://data/story/quests.json",
 	"acts": "res://data/story/acts.json",
 	"endings": "res://data/story/endings.json",
+	"letters": "res://data/story/letters.json",
+	"scenes": "res://data/story/scenes.json",
+	"dialogue": "res://data/dialogue/lines.json",
 }
 
 const REQUIRED := {

@@ -874,6 +874,7 @@ func _update_small_shops() -> void:
 		var rev := Town.shop_revenue(int(shop["base_revenue"]), s.vitality, int(st["local_today"]), mult, bal)
 		st["local_today"] = 0
 		if Town.update_shop(st, rev, roundi(fixed), bal):
+			st["closed_day"] = s.day
 			s.today["closed_today"].append(id)
 			verbose_events.append("closed:" + id)
 			_unlock_concept("C19")
@@ -1448,6 +1449,36 @@ func _settle_debt() -> void:
 	s.add_log("repay", {"amount": paid, "final": true, "status": s.debt_status})
 	if s.debt_status == "restructured":
 		s.add_log("restructure", {"remaining": s.debt})
+
+
+## Debug (GDD 22 Mốc 4): end the game now with this ending, setting the state it needs.
+func debug_force_ending(ending: String) -> void:
+	var s := state
+	s.day = int(bal["time"]["final_day"])
+	s.pending.clear()
+	match ending:
+		"E5":
+			s.debt_status = "failed"
+		"E4":
+			s.sold = true
+			s.debt_paid_total += s.debt
+			s.debt = 0
+			s.debt_status = "paid"
+			if not s.flags.has("sale_clauses"):
+				s.flags["sale_clauses"] = ["keep_market", "local_hiring"]
+		"E1":
+			s.debt_status = "paid"
+			s.vitality = maxf(s.vitality, 70.0)
+			s.resort_result = "rejected"
+		"E2":
+			s.debt_status = "paid"
+			s.vitality = clampf(s.vitality, 55.0, 64.0)
+			s.resort_result = "amended"
+		_:
+			s.debt_status = "paid"
+			s.resort_result = "as_is"
+	_unlock_letter(8)
+	_finish(ending)
 
 
 func _finish(ending: String) -> void:

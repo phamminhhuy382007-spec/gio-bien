@@ -1,0 +1,362 @@
+{
+  "openers": {
+    "joy": [
+      {"vi": "Ồ, {name} tới đó hả!", "en": "Oh, {name}, there you are!"},
+      {"vi": "Hôm nay vui ghê.", "en": "What a good day."},
+      {"vi": "Ghé chơi hả {name}?", "en": "Dropping by, {name}?"}
+    ],
+    "sadness": [
+      {"vi": "Dạo này buồn quá {name} à.", "en": "Things are hard lately, {name}."},
+      {"vi": "Haizz...", "en": "Sigh..."},
+      {"vi": "Từ hồi bà Sáu đi, chợ khác hẳn.", "en": "Since Grandma Sáu passed, the market isn't the same."}
+    ],
+    "anger": [
+      {"vi": "Đừng hỏi lúc này.", "en": "Don't ask me right now."},
+      {"vi": "Tôi đang bực lắm đây.", "en": "I'm really fed up."},
+      {"vi": "Chuyện gì nữa đây?", "en": "What is it now?"}
+    ],
+    "fear": [
+      {"vi": "Tôi lo quá, {name} ơi.", "en": "I'm so worried, {name}."},
+      {"vi": "Không biết rồi sẽ ra sao.", "en": "I don't know what's going to happen."},
+      {"vi": "Nói nhỏ thôi...", "en": "Keep your voice down..."}
+    ],
+    "trust": [
+      {"vi": "{name} hỏi thì tôi nói thật.", "en": "Since it's you asking, {name}, I'll be honest."},
+      {"vi": "May có {name} ở đây.", "en": "Good thing you're here, {name}."},
+      {"vi": "Ngồi đây đã, uống miếng nước.", "en": "Sit down first, have something to drink."}
+    ],
+    "neutral": [
+      {"vi": "Chào {name}.", "en": "Hello, {name}."},
+      {"vi": "Ừ, có gì không?", "en": "Yes, what is it?"},
+      {"vi": "Ờ, {name}.", "en": "Ah, {name}."}
+    ]
+  },
+  "bodies": {
+    "vendor": {
+      "greet": [
+        {"vi": "Sáng giờ bán được lai rai thôi.", "en": "Sales have been slow since this morning."},
+        {"vi": "Có cần gì cứ nói, hàng xóm với nhau mà.", "en": "If you need anything, just ask. We're neighbours."}
+      ],
+      "survey": [
+        {"vi": "Hỏi tôi hả? Khách của tôi đa số là người trong xóm.", "en": "Asking me? Most of my customers live on this street."},
+        {"vi": "Khảo sát thì hỏi buổi sáng, chợ đông người hơn.", "en": "If you're surveying, come in the morning. The market is busier."}
+      ],
+      "quest": [
+        {"vi": "Chuyện tôi nhờ, {name} lo được thì tốt quá.", "en": "If you can handle what I asked, that would be wonderful."},
+        {"vi": "Không gấp đâu, nhưng tôi vẫn mong {name} giúp.", "en": "No rush, but I'm still hoping you can help."}
+      ],
+      "rumor": [
+        {"vi": "Người ta đồn quán {name} này nọ, tôi không tin đâu.", "en": "People are saying things about your shop. I don't believe them."},
+        {"vi": "Tin đồn chạy nhanh hơn xe máy ở chợ này.", "en": "Rumours move faster than motorbikes in this market."}
+      ],
+      "policy": [
+        {"vi": "Cái quy định mới ({policy}) làm tôi rối hết.", "en": "That new rule ({policy}) has me all confused."},
+        {"vi": "{policy}... tiệm nhỏ như tôi gánh sao nổi.", "en": "{policy}... how can a small shop like mine cope?"}
+      ],
+      "rival": [
+        {"vi": "Quán {rival} chơi kiểu đó thì ai chịu nổi.", "en": "Nobody can keep up when {rival} plays like that."},
+        {"vi": "Cạnh tranh thì được, chứ chơi xấu thì không.", "en": "Competing is fine. Playing dirty is not."}
+      ],
+      "resort": [
+        {"vi": "Resort về thì tiệm tôi dời đi đâu?", "en": "If the resort comes, where does my shop go?"},
+        {"vi": "Có người nói resort đem việc làm tới. Tôi chưa biết tin ai.", "en": "Some say the resort brings jobs. I don't know who to believe."}
+      ],
+      "closed": [
+        {"vi": "{shop} đóng cửa rồi. Chợ lại thiếu thêm một nhà.", "en": "{shop} has closed. One more empty space in the market."},
+        {"vi": "Thấy {shop} kéo cửa sắt mà tôi chạnh lòng.", "en": "Seeing {shop} pull its shutters down broke my heart."}
+      ]
+    },
+    "rival": {
+      "greet": [
+        {"vi": "Hai quán cà phê đứng nói chuyện, coi bộ cũng lạ.", "en": "Two café owners chatting. Funny, isn't it?"},
+        {"vi": "Quán bên đó dạo này sao rồi?", "en": "How's your place doing these days?"}
+      ],
+      "survey": [
+        {"vi": "Khảo sát khách của tôi hả? Khôn đó.", "en": "Surveying my customers? Smart."},
+        {"vi": "Muốn biết khách thích gì thì cứ hỏi, tôi không cấm.", "en": "If you want to know what people like, ask. I won't stop you."}
+      ],
+      "quest": [
+        {"vi": "Chuyện tôi đề nghị, {name} nghĩ sao rồi?", "en": "Have you thought about what I suggested?"},
+        {"vi": "Tôi vẫn chờ câu trả lời đó.", "en": "I'm still waiting for your answer."}
+      ],
+      "rumor": [
+        {"vi": "Tin đồn không phải do tôi tung ra đâu.", "en": "That rumour didn't come from me."},
+        {"vi": "Ở chợ này, ai nói gì cũng tới tai cả.", "en": "In this market, everything gets heard."}
+      ],
+      "policy": [
+        {"vi": "{policy} thì quán nào cũng khổ như nhau.", "en": "{policy} hurts every café the same."},
+        {"vi": "Chính sách mới, chi phí mới. Năm nay mệt thật.", "en": "New rules, new costs. What a year."}
+      ],
+      "rival": [
+        {"vi": "Giá bên đó thấp quá, bên tôi theo không nổi.", "en": "Your prices are too low, I can't keep up."},
+        {"vi": "Khách là của chung, đừng giành nhau quá.", "en": "Customers belong to everyone. Let's not fight too hard over them."}
+      ],
+      "resort": [
+        {"vi": "Resort mà xây thì The Corner hưởng lợi nhất.", "en": "If the resort is built, The Corner gains the most."},
+        {"vi": "Hội đồng bỏ phiếu ra sao, quán nhỏ mình đều phải chịu.", "en": "However the council votes, small cafés like ours live with it."}
+      ],
+      "closed": [
+        {"vi": "{shop} đóng cửa rồi. Không biết tới lượt ai.", "en": "{shop} has closed. I wonder who's next."},
+        {"vi": "Nghe tin {shop} đóng, tôi mất ngủ cả đêm.", "en": "I couldn't sleep after hearing {shop} closed."}
+      ]
+    },
+    "supplier": {
+      "greet": [
+        {"vi": "Dừa sáng nay ngọt lắm, có lấy không?", "en": "The coconuts are sweet this morning. Want some?"},
+        {"vi": "Ghe vừa về, cá còn tươi.", "en": "The boat just came in, the fish are fresh."}
+      ],
+      "survey": [
+        {"vi": "Hỏi tôi thì hỏi về biển, về giá dừa.", "en": "Ask me about the sea, about coconut prices."},
+        {"vi": "Dân chài ít nói, mà nói là thật.", "en": "Fishermen don't talk much, but when we do, we mean it."}
+      ],
+      "quest": [
+        {"vi": "Giá dừa đó, tính cho hai bên cùng sống nha.", "en": "That coconut price, work it out so we both can live."},
+        {"vi": "Bà Sáu ngày xưa tính giá với tôi sòng phẳng lắm.", "en": "Grandma Sáu always set prices with me fairly."}
+      ],
+      "rumor": [
+        {"vi": "Tôi nghe người ta nói linh tinh, kệ họ.", "en": "I hear all kinds of talk. Let them talk."},
+        {"vi": "Ai đồn gì về quán thì tôi nói lại cho mà nghe.", "en": "If anyone badmouths the shop, I'll set them straight."}
+      ],
+      "policy": [
+        {"vi": "Quy định mới chẳng nói gì tới dân chài.", "en": "The new rules say nothing about fishermen."},
+        {"vi": "{policy}... ừ, rồi cũng quen thôi.", "en": "{policy}... well, we'll get used to it."}
+      ],
+      "rival": [
+        {"vi": "Quán {rival} hỏi mua dừa của tôi. Tôi chưa trả lời.", "en": "{rival} asked to buy my coconuts. I haven't answered yet."},
+        {"vi": "Tôi bán cho người tử tế trước.", "en": "I sell to decent people first."}
+      ],
+      "resort": [
+        {"vi": "Resort mà lấp bến thì ghe đậu đâu?", "en": "If the resort fills in the harbour, where do the boats moor?"},
+        {"vi": "Biển nuôi thị trấn này lâu rồi, đừng bán rẻ nó.", "en": "The sea has fed this town for a long time. Don't sell it cheap."}
+      ],
+      "closed": [
+        {"vi": "{shop} đóng rồi, tôi mất thêm một mối.", "en": "{shop} closed. I lost another customer."},
+        {"vi": "Chợ vắng thì ghe về cũng chẳng biết bán ai.", "en": "With the market empty, the boats come back with nobody to sell to."}
+      ]
+    },
+    "council": {
+      "greet": [
+        {"vi": "Cháu là cháu bà Sáu phải không?", "en": "You're Grandma Sáu's grandchild, aren't you?"},
+        {"vi": "Có ý kiến gì về thị trấn cứ nói, tôi nghe.", "en": "If you have ideas for the town, tell me. I'm listening."}
+      ],
+      "survey": [
+        {"vi": "Số liệu khảo sát tốt thì hội đồng mới nghe.", "en": "The council only listens to good survey data."},
+        {"vi": "Hỏi đủ người, hỏi đúng chỗ. Mẫu nhỏ quá thì không ai tin.", "en": "Ask enough people, in the right places. Nobody trusts a tiny sample."}
+      ],
+      "quest": [
+        {"vi": "Việc tôi nhờ, cháu làm tới đâu rồi?", "en": "How is the task I asked about going?"},
+        {"vi": "Cháu làm xong thì tôi sẽ nhớ ở phiên họp tới.", "en": "Finish it, and I'll remember at the next session."}
+      ],
+      "rumor": [
+        {"vi": "Hội đồng không quyết theo tin đồn.", "en": "The council doesn't decide by rumour."},
+        {"vi": "Có bằng chứng thì mang tới, đừng mang lời đồn.", "en": "Bring evidence, not rumours."}
+      ],
+      "policy": [
+        {"vi": "{policy} được thông qua rồi. Có khó khăn thì nói ở phiên họp.", "en": "{policy} has passed. Bring any problems to the session."},
+        {"vi": "Chính sách nào cũng có người được người thiệt.", "en": "Every policy has winners and losers."}
+      ],
+      "rival": [
+        {"vi": "Cạnh tranh lành mạnh thì tốt cho thị trấn.", "en": "Fair competition is good for the town."},
+        {"vi": "Ai chơi xấu thì hội đồng sẽ biết.", "en": "The council will find out who plays dirty."}
+      ],
+      "resort": [
+        {"vi": "Resort là chuyện lớn. Tôi cần thấy số liệu, không cần lời hứa.", "en": "The resort is a big decision. I need data, not promises."},
+        {"vi": "Phiên cuối ngày 28. Cháu chuẩn bị bằng chứng đi.", "en": "The final vote is on day 28. Get your evidence ready."}
+      ],
+      "closed": [
+        {"vi": "{shop} đóng cửa. Hội đồng đã nhận được tin.", "en": "{shop} has closed. The council has been told."},
+        {"vi": "Thêm một tiệm đóng, thêm vài người thất nghiệp.", "en": "One more shop closed, a few more people out of work."}
+      ]
+    },
+    "hailong": {
+      "greet": [
+        {"vi": "Chào cháu. Tôi đại diện Hải Long.", "en": "Hello. I represent Hai Long."},
+        {"vi": "Thị trấn đẹp, chỉ cần đầu tư đúng chỗ.", "en": "A lovely town. It just needs the right investment."}
+      ],
+      "survey": [
+        {"vi": "Khảo sát của chúng tôi cho thấy dân muốn có việc làm.", "en": "Our surveys show people want jobs."},
+        {"vi": "Cháu hỏi ai cũng được, con số sẽ nói thay tôi.", "en": "Ask anyone you like. The numbers will speak for me."}
+      ],
+      "quest": [
+        {"vi": "Nếu cháu cần thêm thời gian để nghĩ về lời đề nghị, cứ nói.", "en": "If you need more time to think about the offer, just say so."},
+        {"vi": "Lời đề nghị vẫn còn đó.", "en": "The offer still stands."}
+      ],
+      "rumor": [
+        {"vi": "Có người nói Hải Long đứng sau mấy tin đồn. Vô căn cứ.", "en": "Some say Hai Long is behind the rumours. Groundless."},
+        {"vi": "Chúng tôi làm ăn đàng hoàng, có hợp đồng hẳn hoi.", "en": "We do proper business, with proper contracts."}
+      ],
+      "policy": [
+        {"vi": "Chính sách mới là xu thế. Doanh nghiệp lớn thích nghi nhanh hơn.", "en": "New rules are the trend. Big businesses adapt faster."},
+        {"vi": "{policy} à? Chúng tôi đã chuẩn bị từ trước.", "en": "{policy}? We prepared for that long ago."}
+      ],
+      "rival": [
+        {"vi": "The Corner chỉ làm đúng việc của một quán cà phê.", "en": "The Corner is simply doing what a café does."},
+        {"vi": "Thị trường tự quyết định ai ở lại.", "en": "The market decides who stays."}
+      ],
+      "resort": [
+        {"vi": "Resort sẽ đem tới hàng trăm việc làm.", "en": "The resort will bring hundreds of jobs."},
+        {"vi": "Chúng tôi sẵn sàng nghe sửa đổi, nếu hợp lý.", "en": "We are open to amendments, if they are reasonable."}
+      ],
+      "closed": [
+        {"vi": "Tiếc cho {shop}. Nhưng thị trấn cần thay đổi.", "en": "A pity about {shop}. But the town needs change."},
+        {"vi": "Mặt bằng của {shop}, Hải Long có thể quan tâm.", "en": "Hai Long might be interested in {shop}'s premises."}
+      ]
+    },
+    "bank": {
+      "greet": [
+        {"vi": "Chào cháu. Khoản vay của bà Sáu tôi vẫn theo dõi.", "en": "Hello. I'm still keeping an eye on Grandma Sáu's loan."},
+        {"vi": "Cần xem lãi suất các gói vay thì mở màn ngân hàng nhé.", "en": "If you want to compare loan rates, open the bank screen."}
+      ],
+      "survey": [
+        {"vi": "Ngân hàng thích những con số có nguồn rõ ràng.", "en": "Banks like numbers with a clear source."},
+        {"vi": "Dữ liệu tốt giúp vay dễ hơn, thật đó.", "en": "Good data makes borrowing easier, honestly."}
+      ],
+      "quest": [
+        {"vi": "Bảng dòng tiền 7 ngày, cháu làm xong thì mang tới.", "en": "When the 7-day cash flow table is ready, bring it in."},
+        {"vi": "Có bảng dòng tiền thì tôi mới đề xuất giãn nợ được.", "en": "I can only propose restructuring with a cash flow table."}
+      ],
+      "rumor": [
+        {"vi": "Ngân hàng không quan tâm tin đồn, chỉ quan tâm khả năng trả nợ.", "en": "The bank doesn't care about rumours, only about repayment."},
+        {"vi": "Tin đồn làm giảm khách thì cũng làm giảm dòng tiền đó.", "en": "Rumours that cost customers also cost cash flow."}
+      ],
+      "policy": [
+        {"vi": "Có gói hỗ trợ thì cháu nhớ xem điều kiện.", "en": "If there's a support package, check the conditions."},
+        {"vi": "{policy} sẽ làm chi phí tăng, cháu tính lại dòng tiền nhé.", "en": "{policy} will raise costs. Redo your cash flow."}
+      ],
+      "rival": [
+        {"vi": "Phá giá lâu thì ai cũng lỗ, kể cả người phá.", "en": "A long price war makes everyone lose, even the one who started it."},
+        {"vi": "Tôi thấy hồ sơ vay của vài quán quanh đây. Ai cũng khó.", "en": "I see the loan files of a few cafés nearby. Everyone is struggling."}
+      ],
+      "resort": [
+        {"vi": "Resort hay không, khoản nợ vẫn đến hạn ngày 28.", "en": "Resort or not, the loan is still due on day 28."},
+        {"vi": "Nếu bán quán thì nhớ tính xem trả nợ xong còn lại bao nhiêu.", "en": "If you sell, work out how much is left after paying the debt."}
+      ],
+      "closed": [
+        {"vi": "{shop} đóng cửa, khoản vay của họ cũng thành nợ xấu.", "en": "{shop} closed, and its loan went bad too."},
+        {"vi": "Mỗi tiệm đóng là một hồ sơ buồn trên bàn tôi.", "en": "Every closed shop is a sad file on my desk."}
+      ]
+    }
+  },
+  "named": {
+    "chu_nam": {
+      "1": [{"vi": "Cháu bà Sáu hả. Để coi cháu làm ăn ra sao đã.", "en": "Grandma Sáu's grandchild, huh. Let's see how you run things first."},
+            {"vi": "Bà cháu mua dừa của chú hai chục năm.", "en": "Your grandma bought coconuts from me for twenty years."}],
+      "2": [{"vi": "Bà cháu cho chú mượn tiền sửa ghe, chú chưa trả hết.", "en": "Your grandma lent me money to fix my boat. I haven't paid it all back."},
+            {"vi": "Cháu làm được hơn chú tưởng.", "en": "You're doing better than I expected."}],
+      "3": [{"vi": "Hải Long hỏi mua bến ghe. Chú không bán.", "en": "Hai Long asked to buy the boat landing. I won't sell."},
+            {"vi": "Lễ hội mà làm lại thì chú góp cá.", "en": "If the festival comes back, I'll bring the fish."}],
+      "4": [{"vi": "Ngày 28 chú sẽ tới hội đồng, đứng sau cháu.", "en": "On day 28 I'll be at the council, standing behind you."},
+            {"vi": "Dù cháu chọn gì, chú vẫn bán dừa cho cháu.", "en": "Whatever you choose, I'll still sell you coconuts."}]
+    },
+    "co_hanh": {
+      "1": [{"vi": "Bà Sáu mất, cô còn nợ bà. Cô biết.", "en": "Grandma Sáu is gone and I still owe her. I know."},
+            {"vi": "Cà Phê Sóng mở cùng năm với Quán Gió đó.", "en": "Cà Phê Sóng opened the same year as Quán Gió."}],
+      "2": [{"vi": "Cô muốn trả nợ cho bà, nhưng quán cô đang khó.", "en": "I want to repay your grandma, but my café is struggling."},
+            {"vi": "Nếu có cách trả dần thì cô sẽ trả.", "en": "If there's a way to pay a little at a time, I will."}],
+      "3": [{"vi": "The Corner giành khách của cả hai quán mình.", "en": "The Corner is taking customers from both of us."},
+            {"vi": "Cô không muốn đánh nhau với cháu bà Sáu.", "en": "I don't want to fight with Grandma Sáu's grandchild."}],
+      "4": [{"vi": "Còn ít ngày nữa thôi. Cố lên nha.", "en": "Only a few days left. Hang in there."},
+            {"vi": "Cô sẽ bỏ phiếu theo lương tâm.", "en": "I'll vote with my conscience."}]
+    },
+    "tuan": {
+      "1": [{"vi": "Mình cũng mới về quê. Trà Sữa Mây mới mở được nửa năm.", "en": "I just moved back home too. Trà Sữa Mây is only six months old."},
+            {"vi": "Hai đứa ở thành phố về, coi ai trụ lâu hơn.", "en": "Two people back from the city. Let's see who lasts longer."}],
+      "2": [{"vi": "Có ý này: mình làm chung một cái thẻ cho khách quen cả phố.", "en": "I have an idea: one loyalty card for the whole street."},
+            {"vi": "Cạnh tranh thì cạnh tranh, mà chợ chết thì cả hai cùng chết.", "en": "We can compete, but if the market dies, we both die."}],
+      "3": [{"vi": "The Corner mở rồi, khách trẻ bên mình giảm hẳn.", "en": "Since The Corner opened, my young customers have dropped a lot."},
+            {"vi": "Lễ hội mà có, mình lo đèn màu.", "en": "If there's a festival, I'll do the lights."}],
+      "4": [{"vi": "Bỏ phiếu xong rồi tính tiếp, giờ cứ bán đã.", "en": "Let's get through the vote. For now, we keep selling."},
+            {"vi": "Dù sao về quê cũng không tệ như mình nghĩ.", "en": "Coming home wasn't as bad as I thought, anyway."}]
+    },
+    "chi_vy": {
+      "1": [{"vi": "Chị quản lý The Corner, sắp khai trương ở phố mới.", "en": "I manage The Corner. We're opening soon on New Street."},
+            {"vi": "Chị chỉ làm theo chỉ tiêu công ty giao thôi.", "en": "I just follow the targets the company gives me."}],
+      "2": [{"vi": "Công ty bắt chị giảm giá mạnh. Chị không thích vậy đâu.", "en": "The company makes me cut prices hard. I don't like it."},
+            {"vi": "Khai trương ngày 10, ghé uống thử nha.", "en": "We open on day 10. Come try us."}],
+      "3": [{"vi": "Chỉ tiêu tháng này cao quá, chị mệt lắm.", "en": "This month's targets are crazy. I'm exhausted."},
+            {"vi": "Chị không ghét quán nhỏ, chị cũng từng làm quán nhỏ.", "en": "I don't hate small cafés. I used to run one."}],
+      "4": [{"vi": "Resort có thông qua hay không, chị cũng phải ở lại làm.", "en": "Whether the resort passes or not, I still have to work here."},
+            {"vi": "Nếu được chọn, chị muốn chợ vẫn còn.", "en": "If it were up to me, I'd keep the market."}]
+    },
+    "ong_duc": {
+      "1": [{"vi": "Tôi nghe về Quán Gió rồi. Một vị trí rất đẹp.", "en": "I've heard of Quán Gió. A very good location."},
+            {"vi": "Hải Long muốn thị trấn này phát triển.", "en": "Hai Long wants this town to grow."}],
+      "2": [{"vi": "Sắp tới tôi có một đề nghị cho cháu.", "en": "I'll have an offer for you soon."},
+            {"vi": "Nợ ngân hàng không dễ trả đâu, tôi biết.", "en": "Bank debts are not easy to pay, I know."}],
+      "3": [{"vi": "Lời đề nghị của tôi rất hào phóng, cháu nên cân nhắc.", "en": "My offer is generous. You should consider it."},
+            {"vi": "Điều khoản thì có thể bàn, giá thì có giới hạn.", "en": "Terms can be discussed. The price has limits."}],
+      "4": [{"vi": "Đề nghị cuối cùng sẽ cao hơn. Nhưng chỉ một lần nữa thôi.", "en": "The final offer will be higher. But only once more."},
+            {"vi": "Ngày 28, hội đồng quyết. Tôi tôn trọng kết quả.", "en": "On day 28, the council decides. I'll respect the result."}]
+    },
+    "ong_bao": {
+      "1": [{"vi": "Bà Sáu là người giữ cái chợ này. Tôi tiếc bà lắm.", "en": "Grandma Sáu held this market together. I miss her."},
+            {"vi": "Hội đồng họp tối ngày 7. Cháu tới nghe cho biết.", "en": "The council meets on the evening of day 7. Come and listen."}],
+      "2": [{"vi": "Chợ mất bốn tiệm rồi. Tôi không muốn mất thêm.", "en": "The market has lost four shops. I don't want to lose more."},
+            {"vi": "Cháu có số liệu gì thì mang tới phiên họp.", "en": "Bring whatever data you have to the session."}],
+      "3": [{"vi": "Lễ hội biển, tôi muốn làm lại. Cần cháu giúp.", "en": "I want to bring back the sea festival. I need your help."},
+            {"vi": "Năm chủ tiệm đồng ý, đủ ngân sách, hội đồng cấp phép. Vậy là đủ.", "en": "Five shop owners agreeing, the budget, a council permit. That's all it takes."}],
+      "4": [{"vi": "Phiên cuối tôi chủ trì. Tôi sẽ công bằng.", "en": "I chair the final session. I'll be fair."},
+            {"vi": "Dù resort thế nào, thị trấn vẫn là của người ở đây.", "en": "Whatever happens with the resort, the town belongs to the people who live here."}]
+    },
+    "ba_lan": {
+      "1": [{"vi": "Bà lo nhất là việc làm cho người trẻ.", "en": "What worries me most is jobs for young people."},
+            {"vi": "Cháu về quê là quý rồi.", "en": "It's good that you came back home."}],
+      "2": [{"vi": "Tiệm nào thuê người địa phương thì bà ủng hộ.", "en": "I support any shop that hires local people."},
+            {"vi": "Mỗi tiệm đóng là vài người mất việc đó cháu.", "en": "Each closed shop means a few people lose their jobs."}],
+      "3": [{"vi": "Resort hứa việc làm, nhưng bà muốn thấy con số.", "en": "The resort promises jobs, but I want to see numbers."},
+            {"vi": "Khảo sát về việc làm thì bà sẽ đọc kỹ.", "en": "I'll read any survey about jobs carefully."}],
+      "4": [{"vi": "Bà sẽ bỏ phiếu vì người trẻ ở lại được.", "en": "I'll vote for whatever lets the young people stay."},
+            {"vi": "Cháu nói gì ở phiên cuối, nhớ có số liệu nhé.", "en": "Whatever you say at the final session, back it with data."}]
+    },
+    "thay_minh": {
+      "1": [{"vi": "Học sinh ở đây không có chỗ học buổi tối.", "en": "Students here have nowhere to study in the evening."},
+            {"vi": "Em học kinh tế à? Hay quá.", "en": "You study economics? Wonderful."}],
+      "2": [{"vi": "Thầy cần một khảo sát nghiêm túc, ít nhất 20 người.", "en": "I need a proper survey, at least 20 people."},
+            {"vi": "Mẫu lệch thì kết luận cũng lệch, em nhớ.", "en": "A biased sample gives biased conclusions, remember."}],
+      "3": [{"vi": "Quán em mở tối cho học sinh ngồi học được không?", "en": "Could your café stay open for students to study at night?"},
+            {"vi": "Giáo dục là khoản đầu tư lâu nhất.", "en": "Education is the longest investment of all."}],
+      "4": [{"vi": "Thầy sẽ hỏi Hải Long về quỹ học bổng ở phiên cuối.", "en": "I'll ask Hai Long about a scholarship fund at the final session."},
+            {"vi": "Em đã làm nghiên cứu thật sự đó.", "en": "You've done real research here."}]
+    },
+    "chi_thu": {
+      "1": [{"vi": "Bãi biển giờ nhiều ly nhựa quá.", "en": "There's so much plastic on the beach now."},
+            {"vi": "Chị lo môi trường trong hội đồng.", "en": "I look after the environment on the council."}],
+      "2": [{"vi": "Quán em một tuần dùng bao nhiêu ly, em biết không?", "en": "Do you know how many cups your café uses in a week?"},
+            {"vi": "Ly giấy đắt hơn, nhưng biển sạch hơn.", "en": "Paper cups cost more, but the sea stays cleaner."}],
+      "3": [{"vi": "Resort mà xây sát biển thì chị phản đối.", "en": "If the resort is built right on the beach, I'm against it."},
+            {"vi": "Chính sách hạn chế nhựa sắp có đó.", "en": "A plastic limit policy is coming."}],
+      "4": [{"vi": "Chị cần bằng chứng về môi trường cho phiên cuối.", "en": "I need environmental evidence for the final session."},
+            {"vi": "Biển là thứ duy nhất không xây lại được.", "en": "The sea is the one thing we can't rebuild."}]
+    },
+    "anh_khoi": {
+      "1": [{"vi": "Anh lo ngân sách thị trấn. Năm nay hụt lắm.", "en": "I handle the town budget. It's tight this year."},
+            {"vi": "Mọi đề xuất đều phải trả lời câu: tiền đâu?", "en": "Every proposal must answer one question: who pays?"}],
+      "2": [{"vi": "Thuế giảm vì tiệm đóng nhiều. Vòng luẩn quẩn.", "en": "Tax income falls as shops close. A vicious circle."},
+            {"vi": "Đề xuất có tính chi phí thì anh mới xem.", "en": "I only look at proposals that include costs."}],
+      "3": [{"vi": "Resort đóng thuế nhiều. Đó là sự thật.", "en": "The resort would pay a lot of tax. That's a fact."},
+            {"vi": "Nhưng nếu chợ chết thì mất thuế của chục tiệm.", "en": "But if the market dies, we lose the tax of a dozen shops."}],
+      "4": [{"vi": "Anh sẽ bỏ phiếu theo con số.", "en": "I'll vote by the numbers."},
+            {"vi": "Ai đưa ra phương án có lời cho thị trấn, anh nghe.", "en": "Whoever shows a plan that pays for the town, I'll listen."}]
+    },
+    "anh_quang": {
+      "1": [{"vi": "Hạn trả nợ là 21:00 tối ngày 28. Tôi nhắc trước.", "en": "The loan is due at 21:00 on day 28. Just a reminder."},
+            {"vi": "Lãi tính mỗi ngày trên dư nợ. Trả sớm được thì đỡ.", "en": "Interest is charged daily on the balance. Paying early helps."}],
+      "2": [{"vi": "Nếu cháu lập được bảng dòng tiền, tôi có thể đề xuất giãn nợ.", "en": "If you make a cash flow table, I can propose restructuring."},
+            {"vi": "Đừng vay chồng vay. Lãi kép đáng sợ lắm.", "en": "Don't stack loans. Compound interest is frightening."}],
+      "3": [{"vi": "Bán quán thì trả được nợ, nhưng cháu nghĩ kỹ chưa?", "en": "Selling would pay the debt, but have you thought it through?"},
+            {"vi": "Gói vay hỗ trợ có lãi thấp, nếu đủ điều kiện.", "en": "The support loan has a low rate, if you qualify."}],
+      "4": [{"vi": "Còn ít ngày. Tôi mong cháu không phải mất quán.", "en": "Not many days left. I hope you don't lose the shop."},
+            {"vi": "Tối ngày 28 tôi sẽ tới quán.", "en": "I'll come to the café on the evening of day 28."}]
+    },
+    "co_ba": {
+      "1": [{"vi": "Tiệm bánh cô mở từ hồi bà Sáu còn trẻ.", "en": "I opened the bakery back when Grandma Sáu was young."},
+            {"vi": "Sáng nào bà cũng mua của cô hai ổ bánh mì.", "en": "Every morning she bought two loaves from me."}],
+      "2": [{"vi": "Dạo này tiệm ế quá, cô không hiểu vì sao.", "en": "The bakery's so quiet lately. I don't understand why."},
+            {"vi": "Bà Sáu cho cô mượn tiền mua lò mới.", "en": "Grandma Sáu lent me money for a new oven."}],
+      "3": [{"vi": "Lễ hội mà làm lại, cô nướng bánh cả đêm cũng được.", "en": "If the festival comes back, I'll bake all night."},
+            {"vi": "Cô nghe nói Hải Long muốn mua mặt bằng tiệm cô.", "en": "I hear Hai Long wants to buy my shop space."}],
+      "4": [{"vi": "Cô chưa từng nghĩ sẽ đóng cửa. Giờ thì cô sợ.", "en": "I never thought I'd close. Now I'm scared."},
+            {"vi": "Cháu giống bà Sáu lắm.", "en": "You're so much like Grandma Sáu."}]
+    }
+  }
+}

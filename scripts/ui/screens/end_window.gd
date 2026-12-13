@@ -1,7 +1,7 @@
 class_name EndWindow
 extends UiWindow
 ## End screen (GDD 18): the ending, score and rank, how the debt ended, ethics, town, concepts learned.
-## The ending scene, letter 8 and the epilogue text come with the story (Mốc 4); data export with Mốc 5.
+## The ending scene plays before this window; letter 8 and the epilogue are here. Data export: Mốc 5.
 
 var ui: UiRoot
 
@@ -22,6 +22,11 @@ func _fill(c: VBoxContainer, _t: int) -> void:
 			name = Locale.pick(e["name"])
 	c.add_child(UI.label("%s · %s" % [s.ending, name], 30))
 	c.add_child(UI.label(tr("END_SCORE") % [roundi(s.final_score), s.rank], 24, UI.TEAL.darkened(0.2)))
+	var ep := UI.vbox()
+	for line: String in Story.epilogue(Game.db, s):
+		ep.add_child(UI.label(line, 19, UI.INK, true))
+	c.add_child(UI.card(ep))
+	c.add_child(UI.button(tr("END_LETTER"), func() -> void: ui.open(LetterWindow.create(ui, 8)), true))
 	var rows: Array = [
 		[tr("END_PROFIT"), UI.signed_money(s.cumulative_profit)],
 		[tr("END_DEBT"), tr("DEBT_" + (s.debt_status if s.debt_status != "" else "open").to_upper())],

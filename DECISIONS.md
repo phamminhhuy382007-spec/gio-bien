@@ -18,6 +18,7 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
   - Sau khi đổi: mức Thấp 54 draw call, khoảng 72 nghìn tam giác mỗi khung; mức Cao 353 draw call, khoảng 344 nghìn (gồm bóng đổ). Dựng thị trấn mất khoảng 0,9 giây trên máy HUY. Bản web (không luồng) 33 MB, chạy được trong trình duyệt.
 
 - Mốc 3: xong phần code (2026-12-13). 108 test pass. Tự chơi 28 ngày qua giao diện (seed 42, mặc định, x4, headless): tới ngày 28 không lỗi script, kết thúc E3, hạng S, 4 kế hoạch tuần, 18 khái niệm. Thêm vào nhà có nội thất và đồ họa mềm hơn theo yêu cầu. Chờ người kiểm tra giao diện trên điện thoại 6 inch.
+- Mốc 4: xong (2026-12-14). 115 test pass. Thư, cảnh, 5 kết thúc, phần kết, hội thoại NPC, hướng dẫn ngày 1, công cụ debug F9. Chờ người kiểm tra đọc giọng văn thư và hội thoại.
 
 ## Quyết định Mốc 1
 - Sức sống: dùng đúng công thức GDD với mẫu số 12 tiệm (`shop_norm` = 12). Bản tạm trước dùng 16 để Sức sống ban đầu gần "khoảng 30", nhưng với 16 thì nhóm community không thể đạt 65. Riêng phần tiệm của công thức GDD lúc đầu đã là 11/12 × 35 = 32, nên Sức sống ban đầu thực tế khoảng 47, không phải 30. Chấp nhận lệch này để giữ công thức của GDD.
@@ -84,6 +85,22 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Người dùng thấy "đồ họa bị pixel quá", muốn "mềm mại hơn như có cỏ". Giữ nhà khối, nhưng: bỏ ô cỏ hai màu lốm đốm và giảm độ lệch màu từng khối trên mặt đất, đường, vỉa hè, lá cây; khử răng cưa MSAA (Thấp 2x trên PC, tắt trên web/điện thoại; Trung bình 2x; Cao 4x); mức Thấp chỉ giảm độ phân giải 3D trên web/điện thoại.
 - Cỏ: búi cỏ 5 lá thuôn (MultiMesh, 1 draw call) trên khối cỏ, lay theo gió bằng shader ở mức Trung bình/Cao; mức Thấp ít cỏ, đứng yên. Bụi cây tròn (MultiMesh) từ mức Trung bình.
 - Chế độ tự chơi chỉ tự đóng bảng câu hỏi/báo cáo/hội đồng; bảng người chơi tự mở (E, nút, phím tắt) thì giữ nguyên. (Lỗi người dùng gặp: bấm E bảng bật ra rồi đóng ngay, vì lúc đó cửa sổ tự chơi thử đang chạy.) Các lần chạy thử dài chạy `--headless` để không bật cửa sổ lên màn hình người dùng.
+
+## Quyết định Mốc 4 (cốt truyện)
+- Nội dung truyện nằm trong dữ liệu, không trong code: `data/story/letters.json` (thư 1–7, thư 8 năm bản E1–E5), `data/story/scenes.json` (cảnh mở đầu, đầu hồi 2/3/4 vào ngày 8/15/22, cảnh lời đề nghị, lễ hội, 5 cảnh kết thúc, phần kết, 6 bước hướng dẫn), `data/dialogue/lines.json` (câu mở theo 6 cảm xúc, thân câu theo loại NPC × ngữ cảnh, câu riêng của 12 NPC có tên theo từng hồi). `Story` (scripts/story/story.gd) chọn và ghép.
+- Cảnh là ảnh tĩnh dựng bằng chính thị trấn: mỗi khung đặt camera (ô, góc, khoảng cách, giờ trong ngày) hoặc vào một tòa nhà, hộp chữ dưới màn hình gõ dần theo tốc độ chữ trong Cài đặt; bấm lần đầu hiện hết chữ, lần hai sang khung. Xong cảnh thì trả nhân vật và camera về chỗ cũ.
+- Thứ tự mở: màn hình đặt tên → cảnh tới hạn → thư chưa đọc → các câu hỏi. Cảnh lời đề nghị chạy trước bảng thương lượng.
+- Tên người chơi và màu áo (4 màu) lưu trong `flags`; tên chèn vào thư và cảnh qua `{name}`. Bỏ trống thì tên là "An".
+- Hướng dẫn ngày 1: thẻ nhỏ của Tú ở dưới màn hình, 6 bước (quầy, nhập hàng, mở quán, nói chuyện, khảo sát, báo cáo), bước nào làm rồi thì tự qua, làm theo thứ tự nào cũng được, có nút bỏ qua. Không khóa lối chơi.
+- Phần kết 4 câu: đạo đức (≥50 cao, <20 thấp), cô Hạnh, Tuấn, chú Năm (theo tiệm đóng/còn, cờ hợp tác và độ tin ≥60/55).
+- Công cụ debug (F9, chỉ bản debug): nhảy tới ngày (chạy các ngày bằng chiến lược mặc định), đặt Sức sống, đặt tiền, ép kết thúc E1–E5 (đặt trạng thái cần cho kết thúc đó rồi chốt), mở thư hay cảnh bất kỳ. Dùng để chụp đủ 5 kết thúc.
+- Chụp ảnh/chạy thử (`--shot`, `--days`) bỏ qua cốt truyện trừ khi thêm `--story`.
+
+## Góc nhìn thứ nhất (yêu cầu của người dùng, sau Mốc 4)
+- Mặc định là góc nhìn thứ nhất: mắt ở độ cao đầu nhân vật chibi (1,05 m), thân nhân vật ẩn. Phím V hoặc nút "Góc nhìn" đổi qua lại với góc nhìn từ sau lưng; lăn chuột ra từ góc thứ nhất cũng chuyển sang góc sau lưng, lăn vào hết cỡ thì về lại. Lựa chọn lưu trong Cài đặt.
+- Trên máy tính: con trỏ ẩn, di chuột để nhìn (ngẩng/cúi tối đa 70°), WASD đi theo hướng nhìn, E hoặc bấm chuột trái để tương tác với thứ ở gần (bấm chuột vào chỗ trống thì đi tới điểm ở giữa màn hình). Giữ Alt hoặc mở bảng (Esc, Tab, M, C, P) thì con trỏ hiện lại. Có chấm ngắm ở giữa màn hình.
+- Trên điện thoại: nửa trái là cần điều khiển, kéo nửa phải để nhìn, chạm để đi tới / nói chuyện như cũ.
+- Cảnh truyện vẫn dựng từ góc nhìn bên ngoài rồi trả về góc người chơi đang dùng.
 
 ## Lỗi kỹ thuật đã gặp
 - Renderer Compatibility (Godot 4.8): bật bóng mặt trời thì mặt được chiếu sáng bị cháy trắng (sáng gấp khoảng 10 lần). Cách xử lý: khi bật bóng, nhân năng lượng mặt trời với 0,11 (`DayNight.SHADOW_SUN_K`). Nếu bản Godot sau sửa lỗi này thì bỏ hệ số.

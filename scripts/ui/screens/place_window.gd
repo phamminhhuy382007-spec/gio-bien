@@ -92,7 +92,14 @@ func _can_spend_time(minutes: int) -> bool:
 
 # ---------------------------------------------------------------- person
 
+var _line := ""
+
+
 func _npc(c: VBoxContainer) -> void:
+	if _line == "":
+		var r := RandomNumberGenerator.new()
+		r.seed = hash(id) + Game.state.day * 31 + Game.minute
+		_line = Story.npc_line(Game.db, Game.state, id, r)
 	var em: EmotionModel = Game.state.npcs.get(id)
 	var info: Dictionary = Game.runner.idx["npcs"].get(id, {})
 	var head := UI.hbox()
@@ -105,7 +112,7 @@ func _npc(c: VBoxContainer) -> void:
 	var sub := tr("ROLE_" + role.to_upper())
 	if info.has("interest"):
 		sub += " · " + tr("TOPIC_" + str(info["interest"]).to_upper())
-	head.add_child(UI.vbox([UI.label("“%s”" % tr("NPC_LINE_" + (em.dominant() if em != null else "neutral").to_upper()), 20, UI.INK, true), UI.muted(sub)]))
+	head.add_child(UI.vbox([UI.label("“%s”" % _line, 20, UI.INK, true), UI.muted(sub)]))
 	c.add_child(head)
 	if em != null:
 		var g := GridContainer.new()

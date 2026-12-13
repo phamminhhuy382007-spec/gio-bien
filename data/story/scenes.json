@@ -1,0 +1,514 @@
+{
+ "scenes": {
+  "opening": [
+   {
+    "cam": {
+     "cell": [
+      14,
+      25
+     ],
+     "yaw": 0,
+     "pitch": 24,
+     "dist": 30,
+     "minute": 15
+    },
+    "text": {
+     "vi": "Gió Biển là một thị trấn nhỏ ven biển. Ngày trước nơi này đông vui nhờ chợ cá và lễ hội biển mỗi năm.",
+     "en": "Gió Biển is a small town by the sea. It used to be lively, thanks to its fish market and the sea festival every year."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      24,
+      13
+     ],
+     "yaw": 30,
+     "pitch": 50,
+     "dist": 24,
+     "minute": 20
+    },
+    "text": {
+     "vi": "Ba năm trước, lễ hội dừng lại. Người trẻ lên thành phố, chợ vắng dần, bốn cửa hàng đã đóng cửa.",
+     "en": "Three years ago the festival stopped. The young people left for the city, the market grew quiet, and four shops closed for good."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 15,
+     "minute": 25
+    },
+    "text": {
+     "vi": "Tuần trước, bà Sáu mất. Cả chợ tới tiễn bà. Người ta nói, không có bà thì đã không còn cái chợ này.",
+     "en": "Last week, Grandma Sáu passed away. The whole market came to say goodbye. People said that without her, there would be no market left."
+    }
+   },
+   {
+    "enter": "b_quan_gio",
+    "minute": 30,
+    "text": {
+     "vi": "Bà để lại cho {name} ba thứ: Quán Gió, cuốn sổ tay kinh doanh viết tay, và một tờ giấy của ngân hàng.",
+     "en": "She left {name} three things: Quán Gió, her handwritten business notebook, and a letter from the bank."
+    }
+   },
+   {
+    "enter": "b_quan_gio",
+    "minute": 30,
+    "speaker": "anh_quang",
+    "text": {
+     "vi": "Khoản vay của bà Sáu còn 20.000.000đ, hạn chót 21:00 tối ngày 28. Nếu lúc đó chưa trả được, ngân hàng buộc phải thu hồi quán. Tôi rất tiếc.",
+     "en": "Grandma Sáu's loan still stands at 20,000,000 VND, due at 21:00 on day 28. If it is not paid by then, the bank will have to take the shop. I am very sorry."
+    }
+   },
+   {
+    "enter": "b_quan_gio",
+    "minute": 30,
+    "speaker": "tu",
+    "text": {
+     "vi": "Tú làm cho bà ba năm rồi. {name} ở lại thì Tú ở lại. Hôm nay Tú chỉ cách mở quán nhé.",
+     "en": "I've worked for Grandma for three years. If {name} stays, I stay. Let me show you how to open the shop today."
+    }
+   }
+  ],
+  "act2": [
+   {
+    "cam": {
+     "cell": [
+      26,
+      12
+     ],
+     "yaw": 20,
+     "pitch": 50,
+     "dist": 22,
+     "minute": 20
+    },
+    "title": {
+     "vi": "Hồi 2 · Những món nợ của bà",
+     "en": "Act 2 · Grandma's debts"
+    },
+    "text": {
+     "vi": "Trong ngăn kéo quầy, {name} tìm thấy một cuốn sổ cũ: tên các tiệm trong chợ, cạnh đó là số tiền bà cho mượn. Không có cột tiền lãi.",
+     "en": "In the counter drawer, {name} finds an old notebook: the names of the market shops, each next to an amount Grandma lent them. There is no column for interest."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      21,
+      8
+     ],
+     "yaw": 340,
+     "pitch": 50,
+     "dist": 20,
+     "minute": 20
+    },
+    "speaker": "tu",
+    "text": {
+     "vi": "Nghe nói ngày 10 quán The Corner của Hải Long khai trương ở phố mới. Mấy quán quanh đây đang lo lắm.",
+     "en": "They say The Corner, Hai Long's café, opens on New Street on day 10. The shops around here are worried."
+    }
+   }
+  ],
+  "act3": [
+   {
+    "cam": {
+     "cell": [
+      21,
+      5
+     ],
+     "yaw": 10,
+     "pitch": 55,
+     "dist": 28,
+     "minute": 20
+    },
+    "title": {
+     "vi": "Hồi 3 · Cơn sóng",
+     "en": "Act 3 · The wave"
+    },
+    "text": {
+     "vi": "Ông Đức của Hải Long hẹn gặp {name}. Trên bảng tin, các thông báo mới dán chồng lên nhau.",
+     "en": "Mr Đức from Hai Long wants a meeting with {name}. On the bulletin board, new notices are pinned on top of each other."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      18,
+      15
+     ],
+     "yaw": 90,
+     "pitch": 36,
+     "dist": 18,
+     "minute": 20
+    },
+    "speaker": "ong_bao",
+    "text": {
+     "vi": "Bà Sáu từng lo lễ hội biển. Tôi muốn làm lại năm nay, ngày 24 tới 26. Cháu giúp tôi được không?",
+     "en": "Grandma Sáu used to run the sea festival. I want to hold it again this year, from day 24 to 26. Will you help me?"
+    }
+   }
+  ],
+  "act4": [
+   {
+    "cam": {
+     "cell": [
+      19,
+      25
+     ],
+     "yaw": 0,
+     "pitch": 22,
+     "dist": 28,
+     "minute": 15
+    },
+    "title": {
+     "vi": "Hồi 4 · Quyết định",
+     "en": "Act 4 · The decision"
+    },
+    "text": {
+     "vi": "Còn bảy ngày. Hạn trả nợ và phiên bỏ phiếu về dự án resort đều rơi vào tối ngày 28.",
+     "en": "Seven days left. The loan is due and the council votes on the resort, both on the evening of day 28."
+    }
+   }
+  ],
+  "offer": [
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 12,
+     "minute": 20
+    },
+    "speaker": "ong_duc",
+    "text": {
+     "vi": "Tôi tới với thiện chí. Hải Long muốn mua lại Quán Gió với giá tốt. Cháu có thể trả hết nợ ngay hôm nay. Cứ suy nghĩ, rồi cho tôi câu trả lời.",
+     "en": "I come in good faith. Hai Long would like to buy Quán Gió at a fair price. You could pay off the whole debt today. Think it over, then give me your answer."
+    }
+   }
+  ],
+  "festival": [
+   {
+    "cam": {
+     "cell": [
+      19,
+      24
+     ],
+     "yaw": 0,
+     "pitch": 24,
+     "dist": 20,
+     "minute": 15
+    },
+    "title": {
+     "vi": "Lễ hội biển",
+     "en": "The sea festival"
+    },
+    "text": {
+     "vi": "Sau ba năm, lễ hội biển trở lại. Các gian hàng dựng dọc bến, dây đèn treo từ chợ ra tới bãi.",
+     "en": "After three years, the sea festival is back. Stalls line the harbour, and strings of lights run from the market down to the beach."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      16,
+      24
+     ],
+     "yaw": 330,
+     "pitch": 30,
+     "dist": 14,
+     "minute": 15
+    },
+    "speaker": "chu_nam",
+    "text": {
+     "vi": "Bà Sáu mà thấy chắc mừng lắm. Hồi đầu bà chỉ có sáu gian thôi.",
+     "en": "Grandma Sáu would be so glad to see this. When she started, there were only six stalls."
+    }
+   }
+  ]
+ },
+ "endings": {
+  "E1": [
+   {
+    "cam": {
+     "cell": [
+      19,
+      24
+     ],
+     "yaw": 0,
+     "pitch": 24,
+     "dist": 24,
+     "minute": 840
+    },
+    "text": {
+     "vi": "Một năm sau. Lễ hội biển lần thứ hai do {name} tổ chức có hai mươi gian hàng. Chợ đông trở lại, vài tiệm đã đóng nay mở cửa lại.",
+     "en": "One year later. The second sea festival, run by {name}, has twenty stalls. The market is busy again, and some of the closed shops have reopened."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 13,
+     "minute": 840
+    },
+    "text": {
+     "vi": "Dự án resort không xây trên khu chợ. Quán Gió vẫn mở cửa mỗi sáng, và người ta vẫn ghé ngồi như hồi bà còn bán.",
+     "en": "The resort was not built over the market. Quán Gió still opens every morning, and people still stop for a seat, just as in Grandma's day."
+    }
+   }
+  ],
+  "E2": [
+   {
+    "cam": {
+     "cell": [
+      24,
+      4
+     ],
+     "yaw": 20,
+     "pitch": 50,
+     "dist": 26,
+     "minute": 300
+    },
+    "text": {
+     "vi": "Một năm sau. Resort của Hải Long đã mọc lên ở phố mới. Theo điều kiện của hội đồng, khu chợ vẫn được giữ, và một nửa nhân viên resort là người trong thị trấn.",
+     "en": "One year later. Hai Long's resort stands on New Street. Under the council's conditions the market was kept, and half of the resort's staff are local people."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 13,
+     "minute": 300
+    },
+    "text": {
+     "vi": "Khách du lịch từ resort đi bộ xuống chợ, ghé Quán Gió uống nước dừa. Mọi thứ đổi khác, nhưng chưa mất đi.",
+     "en": "Tourists from the resort walk down to the market and stop at Quán Gió for coconut water. Everything has changed, but nothing is lost yet."
+    }
+   }
+  ],
+  "E3": [
+   {
+    "cam": {
+     "cell": [
+      24,
+      13
+     ],
+     "yaw": 30,
+     "pitch": 50,
+     "dist": 22,
+     "minute": 600
+    },
+    "text": {
+     "vi": "Một năm sau. Quán Gió vẫn sống, sổ sách rõ ràng, không còn nợ ngân hàng.",
+     "en": "One year later. Quán Gió is still alive, its accounts in order, with no debt to the bank."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      27,
+      16
+     ],
+     "yaw": 40,
+     "pitch": 50,
+     "dist": 18,
+     "minute": 600
+    },
+    "text": {
+     "vi": "Nhưng chợ thưa người hơn. Thêm vài cửa tiệm kéo cửa sắt. Gió vẫn thổi qua phố, chỉ là ít người ra đón.",
+     "en": "But the market has fewer people. A few more shops have pulled down their shutters. The wind still blows down the street, there are just fewer people out to feel it."
+    }
+   }
+  ],
+  "E4": [
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 14,
+     "minute": 300
+    },
+    "text": {
+     "vi": "{name} đã bán Quán Gió cho Hải Long và trả hết nợ của bà.",
+     "en": "{name} sold Quán Gió to Hai Long and paid off all of Grandma's debt."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      19,
+      25
+     ],
+     "yaw": 0,
+     "pitch": 22,
+     "dist": 28,
+     "minute": 300
+    },
+    "text": {
+     "vi": "Một năm sau, thị trấn đổi khác theo những gì đã ký trên hợp đồng và theo sức sống còn lại của chợ.",
+     "en": "One year later, the town has changed according to what was signed in the contract, and to how much life the market had left."
+    }
+   }
+  ],
+  "E5": [
+   {
+    "cam": {
+     "cell": [
+      17,
+      20
+     ],
+     "yaw": 80,
+     "pitch": 34,
+     "dist": 14,
+     "minute": 900
+    },
+    "text": {
+     "vi": "Tối ngày 28, ngân hàng thu hồi Quán Gió. Tú gỡ tấm bảng hiệu, gói lại cẩn thận đưa cho {name}.",
+     "en": "On the evening of day 28, the bank takes back Quán Gió. Tú takes down the old sign, wraps it carefully and hands it to {name}."
+    }
+   },
+   {
+    "cam": {
+     "cell": [
+      14,
+      25
+     ],
+     "yaw": 0,
+     "pitch": 24,
+     "dist": 30,
+     "minute": 20
+    },
+    "text": {
+     "vi": "Sáng hôm sau, {name} bắt chuyến xe sớm về thành phố, mang theo cuốn sổ tay của bà.",
+     "en": "The next morning, {name} takes the early bus back to the city, carrying Grandma's notebook."
+    }
+   }
+  ]
+ },
+ "e4_after": {
+  "good": {
+   "vi": "Nhờ các điều khoản {name} đòi được, khu chợ vẫn còn và nhiều người trong phố có việc làm ở resort.",
+   "en": "Thanks to the clauses {name} fought for, the market is still there and many locals work at the resort."
+  },
+  "bad": {
+   "vi": "Hợp đồng không giữ được bao nhiêu. Khu chợ cũ thành bãi đỗ xe của resort, mấy tiệm nhỏ dời đi nơi khác.",
+   "en": "The contract protected little. The old market became the resort's car park, and the small shops moved away."
+  }
+ },
+ "epilogue": {
+  "ethics_high": {
+   "vi": "Ở chợ, người ta vẫn nhắc {name} là người làm ăn đàng hoàng: gặp chiêu xấu cũng không chơi lại.",
+   "en": "In the market, people still say {name} did business honestly, and never answered a dirty trick with another."
+  },
+  "ethics_mid": {
+   "vi": "Người trong chợ nhớ {name} là người chịu khó, có lúc cứng rắn, nhưng nói chung là sòng phẳng.",
+   "en": "The vendors remember {name} as hard-working, tough at times, but fair on the whole."
+  },
+  "ethics_low": {
+   "vi": "Có những chuyện người trong chợ không quên. Vài chủ tiệm vẫn còn ngại khi nhắc tới tên Quán Gió.",
+   "en": "There are things the market does not forget. Some shop owners still hesitate when Quán Gió is mentioned."
+  },
+  "hanh_good": {
+   "vi": "Cô Hạnh đã trả gần hết món nợ cũ. Cà Phê Sóng vẫn mở, hai quán hay giới thiệu khách cho nhau.",
+   "en": "Ms Hạnh has paid back most of her old debt. Cà Phê Sóng is still open, and the two cafés often send customers to each other."
+  },
+  "hanh_closed": {
+   "vi": "Cà Phê Sóng đã đóng cửa. Cô Hạnh xin vào làm ở một quán trên thành phố.",
+   "en": "Cà Phê Sóng has closed. Ms Hạnh found work at a café in the city."
+  },
+  "hanh_cold": {
+   "vi": "Cô Hạnh vẫn bán ở góc chợ, nhưng hai bên ít khi nói chuyện.",
+   "en": "Ms Hạnh still sells at the corner of the market, but the two of you rarely talk."
+  },
+  "tuan_partner": {
+   "vi": "Tuấn và {name} vẫn giữ Thẻ phố. Năm nay có thêm ba tiệm xin tham gia.",
+   "en": "Tuấn and {name} kept the Street Card going. Three more shops asked to join this year."
+  },
+  "tuan_rival": {
+   "vi": "Tuấn vẫn là đối thủ, nhưng giờ hai bên cạnh tranh bằng món mới chứ không bằng chiêu trò.",
+   "en": "Tuấn is still a rival, but now you compete with new drinks, not tricks."
+  },
+  "tuan_closed": {
+   "vi": "Trà Sữa Mây đã đóng cửa. Tuấn quay lại thành phố, thỉnh thoảng vẫn nhắn hỏi thăm.",
+   "en": "Trà Sữa Mây has closed. Tuấn went back to the city, and still sends a message now and then."
+  },
+  "nam_good": {
+   "vi": "Chú Năm vẫn để dừa giá cũ cho quán, như hồi bà còn sống.",
+   "en": "Uncle Năm still sells coconuts to the shop at the old price, just as he did for Grandma."
+  },
+  "nam_cold": {
+   "vi": "Chú Năm vẫn bán dừa cho quán, ít nói, nhưng chưa bao giờ giao trễ.",
+   "en": "Uncle Năm still sells coconuts to the shop. He doesn't say much, but he has never been late."
+  }
+ },
+ "tutorial": [
+  {
+   "id": "counter",
+   "text": {
+    "vi": "Bấm nút Quầy (phím C) để xem hàng trong kho và giá bán.",
+    "en": "Press Counter (key C) to see your stock and prices."
+   }
+  },
+  {
+   "id": "order",
+   "text": {
+    "vi": "Ở tab Nhập hàng, nhập thêm món nào sắp hết. Hàng để quá hạn sẽ hư.",
+    "en": "On the Stock tab, order more of anything running low. Stock past its shelf life spoils."
+   }
+  },
+  {
+   "id": "open",
+   "text": {
+    "vi": "Bấm Mở cửa để bắt đầu ngày. Quán mở từ 8:00 tới 21:00.",
+    "en": "Press Open to start the day. The shop is open from 8:00 to 21:00."
+   }
+  },
+  {
+   "id": "talk",
+   "text": {
+    "vi": "Ra phố, tới gần một người có tên và bấm E để nói chuyện.",
+    "en": "Go out, walk up to someone with a name and press E to talk."
+   }
+  },
+  {
+   "id": "survey",
+   "text": {
+    "vi": "Trong bảng nói chuyện, chọn Hỏi khảo sát vài người để biết khách cần gì.",
+    "en": "In the talk panel, use Survey to ask a few people what they want."
+   }
+  },
+  {
+   "id": "report",
+   "text": {
+    "vi": "Cuối ngày đọc báo cáo: lời lỗ, khách theo nhóm, lý do khách bỏ đi.",
+    "en": "At the end of the day, read the report: profit, customers by group, why people left."
+   }
+  }
+ ],
+ "tutorial_done": {
+  "vi": "Tú: Vậy là {name} biết mở quán rồi đó. Bà mà thấy chắc vui lắm.",
+  "en": "Tú: There, now {name} knows how to run the shop. Grandma would be so happy."
+ }
+}

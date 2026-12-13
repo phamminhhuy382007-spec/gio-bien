@@ -14,6 +14,7 @@ var content := VBoxContainer.new()
 var _tabbar: TabBar = null
 var _scroll := ScrollContainer.new()
 var _title := Label.new()
+var _max_h := 0.0
 
 
 func _init() -> void:
@@ -65,6 +66,8 @@ func select_tab(i: int) -> void:
 func refresh() -> void:
 	UI.clear(content)
 	_fill(content, tab)
+	if _max_h > 0.0:
+		_fit_height.call_deferred()
 
 
 ## Override: add the controls of `tab` to `c`.
@@ -76,7 +79,18 @@ func _fill(_c: VBoxContainer, _tab: int) -> void:
 func fit(max_size: Vector2) -> void:
 	var w := minf(custom_minimum_size.x, max_size.x)
 	custom_minimum_size.x = w
-	_scroll.custom_minimum_size = Vector2(0, maxf(160.0, max_size.y - (150.0 if _tabbar != null else 90.0)))
+	_max_h = maxf(160.0, max_size.y - (150.0 if _tabbar != null else 90.0))
+	_scroll.custom_minimum_size = Vector2(0, _max_h)
+	reset_size()
+	_fit_height.call_deferred()
+
+
+## Short windows shrink to their content; long ones scroll inside the screen height.
+func _fit_height() -> void:
+	if not is_inside_tree():
+		return
+	var want := content.get_combined_minimum_size().y + 6.0
+	_scroll.custom_minimum_size.y = clampf(want, 60.0, _max_h)
 	reset_size()
 
 

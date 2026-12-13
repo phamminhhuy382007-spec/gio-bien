@@ -26,6 +26,10 @@ func _ready() -> void:
 		for i in int(_args["days"]):
 			Game.run_day()
 		Game.set_strategy("")
+	if (_args.has("shot") or _args.has("days") or _args.has("quit-after")) and not _args.has("story"):
+		Story.skip_story(Game.state)
+	if _args.has("name"):
+		Game.state.flags["player_name"] = str(_args["name"])
 	if _args.has("autoplay"):
 		Game.set_strategy(str(_args.get("strategy", "default")) if _args["autoplay"] == "1" else str(_args["autoplay"]))
 		Game.autoplay = true
@@ -101,6 +105,8 @@ func _screenshot() -> void:
 	if _args.has("cell"):
 		var c := str(_args["cell"]).split(",")
 		world.player.position = world.map.cell_to_world(Vector2i(int(c[0]), int(c[1])))
+	if _args.has("tp"):
+		world.rig.first_person = false  # this run only: the saved setting is left alone
 	if _args.has("yaw"):
 		world.rig.yaw = deg_to_rad(float(_args["yaw"]))
 	if _args.has("pitch"):
@@ -145,7 +151,19 @@ func _screenshot() -> void:
 			"pending":
 				ui.ask_next()
 			_:
-				if which.begins_with("place:"):
+				if which.begins_with("letter:"):
+					ui.open(LetterWindow.create(ui, int(which.split(":")[1])))
+				elif which.begins_with("scene:"):
+					var k := which.split(":")[1]
+					ui.open(SceneWindow.create(ui, k, Story.scene_panels(Game.db, k)))
+				elif which.begins_with("ending:"):
+					Game.debug_force_ending(which.split(":")[1].split("+")[0])
+					if which.ends_with("+end"):  # skip the scene: show the end window
+						await get_tree().process_frame
+						for w: UiWindow in ui._windows.duplicate():
+							if w is SceneWindow:
+								(w as SceneWindow).auto_answer()
+				elif which.begins_with("place:"):
 					var parts := which.split(":")
 					ui.open(PlaceWindow.create(ui, parts[1], parts[2]))
 				else:

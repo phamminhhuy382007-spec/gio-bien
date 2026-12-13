@@ -23,7 +23,12 @@ var minimap: TownMapView = null
 var _toast_t := 0.0
 var _status: PanelContainer = null
 var _mini_panel: PanelContainer = null
-var _keyed: Array = []   # [Button, translation key]
+var _keyed: Array = []
+var tutorial: PanelContainer = null
+var _crosshair := Label.new()
+var _tut_label := Label.new()
+var _tut_skip: Button = null
+signal tutorial_skipped   # [Button, translation key]
 
 
 func _ready() -> void:
@@ -69,6 +74,11 @@ func _ready() -> void:
 		row2.add_child(b)
 	skip_btn = _btn(tr("BTN_SKIP_EVENING"), func() -> void: Game.skip_to_evening())
 	row2.add_child(skip_btn)
+	var view := _btn(tr("HUD_VIEW"), func() -> void:
+		if ui != null and ui.world != null:
+			ui.world.rig.set_first_person(not ui.world.rig.first_person))
+	_keyed.append([view, "HUD_VIEW"])
+	row2.add_child(view)
 	# bottom prompt and toast
 	_anchor(prompt, Vector4(0, 1, 1, 1), Vector4(0, -110, 0, -70))
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -76,6 +86,28 @@ func _ready() -> void:
 	_anchor(toast, Vector4(0, 0, 1, 0), Vector4(0, 140, 0, 180))
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_outline(toast)
+	# Tú's tutorial card (day 1)
+	tutorial = PanelContainer.new()
+	tutorial.add_theme_stylebox_override("panel", UI.sb(Color(UI.PAPER, 0.95), 14, 12, Color("e6d6bf")))
+	_anchor(tutorial, Vector4(0.5, 1, 0.5, 1), Vector4(-330, -250, 330, -130))
+	var tb := HBoxContainer.new()
+	tb.add_theme_constant_override("separation", 10)
+	tutorial.add_child(tb)
+	_tut_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tut_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tut_label.add_theme_color_override("font_color", UI.INK)
+	tb.add_child(_tut_label)
+	_tut_skip = UI.button(tr("TUT_SKIP"), func() -> void: tutorial_skipped.emit())
+	tb.add_child(_tut_skip)
+	tutorial.visible = false
+	# first-person aim dot
+	_crosshair.text = "•"
+	_crosshair.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_crosshair.add_theme_font_size_override("font_size", 30)
+	_outline(_crosshair)
+	_anchor(_crosshair, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-20, -22, 20, 18))
+	_crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# round interact button for touch (≥ 48dp)
 	interact_btn.custom_minimum_size = Vector2(120, 120)
 	_anchor(interact_btn, Vector4(1, 1, 1, 1), Vector4(-150, -150, -30, -30))
@@ -175,6 +207,18 @@ func is_panel_open() -> bool:
 func close_transient() -> void:
 	prompt.text = ""
 	interact_btn.visible = false
+
+
+func set_crosshair(on: bool) -> void:
+	_crosshair.visible = on
+
+
+func set_tutorial(text: String) -> void:
+	if tutorial == null:
+		return
+	tutorial.visible = text != ""
+	_tut_label.text = text
+	_tut_skip.text = tr("TUT_SKIP")
 
 
 func set_prompt(text: String) -> void:

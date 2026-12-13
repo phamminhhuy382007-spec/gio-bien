@@ -146,6 +146,8 @@ func build(low: bool) -> void:
 	floor_out.material_override = Prims.flat(Color("#23262b"), true)
 	floor_out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(floor_out)
+	_low = low
+	_fp_shell(pal)
 	var lamp := OmniLight3D.new()
 	lamp.position = Vector3(_w * 0.5, 2.7, _h * 0.5)
 	lamp.omni_range = maxf(_w, _h) * 0.9
@@ -572,3 +574,56 @@ func _process(delta: float) -> void:
 			"out":
 				node.queue_free()
 				_people.erase(p)
+
+
+## Ceiling and the inside of the front wall for the first-person view. Both are one-sided quads
+## that face into the room, so the third-person camera (above, in front) sees straight through
+## them into the cut-away room.
+func _fp_shell(pal: Dictionary) -> void:
+	var wall_c: Color = (pal[_wall_type()] as Dictionary)["color"]
+	var hm := WALL_H / float(R)
+	var ceil := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(_w, _h)
+	ceil.mesh = q
+	ceil.rotation.x = PI * 0.5   # faces down
+	ceil.position = Vector3(_w * 0.5, hm, _h * 0.5)
+	ceil.material_override = Prims.flat(Color("#f3e7d3"), _low)
+	ceil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ceil)
+	var zf := float(_h - 1) - 0.002
+	var door_top := 2.0
+	var mat := Prims.flat(wall_c, _low)
+	# left of the door, right of the door, above the door
+	var parts := [
+		[0.0, float(door.x), 0.0, hm],
+		[float(door.x + 1), float(_w), 0.0, hm],
+		[float(door.x), float(door.x + 1), door_top, hm],
+	]
+	for r: Array in parts:
+		var w := float(r[1]) - float(r[0])
+		var h := float(r[3]) - float(r[2])
+		if w <= 0.0 or h <= 0.0:
+			continue
+		var m := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(w, h)
+		m.mesh = qm
+		m.rotation.y = PI   # faces -z, into the room
+		m.position = Vector3(float(r[0]) + w * 0.5, float(r[2]) + h * 0.5, zf)
+		m.material_override = mat
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m)
+	# daylight seen through the doorway (outside the room is only a dark plane)
+	var out := MeshInstance3D.new()
+	var oq := QuadMesh.new()
+	oq.size = Vector2(3.0, 3.0)
+	out.mesh = oq
+	out.rotation.y = PI
+	out.position = Vector3(float(door.x) + 0.5, 1.2, float(_h) + 0.6)
+	var om := StandardMaterial3D.new()
+	om.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	om.albedo_color = Color("#f4e9d2")
+	out.material_override = om
+	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(out)

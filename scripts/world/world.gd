@@ -31,7 +31,7 @@ static func ensure_input_actions() -> void:
 	var keys := {
 		"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN], "move_left": [KEY_A, KEY_LEFT],
 		"move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "zoom_in": [KEY_EQUAL, KEY_KP_ADD],
-		"zoom_out": [KEY_MINUS, KEY_KP_SUBTRACT],
+		"zoom_out": [KEY_MINUS, KEY_KP_SUBTRACT], "toggle_view": [KEY_V],
 	}
 	for action: String in keys.keys():
 		if InputMap.has_action(action):
@@ -58,7 +58,16 @@ func _ready() -> void:
 	player.name = "Player"
 	add_child(player)
 	player.setup(map, pathfinder, rig, level == 0)
+	if Game.state != null and Game.state.flags.has("outfit"):
+		apply_outfit.call_deferred()
 	rig.target = player
+	rig.first_person = not Settings.first_person  # so set_first_person applies the change
+	rig.set_first_person(Settings.first_person)
+	rig.view_changed.connect(func(on: bool) -> void:
+		Settings.first_person = on
+		Settings.save_settings()
+		if on and hud != null and not Settings.touch_controls:
+			hud.show_toast(tr("HINT_FIRST_PERSON"), 5.0))
 	npcs.name = "Npcs"
 	npcs.setup(map, pathfinder, player, level)
 	add_child(npcs)
@@ -71,6 +80,8 @@ func _ready() -> void:
 	day_night.update_minute(Game.minute)
 	if hud != null:
 		hud.interact_pressed.connect(interact)
+		if rig.first_person and not Settings.touch_controls:
+			hud.show_toast.call_deferred(tr("HINT_FIRST_PERSON"), 6.0)
 
 
 func _build_static() -> void:
@@ -123,6 +134,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact"):
 		interact()
+	elif event.is_action_pressed("toggle_view"):
+		rig.set_first_person(not rig.first_person)
 	elif event.is_action_pressed("zoom_in"):
 		rig.zoom_by(0.85)
 	elif event.is_action_pressed("zoom_out"):
@@ -138,14 +151,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		match mb.button_index:
 			MOUSE_BUTTON_LEFT:
 				if mb.pressed:
-					_tap(mb.position)
+					if _mouse_look():
+						# first person: click acts on what is in the middle of the screen
+						if not _interact_target.is_empty():
+							interact()
+						else:
+							_tap(get_viewport().get_visible_rect().size * 0.5)
+					elif rig.first_person and not Settings.touch_controls:
+						_capture = true  # click into the world: look with the mouse again
+					else:
+						_tap(mb.position)
 			MOUSE_BUTTON_RIGHT:
 				_right_drag = mb.pressed
 			MOUSE_BUTTON_WHEEL_UP:
 				rig.zoom_by(0.9)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				rig.zoom_by(1.1)
-	elif event is InputEventMouseMotion and _right_drag:
+	elif event is InputEventMouseMotion and (_right_drag or _mouse_look()):
 		var mm := event as InputEventMouseMotion
 		if mm.device != InputEvent.DEVICE_ID_EMULATION:
 			rig.rotate_by(mm.relative.x, mm.relative.y)
@@ -239,7 +261,31 @@ func _npc_at_screen(screen_pos: Vector2) -> Dictionary:
 
 # ---------------------------------------------------------------- interaction
 
+## First person on a computer: the cursor is hidden and the mouse looks around while no window
+## is open. Hold Alt (or press Esc for the menu) to get the cursor back for the buttons.
+var _capture := true
+
+
+func _mouse_look() -> bool:
+	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+func _update_mouse_mode() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var want := rig.first_person and not Settings.touch_controls and _capture and not rig.free_view \
+		and (hud == null or not hud.is_panel_open()) and not Input.is_key_pressed(KEY_ALT) \
+		and get_window().has_focus()
+	var mode := Input.MOUSE_MODE_CAPTURED if want else Input.MOUSE_MODE_VISIBLE
+	if Input.mouse_mode != mode:
+		Input.mouse_mode = mode
+	if hud != null:
+		hud.set_crosshair(rig.first_person and not rig.free_view and not hud.is_panel_open())
+
+
 func _process(_delta: float) -> void:
+	player.body.visible = not rig.first_person or rig.free_view
+	_update_mouse_mode()
 	if interior != null and interior.map.world_to_cell(player.position) == interior.door:
 		exit_interior()
 	_interact_target = _find_interactable()
@@ -351,3 +397,10 @@ func exit_interior() -> void:
 	if hud != null:
 		hud.set_minimap_visible(true)
 	Game.place_changed.emit("")
+
+
+## Player outfit colour chosen at the start (GDD 2.1).
+func apply_outfit() -> void:
+	var look := CharacterBuilder.look_for("player", 1)
+	look["shirt"] = NewGameWindow.OUTFITS[clampi(int(Game.state.flags.get("outfit", 0)), 0, NewGameWindow.OUTFITS.size() - 1)]
+	CharacterBuilder.apply_look(player.body, look, level == 0)

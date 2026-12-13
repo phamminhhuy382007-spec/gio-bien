@@ -213,7 +213,10 @@ func _letters(c: VBoxContainer) -> void:
 	if s.letters.is_empty():
 		c.add_child(UI.muted(tr("NB_NO_LETTERS")))
 	for n: Variant in s.letters:
-		c.add_child(UI.card(UI.vbox([UI.title(tr("LETTER_TITLE") % int(n)), UI.muted(tr("LETTER_LATER"))])))
+		var L := Story.letter(Game.db, s, int(n))
+		var nn := int(n)
+		c.add_child(UI.card(UI.hbox([UI.vbox([UI.title(tr("LETTER_TITLE") % nn), UI.muted(str(L["title"]))]),
+			UI.button(tr("LETTER_READ"), func() -> void: ui.open(LetterWindow.create(ui, nn)), true)])))
 
 
 # ---------------------------------------------------------------- plans
