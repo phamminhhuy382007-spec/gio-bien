@@ -1,0 +1,5 @@
+keys,vi,en
+GAME_TITLE,Gió Biển: Quán Của Bà,Breezy Bay: Grandma's Shop
+LANG_VI,Tiếng Việt,Tiếng Việt
+LANG_EN,English,English
+MAIN_PLACEHOLDER,Đang dựng game. Chạy tools/simulate.gd để xem mô phỏng.,Game under construction. Run tools/simulate.gd to see the simulation.
