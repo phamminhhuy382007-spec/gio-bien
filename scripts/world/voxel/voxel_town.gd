@@ -12,7 +12,7 @@ enum {
 	WALL_0, WALL_1, WALL_2, WALL_3, WALL_4, WALL_5, STONE, TRIM, GLASS, GLASS_OFFICE, DOOR,
 	ROOF_0, ROOF_1, ROOF_2, ROOF_3, ROOF_4, ROOF_FLAT, TRUNK, LEAF_0, LEAF_1, LEAF_PALM,
 	AWN_PLAYER, AWN_RIVAL, AWN_VENDOR, AWN_WHITE, TANK, HEDGE, LOT_DIRT, PALM_TRUNK, SIGN_PLAYER,
-	WINDOW_FRAME, BALCONY, CONCRETE,
+	WINDOW_FRAME, BALCONY, CONCRETE, BRICK_0, BRICK_1,
 }
 
 const PALETTE := {
@@ -30,7 +30,7 @@ const PALETTE := {
 	GLASS_OFFICE: {"color": Color("#7fb3cf"), "noise": 0.05, "glow": true},
 	DOOR: {"color": Color("#7a5238"), "noise": 0.05},
 	ROOF_0: {"color": Color("#d9824f"), "noise": 0.06}, ROOF_1: {"color": Color("#5fa9cf"), "noise": 0.06},
-	ROOF_2: {"color": Color("#8f8fb8"), "noise": 0.06}, ROOF_3: {"color": Color("#86b96a"), "noise": 0.06},
+	ROOF_2: {"color": Color("#8f8fb8"), "noise": 0.06}, ROOF_3: {"color": Color("#c0583c"), "noise": 0.06},
 	ROOF_4: {"color": Color("#e2b25a"), "noise": 0.06}, ROOF_FLAT: {"color": Color("#a7a29a"), "noise": 0.05},
 	TRUNK: {"color": Color("#6f4d32"), "noise": 0.08}, LEAF_0: {"color": Color("#4f9e3c"), "noise": 0.06},
 	LEAF_1: {"color": Color("#6bb546"), "noise": 0.06}, LEAF_PALM: {"color": Color("#7fbf45"), "noise": 0.1},
@@ -41,7 +41,11 @@ const PALETTE := {
 	SIGN_PLAYER: {"color": Color("#fff4d6"), "noise": 0.0, "glow": true},
 	WINDOW_FRAME: {"color": Color("#fdfdfb"), "noise": 0.02}, BALCONY: {"color": Color("#cfc8bc"), "noise": 0.04},
 	CONCRETE: {"color": Color("#bdb8ae"), "noise": 0.05},
+	# "pattern": 1 = brick, drawn by the town shader (vertex colour alpha carries the pattern)
+	BRICK_0: {"color": Color("#d0835a"), "noise": 0.04, "pattern": 1},
+	BRICK_1: {"color": Color("#c27352"), "noise": 0.04, "pattern": 1},
 }
+const ROOF_PITCH := deg_to_rad(33.0)
 const WALLS: Array[int] = [WALL_0, WALL_1, WALL_2, WALL_3, WALL_4, WALL_5]
 const ROOF_BY_DISTRICT := {"old_market": ROOF_0, "school": ROOF_1, "new_street": ROOF_2, "residential": ROOF_3, "harbor": ROOF_4}
 const AWNING := {"player": AWN_PLAYER, "rival": AWN_RIVAL, "vendor": AWN_VENDOR}
@@ -51,13 +55,20 @@ var map: TownMap
 var grid: VoxelGrid
 var shore_row := 32
 var detail := true
+## Small parts finer than a block (window frames, shutters, railings, roof tile rows, lanterns...),
+## drawn as instanced boxes: [base: Vector3, size: Vector3, color: Color, key: String].
+var details: Array = []
+## Shop and public building names over the door: [position: Vector3, yaw: float, text: String].
+var labels: Array = []
+## Sloped roofs and gables as meshes: [key: String ("roof", "prism", "cyl"), Transform3D, Color].
+var shapes: Array = []
 
 
 static func roof_layers(b: Dictionary) -> int:
 	if FLAT_ROOF.has(str(b["kind"])):
 		return 1
 	var across := mini(int(b["w"]), int(b["h"])) * B - 2
-	return mini(4, ceili(across / 2.0))
+	return ceili(across * 0.5 * tan(ROOF_PITCH) + 0.4)
 
 
 ## Height of the highest block of a building (for camera occlusion).
@@ -154,6 +165,8 @@ func _building(b: Dictionary) -> void:
 	var hgt := floors * FLOOR_H
 	var v := Prims.hash01(int(b["x"]), int(b["y"]))
 	var wall: int = WALLS[int(v * WALLS.size()) % WALLS.size()]
+	if (kind == "house" or kind == "guesthouse") and Prims.hash01(int(b["x"]), int(b["y"]), 7) < 0.55:
+		wall = BRICK_0 if Prims.hash01(int(b["x"]), int(b["y"]), 9) < 0.5 else BRICK_1
 	if kind == "civic":
 		wall = WALL_0
 	elif kind == "office" or kind == "bank":
@@ -221,6 +234,8 @@ func _building(b: Dictionary) -> void:
 		for f in range(1, floors):
 			for a in range(lo + 1, hi):
 				put.call(a, f * FLOOR_H, 1, BALCONY)
+	if detail:
+		_detail_building(b, x0, z0, x1, z1, hgt, face_x, sgn, door_along, v)
 	# roof
 	var roof: int = ROOF_BY_DISTRICT.get(str(b["district"]), ROOF_0)
 	if FLAT_ROOF.has(kind):
@@ -237,31 +252,75 @@ func _building(b: Dictionary) -> void:
 			grid.fill(Vector3i(tx, hgt + 1, tz), Vector3i(tx + 1, hgt + 1, tz + 1), STONE)
 			grid.fill(Vector3i(tx, hgt + 2, tz), Vector3i(tx + 1, hgt + 3, tz + 1), TANK)
 		return
-	if kind == "player":  # glowing sign board above the awning, in front of the roof
-		var mid := (lo + hi) / 2
-		for a in range(mid - 2, mid + 2):
-			put.call(a, hgt + 1, 2, SIGN_PLAYER)
-		for a in range(mid - 3, mid + 3):
-			put.call(a, hgt, 2, TRIM)
-			put.call(a, hgt + 2, 2, TRIM)
-		put.call(mid - 3, hgt + 1, 2, TRIM)
-		put.call(mid + 2, hgt + 1, 2, TRIM)
 	var along_x := (x1 - x0) >= (z1 - z0)
-	var layers := roof_layers(b)
-	for k in layers:
-		var y := hgt + k
-		if along_x:
-			var za := z0 - 1 + k
-			var zb := z1 + 1 - k
-			if za > zb:
-				break
-			grid.fill(Vector3i(x0 - 1, y, za), Vector3i(x1 + 1, y, zb), roof)
-		else:
-			var xa := x0 - 1 + k
-			var xb := x1 + 1 - k
-			if xa > xb:
-				break
-			grid.fill(Vector3i(xa, y, z0 - 1), Vector3i(xb, y, z1 + 1), roof)
+	_pitched_roof(b, x0, z0, x1, z1, hgt, along_x, roof, wall, kind)
+
+
+## A gable roof of two sloped slabs with tile rows (town shader), a wall-coloured gable inside,
+## a chimney on houses and round attic windows in the gables.
+func _pitched_roof(b: Dictionary, x0: int, z0: int, x1: int, z1: int, hgt: int, along_x: bool, roof: int, wall: int, kind: String) -> void:
+	var wx := float(x1 - x0 + 1)
+	var wz := float(z1 - z0 + 1)
+	var across := wz if along_x else wx
+	var length := wx if along_x else wz
+	var over := 0.6
+	var rise := across * 0.5 * tan(ROOF_PITCH)
+	var half := across * 0.5 + over
+	var slope := half / cos(ROOF_PITCH)
+	var cx := float(x0) + wx * 0.5
+	var cz := float(z0) + wz * 0.5
+	var ridge := Vector3(cx, float(hgt) + rise + 0.12, cz)
+	var rc: Color = PALETTE[roof]["color"]
+	var wc: Color = PALETTE[wall]["color"]
+	var wpat := float(PALETTE[wall].get("pattern", 0))
+	# axis along the ridge and "down the slope" for each side
+	var ridge_axis := Vector3.RIGHT if along_x else Vector3.BACK
+	var side_axis := Vector3.BACK if along_x else Vector3.RIGHT
+	for sg: float in [1.0, -1.0]:
+		var down := (side_axis * sg * cos(ROOF_PITCH) + Vector3.DOWN * sin(ROOF_PITCH)).normalized()
+		var normal := down.cross(ridge_axis * sg).normalized()
+		if normal.y < 0:
+			normal = -normal
+		var basis := Basis(ridge_axis * (length + over * 2.0), normal * 0.18, down * slope)
+		var center := ridge + down * slope * 0.5 - normal * 0.09
+		shapes.append(["roof", Transform3D(basis, center), Color(rc.r, rc.g, rc.b, 1.0)])
+	# ridge cap
+	var capb := Basis(ridge_axis * (length + over * 2.0 + 0.1), Vector3.UP * 0.22, side_axis * 0.42)
+	shapes.append(["box", Transform3D(capb, ridge + Vector3(0, 0.02, 0)), rc.darkened(0.25)])
+	# gable: wall-coloured prism under the slabs (unit prism: triangle in XY, extruded along Z)
+	var gb := Basis(side_axis * across, Vector3.UP * rise, ridge_axis * length)
+	shapes.append(["prism", Transform3D(gb, Vector3(cx, float(hgt) + rise * 0.5, cz)), Color(wc.r, wc.g, wc.b, 1.0 - wpat * 0.25)])
+	if not detail:
+		return
+	# fascia boards along the eaves
+	for sg: float in [1.0, -1.0]:
+		var eave := Vector3(cx, float(hgt) + 0.12 - over * tan(ROOF_PITCH), cz) + side_axis * sg * half
+		shapes.append(["box", Transform3D(Basis(ridge_axis * (length + over * 2.0), Vector3.UP * 0.16, side_axis * 0.08), eave + Vector3(0, -0.1, 0)), Color("#fbf8f1")])
+	# round attic windows in both gables
+	if rise > 1.2:
+		for sg: float in [1.0, -1.0]:
+			var p := Vector3(cx, float(hgt) + rise * 0.42, cz) + ridge_axis * sg * (length * 0.5 + 0.02)
+			# cylinder axis is local Y: point it out of the gable
+			var disc := Basis(Vector3.UP * 0.95, ridge_axis * sg * 0.08, side_axis * 0.95)
+			shapes.append(["cyl", Transform3D(disc, p), Color("#fbf8f1")])
+			var glass := Basis(Vector3.UP * 0.7, ridge_axis * sg * 0.1, side_axis * 0.7)
+			shapes.append(["cyl_glow", Transform3D(glass, p + ridge_axis * sg * 0.02), Color("#8fc6dc")])
+			_d(p + ridge_axis * sg * 0.05 - Vector3(0, 0.35, 0), _abs3(Vector3.UP * 0.7 + side_axis * 0.05 + ridge_axis * 0.05), Color("#fbf8f1"))
+	# chimney on homes
+	if kind == "house" or kind == "guesthouse":
+		var along := length * 0.25
+		var off := across * 0.22
+		var base := ridge - ridge_axis * along + side_axis * off
+		var ch_h := 1.6
+		var bot := base.y - off * tan(ROOF_PITCH) - 0.3
+		_d(Vector3(base.x, bot, base.z), Vector3(0.8, ch_h + (base.y - bot) * 0.6, 0.8), Color("#a8553a"))
+		var top := bot + ch_h + (base.y - bot) * 0.6
+		_d(Vector3(base.x, top, base.z), Vector3(1.0, 0.14, 1.0), Color("#e8e2d6"))
+		_d(Vector3(base.x, top + 0.14, base.z), Vector3(0.5, 0.25, 0.5), Color("#5a4a40"))
+
+
+static func _abs3(v: Vector3) -> Vector3:
+	return Vector3(absf(v.x), absf(v.y), absf(v.z))
 
 
 func _trees() -> void:
@@ -304,3 +363,176 @@ func _palm(x: int, z: int, v: float) -> void:
 		for i in range(1, 4):
 			var y := h - (1 if i == 3 else 0)
 			grid.set_block(tx + d.x * i, y, z + d.y * i, LEAF_PALM)
+
+
+
+# ---------------------------------------------------------------- fine details (not blocks)
+
+const SHUTTERS := [Color("#4f8a6b"), Color("#4a78a8"), Color("#8a5a3c"), Color("#3f9a94"), Color("#b5654a")]
+const FRAME := Color("#fbf8f1")
+const SILL := Color("#d8d0c2")
+const POT := Color("#c0673f")
+const LEAF := Color("#4f9e3c")
+const IRON := Color("#3d3f44")
+
+
+func _d(base: Vector3, size: Vector3, color: Color, key: String = "box") -> void:
+	details.append([base, size, color, key])
+
+
+## One facade side: x side (axis_x) at block coordinate `coord` facing `sgn`.
+## Returns a function-like helper through `_at`: along `a`, height `y`, distance `out` from the wall.
+func _at(axis_x: bool, sgn: int, coord: int, a: float, y: float, out: float) -> Vector3:
+	var surface := float(coord + 1) if sgn > 0 else float(coord)
+	var s := surface + out * sgn
+	return Vector3(s, y, a) if axis_x else Vector3(a, y, s)
+
+
+func _sz(axis_x: bool, along: float, h: float, depth: float) -> Vector3:
+	return Vector3(depth, h, along) if axis_x else Vector3(along, h, depth)
+
+
+## A thin box on the facade: from along a0..a1, height y0..y1, sticking out `depth` from `out`.
+func _face_box(axis_x: bool, sgn: int, coord: int, a0: float, a1: float, y0: float, y1: float, out: float, depth: float, c: Color, key: String = "box") -> void:
+	_d(_at(axis_x, sgn, coord, (a0 + a1) * 0.5, y0, out + depth * 0.5), _sz(axis_x, a1 - a0, y1 - y0, depth), c, key)
+
+
+func _block(axis_x: bool, coord: int, a: int, y: int) -> int:
+	return grid.get_block(coord, y, a) if axis_x else grid.get_block(a, y, coord)
+
+
+func _detail_building(b: Dictionary, x0: int, z0: int, x1: int, z1: int, hgt: int, face_x: bool, sgn: int, door_along: int, v: float) -> void:
+	var kind := str(b["kind"])
+	var office := kind == "office" or kind == "bank"
+	var shutter: Color = SHUTTERS[int(v * 977.0) % SHUTTERS.size()]
+	var sides := [[true, 1, x1, z0, z1], [true, -1, x0, z0, z1], [false, 1, z1, x0, x1], [false, -1, z0, x0, x1]]
+	for sd: Array in sides:
+		var ax: bool = sd[0]
+		var sg: int = sd[1]
+		var co: int = sd[2]
+		var lo: int = sd[3]
+		var hi: int = sd[4]
+		var front: bool = ax == face_x and sg == sgn
+		# cornice along the top and a base band
+		_face_box(ax, sg, co, lo - 0.1, hi + 1.1, hgt - 0.22, hgt, 0.0, 0.14, FRAME)
+		_face_box(ax, sg, co, lo, hi + 1, 0.0, 0.35, 0.0, 0.06, Color("#8c8478"))
+		# windows: runs of glass on each floor
+		for f in int(b.get("floors", 1)):
+			var y := f * FLOOR_H + 1
+			var a := lo
+			while a <= hi:
+				var t := _block(ax, co, a, y)
+				if t != GLASS and t != GLASS_OFFICE:
+					a += 1
+					continue
+				var a0 := a
+				while a <= hi and (_block(ax, co, a, y) == GLASS or _block(ax, co, a, y) == GLASS_OFFICE):
+					a += 1
+				var top := y + 1
+				while _block(ax, co, a0, top + 1) == t:
+					top += 1
+				_window(ax, sg, co, float(a0), float(a), float(y), float(top + 1), office, shutter, f == 0 and front)
+		# rain pipe at one corner
+		if not office:
+			_d(_at(ax, sg, co, float(hi) + 0.75, 0.0, 0.08), _sz(ax, 0.1, float(hgt), 0.1), Color("#a9a49a"))
+		# air conditioner on side walls of upper floors
+		if not front and int(b.get("floors", 1)) >= 2 and absi(hi - lo) > 4:
+			_face_box(ax, sg, co, float(lo) + 1.2, float(lo) + 2.0, float(FLOOR_H) + 2.6, float(FLOOR_H) + 3.1, 0.0, 0.35, Color("#e4e4e0"))
+	# door: frame, step, lamp, plants
+	var co_f := x1 if face_x and sgn > 0 else (x0 if face_x else (z1 if sgn > 0 else z0))
+	var d0 := float(door_along)
+	var d1 := d0 + 2.0
+	_face_box(face_x, sgn, co_f, d0 - 0.14, d0, 0.0, 3.0, 0.0, 0.12, FRAME)
+	_face_box(face_x, sgn, co_f, d1, d1 + 0.14, 0.0, 3.0, 0.0, 0.12, FRAME)
+	_face_box(face_x, sgn, co_f, d0 - 0.14, d1 + 0.14, 3.0, 3.16, 0.0, 0.14, FRAME)
+	_face_box(face_x, sgn, co_f, d0 + 0.95, d0 + 1.05, 0.2, 2.9, 0.0, 0.05, Color("#5e3d29"))
+	_face_box(face_x, sgn, co_f, d0 - 0.3, d1 + 0.3, 0.0, 0.14, 0.0, 0.5, Color("#b9b1a4"))
+	var shop := AWNING.has(kind)
+	if kind == "house" or kind == "guesthouse":
+		# small tiled porch roof on two posts over the door
+		var mid_a := (d0 + d1) * 0.5
+		var out_dir := (Vector3.RIGHT if face_x else Vector3.BACK) * float(sgn)
+		var along_dir := Vector3.BACK if face_x else Vector3.RIGHT
+		var tilt := deg_to_rad(18.0)
+		var depth := 1.7
+		var down := (out_dir * cos(tilt) + Vector3.DOWN * sin(tilt)).normalized()
+		var top := _at(face_x, sgn, co_f, mid_a, 3.45, 0.0)
+		var basis := Basis(along_dir * 3.4, down.cross(along_dir).normalized() * 0.12, down * depth)
+		if basis.y.y < 0:
+			basis.y = -basis.y
+		shapes.append(["roof", Transform3D(basis, top + down * depth * 0.5), PALETTE[ROOF_BY_DISTRICT.get(str(b["district"]), ROOF_0)]["color"]])
+		for e: float in [d0 - 0.45, d1 + 0.45]:
+			_face_box(face_x, sgn, co_f, e - 0.07, e + 0.07, 0.0, 3.45 - depth * sin(tilt) * 0.95, 1.5, 0.14, FRAME)
+	if not shop:
+		# wall lamp beside the door
+		_face_box(face_x, sgn, co_f, d1 + 0.35, d1 + 0.45, 2.3, 2.4, 0.0, 0.25, IRON)
+		_face_box(face_x, sgn, co_f, d1 + 0.28, d1 + 0.52, 2.0, 2.32, 0.18, 0.2, Color("#ffd98a"), "glow")
+	for side: float in [d0 - 0.75, d1 + 0.75]:
+		if kind == "office" or kind == "bank":
+			break
+		var p := _at(face_x, sgn, co_f, side, 0.0, 0.45)
+		_d(p, Vector3(0.45, 0.42, 0.45), POT)
+		_d(p + Vector3(0, 0.42, 0), Vector3(0.55, 0.5, 0.55), LEAF.darkened(Prims.hash01(int(p.x), int(p.z)) * 0.2))
+	# balconies: railing and a plant
+	if not shop and int(b.get("floors", 1)) >= 2 and kind != "office" and kind != "bank" and kind != "school":
+		var lo2 := (z0 if face_x else x0) + 1
+		var hi2 := (z1 if face_x else x1)
+		for f in range(1, int(b.get("floors", 1))):
+			var by := float(f * FLOOR_H) + 1.0
+			_face_box(face_x, sgn, co_f, float(lo2), float(hi2), by + 0.85, by + 0.95, 0.9, 0.08, IRON)
+			var a := float(lo2)
+			while a <= float(hi2) + 0.01:
+				_face_box(face_x, sgn, co_f, a - 0.03, a + 0.03, by, by + 0.9, 0.92, 0.05, IRON)
+				a += 0.33
+			for e: float in [float(lo2), float(hi2)]:
+				_face_box(face_x, sgn, co_f, e - 0.04, e + 0.04, by + 0.85, by + 0.95, 0.0, 0.95, IRON)
+			var pp := _at(face_x, sgn, co_f, float(lo2) + 0.6, by, 0.5)
+			_d(pp, Vector3(0.4, 0.35, 0.4), POT)
+			_d(pp + Vector3(0, 0.35, 0), Vector3(0.5, 0.45, 0.5), Color("#d0517a"))
+	# shops: name over the awning and red lanterns in the old market
+	if shop or kind == "civic" or kind == "school" or kind == "bank" or kind == "office":
+		var mid := (float(z0 if face_x else x0) + float((z1 if face_x else x1) + 1)) * 0.5
+		var out := 2.06 if shop else 0.2
+		var ly := 3.5 if shop else 3.55
+		var yaw := 0.0
+		if face_x:
+			yaw = PI * 0.5 if sgn > 0 else -PI * 0.5
+		elif sgn < 0:
+			yaw = PI
+		labels.append([_at(face_x, sgn, co_f, mid, ly, out), yaw, Locale.pick(b["name"])])
+		if not shop:
+			_face_box(face_x, sgn, co_f, mid - 2.2, mid + 2.2, 3.25, 3.85, 0.0, 0.1, Color("#2f5d73"))
+	if shop and str(b.get("district", "")) == "old_market":
+		var lo3 := float(z0 if face_x else x0)
+		var hi3 := float((z1 if face_x else x1) + 1)
+		var a := lo3 + 0.8
+		while a < hi3 - 0.5:
+			_face_box(face_x, sgn, co_f, a - 0.02, a + 0.02, 2.55, 3.0, 1.75, 0.04, IRON)
+			_face_box(face_x, sgn, co_f, a - 0.15, a + 0.15, 2.15, 2.6, 1.6, 0.3, Color("#e0423a"), "glow")
+			_face_box(face_x, sgn, co_f, a - 0.12, a + 0.12, 2.03, 2.1, 1.65, 0.24, Color("#f2c14e"))
+			a += 1.6
+
+
+func _window(ax: bool, sg: int, co: int, a0: float, a1: float, y0: float, y1: float, office: bool, shutter: Color, shopfront: bool) -> void:
+	var fr := 0.09
+	var dep := 0.07
+	_face_box(ax, sg, co, a0 - fr, a1 + fr, y1, y1 + fr, 0.0, dep, FRAME)          # head
+	_face_box(ax, sg, co, a0 - fr, a0, y0, y1, 0.0, dep, FRAME)                    # jambs
+	_face_box(ax, sg, co, a1, a1 + fr, y0, y1, 0.0, dep, FRAME)
+	_face_box(ax, sg, co, a0 - 0.15, a1 + 0.15, y0 - 0.1, y0, 0.0, 0.2, SILL)      # sill
+	# glazing bars
+	var n := maxi(1, roundi(a1 - a0))
+	for i in range(1, n):
+		_face_box(ax, sg, co, a0 + i - 0.03, a0 + i + 0.03, y0, y1, 0.0, 0.04, FRAME)
+	if not office:
+		_face_box(ax, sg, co, a0, a1, (y0 + y1) * 0.5 - 0.03, (y0 + y1) * 0.5 + 0.03, 0.0, 0.04, FRAME)
+	if office or shopfront:
+		return
+	# open wooden shutters with slats
+	var w := minf(0.55, (a1 - a0) * 0.3)
+	for side: Array in [[a0 - fr - w, a0 - fr], [a1 + fr, a1 + fr + w]]:
+		_face_box(ax, sg, co, side[0], side[1], y0 + 0.05, y1 - 0.05, 0.0, 0.05, shutter)
+		var y := y0 + 0.25
+		while y < y1 - 0.15:
+			_face_box(ax, sg, co, side[0] + 0.04, side[1] - 0.04, y, y + 0.04, 0.05, 0.03, shutter.darkened(0.25))
+			y += 0.22

@@ -61,6 +61,13 @@ func _ready() -> void:
 	if Game.state != null and Game.state.flags.has("outfit"):
 		apply_outfit.call_deferred()
 	rig.target = player
+	# start facing away from the café, toward the street
+	var home := map.find_building("player", "player")
+	if not home.is_empty():
+		var hc := Vector3((float(home["x"]) + float(home["w"]) * 0.5) * map.tile_m, 0, (float(home["y"]) + float(home["h"]) * 0.5) * map.tile_m)
+		var away := player.position - hc
+		if away.length() > 0.1:
+			rig.yaw = atan2(-away.x, -away.z)
 	rig.first_person = not Settings.first_person  # so set_first_person applies the change
 	rig.set_first_person(Settings.first_person)
 	rig.view_changed.connect(func(on: bool) -> void:
@@ -76,6 +83,7 @@ func _ready() -> void:
 	rig.snap()
 	Game.minute_changed.connect(func(m: int) -> void: day_night.update_minute(m))
 	Game.state_changed.connect(_on_new_day)
+	Game.saving.connect(_write_place)
 	npcs.reset_day()
 	day_night.update_minute(Game.minute)
 	if hud != null:
@@ -404,3 +412,35 @@ func apply_outfit() -> void:
 	var look := CharacterBuilder.look_for("player", 1)
 	look["shirt"] = NewGameWindow.OUTFITS[clampi(int(Game.state.flags.get("outfit", 0)), 0, NewGameWindow.OUTFITS.size() - 1)]
 	CharacterBuilder.apply_look(player.body, look, level == 0)
+
+
+# ---------------------------------------------------------------- save / load of the player's place
+
+func _write_place() -> void:
+	var at: Vector3 = player.position if interior == null else _outside.get("pos", player.position)
+	Game.state.flags["pos"] = [snappedf(at.x, 0.01), snappedf(at.z, 0.01), snappedf(rig.yaw, 0.001)]
+	Game.state.flags["inside"] = str(interior.building["id"]) if interior != null else ""
+	if interior != null:
+		Game.state.flags["inside_pos"] = [snappedf(player.position.x, 0.01), snappedf(player.position.z, 0.01)]
+
+
+## After loading a save: put the player back where they were (inside a building too).
+func restore_place() -> void:
+	exit_interior()
+	var f: Dictionary = Game.state.flags
+	if f.has("pos"):
+		var p: Array = f["pos"]
+		player.position = Vector3(float(p[0]), 0, float(p[1]))
+		player.path.clear()
+		rig.yaw = float(p[2]) if p.size() > 2 else rig.yaw
+	var inside := str(f.get("inside", ""))
+	if inside != "":
+		for b: Dictionary in map.buildings:
+			if str(b["id"]) == inside:
+				enter_building(b)
+				if f.has("inside_pos"):
+					var q: Array = f["inside_pos"]
+					player.position = Vector3(float(q[0]), 0, float(q[1]))
+	rig.snap()
+	day_night.update_minute(Game.minute)
+	npcs.reset_day()

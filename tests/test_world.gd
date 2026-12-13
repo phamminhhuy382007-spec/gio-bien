@@ -206,9 +206,22 @@ func test_voxel_town_keeps_walkable_tiles_clear() -> void:
 		var cx := int(b["x"]) * VoxelTown.B + 1
 		var cz := int(b["y"]) * VoxelTown.B + 1
 		assert_ne(g.get_block(cx, 1, cz), 0, str(b["id"]))
-		var top := float(g.top(cx + 2, cz + 2) + 1)
-		assert_gt(top, float(int(b.get("floors", 1)) * VoxelTown.FLOOR_H), str(b["id"]))
-		assert_true(top <= VoxelTown.building_top(b) + 0.01, str(b["id"]))
+		if VoxelTown.FLAT_ROOF.has(str(b["kind"])):
+			var top := float(g.top(cx + 2, cz + 2) + 1)
+			assert_gt(top, float(int(b.get("floors", 1)) * VoxelTown.FLOOR_H), str(b["id"]))
+			assert_true(top <= VoxelTown.building_top(b) + 0.01, str(b["id"]))
+		else:
+			# sloped roof: two tiled slabs over the building, below its listed top height
+			var slabs := 0
+			var x0 := float(b["x"]) * map.tile_m
+			var z0 := float(b["y"]) * map.tile_m
+			for sh: Array in town.shapes:
+				var o: Vector3 = (sh[1] as Transform3D).origin
+				if str(sh[0]) == "roof" and o.x > x0 and o.x < x0 + float(b["w"]) * map.tile_m \
+						and o.z > z0 and o.z < z0 + float(b["h"]) * map.tile_m and o.y > float(int(b.get("floors", 1)) * VoxelTown.FLOOR_H):
+					slabs += 1
+					assert_true(o.y <= VoxelTown.building_top(b) + 0.01, str(b["id"]))
+			assert_gte(slabs, 2, str(b["id"]))
 
 
 func test_voxel_mesher_culls_hidden_faces_and_shades_corners() -> void:

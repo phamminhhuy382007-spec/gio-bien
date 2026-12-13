@@ -1,7 +1,7 @@
 class_name EndWindow
 extends UiWindow
 ## End screen (GDD 18): the ending, score and rank, how the debt ended, ethics, town, concepts learned.
-## The ending scene plays before this window; letter 8 and the epilogue are here. Data export: Mốc 5.
+## The ending scene plays before this window; letter 8 and the epilogue are here. Data export (GDD 19).
 
 var ui: UiRoot
 
@@ -48,6 +48,8 @@ func _fill(c: VBoxContainer, _t: int) -> void:
 		vals.append(float(h["cash"]))
 		labels.append(str(int(h["day"])))
 	c.add_child(Chart.make("line", [{"name": tr("REP_CASH_LINE"), "values": vals, "color": UI.TEAL}], labels, 180, true))
+	c.add_child(UI.button(tr("EXPORT_BUTTON"), func() -> void:
+		ui.open(ExportWindow.create(ui, Exporter.export_all(Game.state)))))
 	c.add_child(UI.button(tr("END_AGAIN"), func() -> void:
 		closable = true
 		close()

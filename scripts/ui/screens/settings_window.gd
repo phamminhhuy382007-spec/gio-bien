@@ -51,7 +51,7 @@ func _fill(c: VBoxContainer, _t: int) -> void:
 	c.add_child(g)
 	c.add_child(UI.muted(tr("SET_SEED_HINT") % Game.state.seed_value))
 	c.add_child(UI.hbox([UI.button(tr("SET_SAVE"), func() -> void:
-		SaveSystem.save_state(Game.state, SaveSystem.MANUAL_PATH)
+		Game.save_now(SaveSystem.MANUAL_PATH)
 		ui.hud.show_toast(tr("SET_SAVED"))),
 		UI.button(tr("SET_LOAD"), func() -> void:
 			if Game.load_game(SaveSystem.MANUAL_PATH):
@@ -59,6 +59,8 @@ func _fill(c: VBoxContainer, _t: int) -> void:
 				ui.reset_after_load()
 			else:
 				ui.hud.show_toast(tr("SET_NO_SAVE")))]))
+	c.add_child(UI.button(tr("EXPORT_BUTTON"), func() -> void:
+		ui.open(ExportWindow.create(ui, Exporter.export_all(Game.state)))))
 	c.add_child(UI.button(tr("SET_NEW_GAME"), func() -> void:
 		Settings.seed_value = _seed
 		Settings.save_settings()

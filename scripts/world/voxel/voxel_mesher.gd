@@ -72,7 +72,7 @@ func _chunk(x0: int, z0: int) -> Dictionary:
 				var nz := float(info.get("noise", 0.07))
 				var h := _hash(x, y, z)
 				var col := base * (1.0 - nz + 2.0 * nz * h)
-				col.a = 1.0
+				col.a = 1.0 - float(info.get("pattern", 0)) * 0.25  # the town shader reads the pattern
 				var set: FaceSet = sets["glow" if bool(info.get("glow", false)) else "base"]
 				for f: Array in FACES:
 					var n: Vector3i = f[0]
@@ -125,7 +125,7 @@ func _face(s: FaceSet, p: Vector3i, n: Vector3i, u: Vector3i, v: Vector3i, col: 
 		ao.append(a)
 		s.v.append(origin + Vector3(u) * corner.x + Vector3(v) * corner.y)
 		s.n.append(Vector3(n))
-		s.c.append(Color(col.r * AO_CURVE[a], col.g * AO_CURVE[a], col.b * AO_CURVE[a], 1.0))
+		s.c.append(Color(col.r * AO_CURVE[a], col.g * AO_CURVE[a], col.b * AO_CURVE[a], col.a))
 	# Godot treats clockwise triangles as front faces; flip the diagonal so the darker corners do not smear across the quad
 	if ao[0] + ao[2] > ao[1] + ao[3]:
 		s.i.append_array([start, start + 2, start + 1, start, start + 3, start + 2])

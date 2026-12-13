@@ -10,6 +10,7 @@ static func build(root: Node3D, map: TownMap, _districts_db: Dictionary, level: 
 	var town := VoxelTown.new(map, not low)
 	var grid := town.build()
 	var mat := Prims.vertex_color_material(low)
+	var block_mat := TownMaterials.blocks(low)
 	var glow_mat := Prims.vertex_color_material(low)
 	glow_mat.emission_enabled = true
 	glow_mat.emission = Color("#ffc46b")
@@ -18,7 +19,7 @@ static func build(root: Node3D, map: TownMap, _districts_db: Dictionary, level: 
 	var vox := Node3D.new()
 	vox.name = "Blocks"
 	root.add_child(vox)
-	var faces := mesher.build(vox, mat, glow_mat)
+	var faces := mesher.build(vox, block_mat, glow_mat)
 	# Flat ground beyond the block area
 	var ground := MeshInstance3D.new()
 	ground.name = "FarGround"
@@ -46,6 +47,31 @@ static func build(root: Node3D, map: TownMap, _districts_db: Dictionary, level: 
 	for lot: Dictionary in map.lots:
 		PropsBuilder.lot_fence(batch, map, lot)
 	_decorate(batch, map, low)
+	for sh: Array in town.shapes:
+		var key := str(sh[0])
+		var mesh: Mesh = Prims.box()
+		if key == "prism":
+			mesh = Prims.prism()
+		elif key.begins_with("cyl"):
+			mesh = Prims.cylinder()
+		batch.add(key, mesh, sh[1], sh[2])
+	batch.materials["roof"] = TownMaterials.roof(low)
+	batch.materials["prism"] = block_mat
+	batch.materials["cyl_glow"] = glow_mat
+	for d: Array in town.details:
+		batch.box(d[0], d[1], d[2], 0.0, d[3])
+	for l: Array in town.labels:
+		var lab := Label3D.new()
+		lab.text = str(l[2])
+		lab.font_size = 56
+		lab.pixel_size = 0.006
+		lab.outline_size = 10
+		lab.modulate = Color("#fffaf0")
+		lab.outline_modulate = Color(0.12, 0.1, 0.08, 0.9)
+		lab.position = l[0]
+		lab.rotation.y = float(l[1])
+		lab.double_sided = false
+		root.add_child(lab)
 	batch.materials["glow"] = glow_mat
 	var holder := Node3D.new()
 	holder.name = "Props"

@@ -493,10 +493,24 @@
    }
   },
   {
+   "id": "map",
+   "text": {
+    "vi": "Muốn biết chỗ nào có gì thì mở Bản đồ (phím M). Chạm vào một chỗ trên bản đồ là tự đi tới.",
+    "en": "To see what is where, open the Map (M). Tap a place on it and you will walk there."
+   }
+  },
+  {
    "id": "survey",
    "text": {
     "vi": "Trong bảng nói chuyện, chọn Hỏi khảo sát vài người để biết khách cần gì.",
     "en": "In the talk panel, use Survey to ask a few people what they want."
+   }
+  },
+  {
+   "id": "notebook",
+   "text": {
+    "vi": "Kết quả khảo sát nằm trong Sổ tay (phím Tab). Bà cũng để lại vài trang ghi chép trong đó, đọc thử đi.",
+    "en": "Survey results go into the Notebook (Tab). Grandma left a few pages of notes in there too, have a look."
    }
   },
   {

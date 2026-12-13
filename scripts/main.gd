@@ -20,7 +20,15 @@ func _ready() -> void:
 	_args = _parse(OS.get_cmdline_user_args())
 	if _args.has("level"):
 		Settings.graphics_level = clampi(int(_args["level"]), 0, 2)
-	Game.new_game(int(_args.get("seed", "0")))
+	var tool_run := _args.has("shot") or _args.has("days") or _args.has("quit-after") or _args.has("autoplay") \
+		or _args.has("trace") or _args.has("quit-on-end") or _args.has("seed")
+	if tool_run:
+		Game.saves_enabled = false  # never touch the player's save from a check or screenshot
+	var resumed := false
+	if not tool_run and SaveSystem.has_save():
+		resumed = Game.load_game() and Game.state.ending == ""
+	if not resumed:
+		Game.new_game(int(_args.get("seed", "0")))
 	if _args.has("days"):
 		Game.set_strategy("default", true)
 		for i in int(_args["days"]):
@@ -45,6 +53,9 @@ func _ready() -> void:
 	layer.add_child(ui)
 	add_child(layer)
 	hud.add_minimap(world.map, world.player)
+	if resumed:
+		ui.offer_continue = true
+		world.restore_place.call_deferred()
 	hud.graphics_changed.connect(_on_graphics)
 	if _args.has("speed"):
 		Game.set_speed(int(_args["speed"]))

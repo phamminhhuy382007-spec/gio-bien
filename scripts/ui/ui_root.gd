@@ -9,6 +9,7 @@ const ORDER := ["quiz", "plan", "tactic", "event", "offer"]
 
 var hud: Hud = null
 var world: World = null
+var offer_continue := false   # launched from a saved game: ask continue / new game first
 var notes: Array = []          # {day, text, read}
 var met_today := {}            # npc/shop id -> day met (one visit per day counts)
 var _dim := ColorRect.new()
@@ -159,8 +160,8 @@ func toggle(which: String) -> void:
 	if w != null:
 		w.set_meta("which", which)
 		open(w)
-		if which == "counter":
-			tut_mark("counter")
+		if which in ["counter", "notebook", "map"]:
+			tut_mark(which)
 
 
 # ---------------------------------------------------------------- game events
@@ -185,6 +186,13 @@ func ask_next() -> void:
 	if not _windows.is_empty() or Game.state == null or Game.phase == "over":
 		return
 	var s := Game.state
+	if Settings.locale == "" and not Game.autoplay and Game.saves_enabled:
+		open(LanguageWindow.create(self))
+		return
+	if offer_continue:
+		offer_continue = false
+		open(StartWindow.create(self))
+		return
 	if not s.flags.has("player_name"):
 		open(NewGameWindow.create(self))
 		return
@@ -330,6 +338,7 @@ func new_game(seed_value: int) -> void:
 
 
 func reset_after_load() -> void:
+	world.restore_place()
 	notes.clear()
 	met_today.clear()
 	_remember_progress()

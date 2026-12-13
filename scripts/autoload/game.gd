@@ -34,10 +34,22 @@ var paused: bool = false   # dialogs and panels pause the clock (GDD 6)
 var autoplay: bool = false # start days by itself (headless/autoplay checks)
 var _acc: float = 0.0
 var _opened: bool = false
+var saves_enabled: bool = true
+var _js_cb: Variant = null   # off for tests and tool runs, so they never overwrite the player's save
+signal saving                    # the world writes the player's place into state.flags
 
 
 func _ready() -> void:
 	db = DataDB.load_all()
+	for a: String in OS.get_cmdline_args():
+		if a.contains("gut"):
+			saves_enabled = false
+	if OS.has_feature("web"):
+		# a browser tab can close at any time: save when it is hidden or left
+		_js_cb = JavaScriptBridge.create_callback(func(_args: Array) -> void: save_now())
+		var win: JavaScriptObject = JavaScriptBridge.get_interface("window")
+		win.addEventListener("pagehide", _js_cb)
+		JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _js_cb)
 
 
 ## seed_value 0 = random seed (Settings.seed_value overrides when set).
@@ -86,6 +98,7 @@ func _begin_day() -> void:
 	runner.verbose_events.clear()
 	runner.start_day()
 	state.minute = 0
+	state.flags["begun_day"] = state.day
 	_set_phase("prep" if not runner.is_over() else "over")
 	state_changed.emit()
 
@@ -150,6 +163,8 @@ func _advance_to(target: int) -> void:
 			state.minute = minute
 			day_opened.emit()
 		minute_changed.emit(minute)
+		if minute % 60 == 30 and (OS.has_feature("web") or OS.has_feature("mobile")):
+			save_now.call_deferred()  # phones and browsers may close the game without warning
 		if minute >= int(DayRunner.DAY_MINUTES):
 			_finish_day()
 
@@ -160,8 +175,12 @@ func _finish_day() -> void:
 	for i in range(log_start, state.log.size()):
 		var e: Dictionary = state.log[i]
 		GameLog.add(str(e["type"]), e["payload"], int(e["day"]), int(e["game_time"]), state.seed_value)
-	SaveSystem.save_state(state)
 	day_finished.emit(summary)
+	if saves_enabled and not runner.is_over():
+		state.flags.erase("begun_day")  # the next day starts fresh on load
+		state.flags.erase("pos")
+		state.flags.erase("inside")
+		SaveSystem.save_state(state)
 	if runner.is_over():
 		_set_phase("over")
 		state_changed.emit()
@@ -222,5 +241,30 @@ func load_game(path: String = SaveSystem.AUTO_PATH) -> bool:
 	runner.state = s
 	runner.strategy = PlayerStrategy.new()
 	state = s
-	_begin_day()
+	if s.ending == "" and int(s.flags.get("begun_day", -1)) == s.day and s.minute < int(DayRunner.DAY_MINUTES):
+		# saved during a day: carry on from the same minute
+		minute = s.minute
+		_acc = 0.0
+		_opened = minute >= int(DayRunner.OPEN_MIN)
+		paused = false
+		runner.verbose_events.clear()
+		_set_phase("running" if minute > 0 else "prep")
+		state_changed.emit()
+	else:
+		_begin_day()
 	return true
+
+
+## Saves now (day, minute, the player's place and everything in the state).
+func save_now(path: String = SaveSystem.AUTO_PATH) -> bool:
+	if state == null or (path == SaveSystem.AUTO_PATH and (not saves_enabled or state.ending != "")):
+		return false
+	state.minute = minute
+	saving.emit()
+	return SaveSystem.save_state(state, path)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED \
+			or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		save_now()

@@ -19,6 +19,7 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 
 - Mốc 3: xong phần code (2026-12-13). 108 test pass. Tự chơi 28 ngày qua giao diện (seed 42, mặc định, x4, headless): tới ngày 28 không lỗi script, kết thúc E3, hạng S, 4 kế hoạch tuần, 18 khái niệm. Thêm vào nhà có nội thất và đồ họa mềm hơn theo yêu cầu. Chờ người kiểm tra giao diện trên điện thoại 6 inch.
 - Mốc 4: xong (2026-12-14). 115 test pass. Thư, cảnh, 5 kết thúc, phần kết, hội thoại NPC, hướng dẫn ngày 1, công cụ debug F9. Chờ người kiểm tra đọc giọng văn thư và hội thoại.
+- Mốc 5: xong phần code (2026-12-14). 119 test pass. Web 32 MB (chạy được qua server tĩnh, đã thử chọn ngôn ngữ, đặt tên, bắt đầu ngày, tải lại trang thì chơi tiếp đúng giờ), APK debug 27 MB (arm64-v8a, API 24–36). Chưa thử APK trên điện thoại thật.
 
 ## Quyết định Mốc 1
 - Sức sống: dùng đúng công thức GDD với mẫu số 12 tiệm (`shop_norm` = 12). Bản tạm trước dùng 16 để Sức sống ban đầu gần "khoảng 30", nhưng với 16 thì nhóm community không thể đạt 65. Riêng phần tiệm của công thức GDD lúc đầu đã là 11/12 × 35 = 32, nên Sức sống ban đầu thực tế khoảng 47, không phải 30. Chấp nhận lệch này để giữ công thức của GDD.
@@ -91,7 +92,7 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Cảnh là ảnh tĩnh dựng bằng chính thị trấn: mỗi khung đặt camera (ô, góc, khoảng cách, giờ trong ngày) hoặc vào một tòa nhà, hộp chữ dưới màn hình gõ dần theo tốc độ chữ trong Cài đặt; bấm lần đầu hiện hết chữ, lần hai sang khung. Xong cảnh thì trả nhân vật và camera về chỗ cũ.
 - Thứ tự mở: màn hình đặt tên → cảnh tới hạn → thư chưa đọc → các câu hỏi. Cảnh lời đề nghị chạy trước bảng thương lượng.
 - Tên người chơi và màu áo (4 màu) lưu trong `flags`; tên chèn vào thư và cảnh qua `{name}`. Bỏ trống thì tên là "An".
-- Hướng dẫn ngày 1: thẻ nhỏ của Tú ở dưới màn hình, 6 bước (quầy, nhập hàng, mở quán, nói chuyện, khảo sát, báo cáo), bước nào làm rồi thì tự qua, làm theo thứ tự nào cũng được, có nút bỏ qua. Không khóa lối chơi.
+- Hướng dẫn ngày 1: thẻ nhỏ của Tú ở dưới màn hình, 8 bước như GDD 18 (quầy, nhập hàng, mở quán, nói chuyện, bản đồ, khảo sát, sổ tay, báo cáo), bước nào làm rồi thì tự qua, làm theo thứ tự nào cũng được, có nút bỏ qua. Không khóa lối chơi.
 - Phần kết 4 câu: đạo đức (≥50 cao, <20 thấp), cô Hạnh, Tuấn, chú Năm (theo tiệm đóng/còn, cờ hợp tác và độ tin ≥60/55).
 - Công cụ debug (F9, chỉ bản debug): nhảy tới ngày (chạy các ngày bằng chiến lược mặc định), đặt Sức sống, đặt tiền, ép kết thúc E1–E5 (đặt trạng thái cần cho kết thúc đó rồi chốt), mở thư hay cảnh bất kỳ. Dùng để chụp đủ 5 kết thúc.
 - Chụp ảnh/chạy thử (`--shot`, `--days`) bỏ qua cốt truyện trừ khi thêm `--story`.
@@ -101,6 +102,21 @@ Ghi các quyết định tự chọn khi GDD không nói rõ. Đọc file này t
 - Trên máy tính: con trỏ ẩn, di chuột để nhìn (ngẩng/cúi tối đa 70°), WASD đi theo hướng nhìn, E hoặc bấm chuột trái để tương tác với thứ ở gần (bấm chuột vào chỗ trống thì đi tới điểm ở giữa màn hình). Giữ Alt hoặc mở bảng (Esc, Tab, M, C, P) thì con trỏ hiện lại. Có chấm ngắm ở giữa màn hình.
 - Trên điện thoại: nửa trái là cần điều khiển, kéo nửa phải để nhìn, chạm để đi tới / nói chuyện như cũ.
 - Cảnh truyện vẫn dựng từ góc nhìn bên ngoài rồi trả về góc người chơi đang dùng.
+
+## Quyết định Mốc 5
+- Lần đầu mở game hỏi ngôn ngữ (Tiếng Việt / English), lưu trong `settings.cfg`.
+- Lưu: tự lưu mỗi tối; trên web và điện thoại thêm tự lưu mỗi giờ trong game (phút :30) và khi tab bị ẩn/rời trang (`visibilitychange`, `pagehide`) hoặc app tạm dừng. Bản lưu giữ cả giờ trong ngày, vị trí, hướng nhìn và tòa nhà đang đứng trong; `flags.begun_day` cho biết ngày đã bắt đầu để khi tải không chạy lại phần đầu ngày.
+- Mở game khi có bản lưu (chưa kết thúc): tải bản lưu và hỏi "Chơi tiếp / Chơi ván mới".
+- Các lần chạy kiểm tra (`--shot`, `--autoplay`, `--days`, `--seed`, GUT) không ghi đè bản lưu của người chơi (`Game.saves_enabled = false`).
+- Xuất dữ liệu: dựng lại nhật ký từ `state.log` (còn sau khi tải lại) thay vì bộ nhớ của GameLog. Cột CSV tổng kết ngày lấy theo khóa có trong dữ liệu (phân khúc, lý do mất khách, thành phần Sức sống).
+- Android: preset APK không dùng Gradle (chỉ arm64-v8a, ký bằng keystore debug); preset AAB dùng Gradle, chưa xuất (cần Android Build Template). JDK 17 Temurin và Android SDK (build-tools 36.1.0, platform 36) cài ở `C:\Tools`, đường dẫn đặt trong `C:\Tools\Godot\editor_data\editor_settings-4.8.tres` (Godot chạy chế độ tự chứa).
+- Biểu tượng game `icon.svg` vẽ tay bằng SVG.
+
+## Nhà chi tiết hơn (yêu cầu của người dùng, theo ảnh mẫu)
+- Mái dốc thật (33°) thay cho mái bậc thang bằng khối: hai tấm mái có hàng ngói cong vẽ bằng shader, nóc mái, diềm mái trắng, đầu hồi cùng màu tường. Có ở mọi mức đồ họa.
+- Tường gạch cho khoảng một nửa nhà dân (gạch và mạch vữa vẽ bằng shader theo vị trí thế giới, đánh dấu bằng alpha của màu đỉnh); mức Thấp không vẽ gạch.
+- Chi tiết nhỏ hơn 1 khối (MultiMesh hộp, vài draw call): khung và song cửa sổ, bậu cửa, cửa chớp gỗ có nan, gờ mái và chân tường, ống thoát nước, máy lạnh, khung cửa, bậc thềm, đèn tường, chậu cây, lan can ban công, mái hiên nhỏ trên cửa nhà dân, ống khói, cửa sổ tròn đầu hồi, đèn lồng đỏ ở chợ cũ, tên quán và tòa nhà (Label3D). Mức Thấp bỏ các chi tiết này.
+- Mái khu dân cư đổi từ xanh lá sang đỏ ngói cho giống phố biển.
 
 ## Lỗi kỹ thuật đã gặp
 - Renderer Compatibility (Godot 4.8): bật bóng mặt trời thì mặt được chiếu sáng bị cháy trắng (sáng gấp khoảng 10 lần). Cách xử lý: khi bật bóng, nhân năng lượng mặt trời với 0,11 (`DayNight.SHADOW_SUN_K`). Nếu bản Godot sau sửa lỗi này thì bỏ hệ số.

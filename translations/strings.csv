@@ -618,3 +618,12 @@ LETTER_READ,Đọc,Read
 END_LETTER,Đọc thư cuối của bà,Read Grandma's last letter
 HUD_VIEW,Góc nhìn (V),View (V)
 HINT_FIRST_PERSON,Chuột để nhìn quanh · giữ Alt để bấm nút · lăn chuột ra để nhìn từ sau lưng,Mouse to look around · hold Alt to click buttons · scroll out for the over-the-shoulder view
+START_TITLE,Gió Biển,Gió Biển
+START_SAVED,Ván đang chơi: %s · ngày %d · %s,Game in progress: %s · day %d · %s
+START_CONTINUE,Chơi tiếp,Continue
+EXPORT_TITLE,Xuất dữ liệu,Export data
+EXPORT_BUTTON,Xuất dữ liệu (3 file),Export data (3 files)
+EXPORT_OK,"Đã lưu 3 file (nhật ký JSON, tổng kết ngày CSV, kế hoạch tuần CSV) vào: %s","Saved 3 files (JSON log, daily summary CSV, weekly plan CSV) to: %s"
+EXPORT_FAIL,Không ghi được file. Bạn sao chép nội dung CSV dưới đây:,Could not write the files. Copy the CSV text below:
+EXPORT_COPY,Sao chép,Copy
+EXPORT_COPIED,Đã sao chép,Copied
